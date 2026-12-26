@@ -1,10 +1,10 @@
 /**
  * sw.js — Service Worker Offline-First com Isolamento Estrito de Escopo
- * BiblioAPP · v3.0
+ * BiblioAPP · v3.2
  * Autoria: Emerson Balbueno Teles
  */
 
-const CACHE_NAME = 'biblioapp-pwa-v3.0';
+const CACHE_NAME = 'biblioapp-pwa-v3.2';
 const OWN_PREFIXES = ['biblioapp-pwa-', 'biblioemerson-pwa-'];
 
 const ASSETS = [

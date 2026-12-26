@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" fill="none">
   <defs>
     <linearGradient id="tiSilL" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="0%" stop-color="#EEF5FC" stop-opacity="0.58"/>
       <stop offset="50%" stop-color="#89A2BC" stop-opacity="0.50"/>
-      <stop offset="100%" stop-color="#F6FAFF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#DCE8F4" stop-opacity="0.52"/>
     </linearGradient>
     <linearGradient id="hullDarkL" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#354B63" stop-opacity="0.34"/>
@@ -16,7 +16,7 @@
       <stop offset="100%" stop-color="#7E5207"/>
     </linearGradient>
     <linearGradient id="facetL" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="0%" stop-color="#EDF4FB" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
   </defs>
@@ -58,7 +58,7 @@
     <path d="M126 0 V68 L148 90 V154"/>
     <path d="M294 178 V246 L272 268 V360"/>
   </g>
-  <g stroke="#FFFFFF" stroke-width="1.25" stroke-opacity="0.86">
+  <g stroke="#E8F1FA" stroke-width="1.15" stroke-opacity="0.62">
     <path d="M0 46 H63 L85 24 H177 L199 46 H285 L307 24 H360"/>
     <path d="M0 156 H43 L67 180 H163 L187 156 H267 L291 180 H360"/>
     <path d="M0 284 H89 L113 260 H221 L245 284 H360"/>

@@ -68,13 +68,13 @@
       window.__biblioInstalled = true;
       window.dispatchEvent(new CustomEvent('biblioapp:installed'));
     });
-    var tcMap = { original: '#0b1324', rubi: '#1a0710', diamante: '#dce8f2', ametista: '#140926', opala: '#081a22' };
+    var tcMap = { original: '#0b1324', rubi: '#1a0710', diamante: '#9fb1c2', ametista: '#140926', opala: '#081a22' };
     var tc = document.querySelector('meta[name="theme-color"]');
     if (tc) tc.setAttribute('content', tcMap[skin] || '#0b1423');
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v3.0';
+      var CURRENT_CACHE = 'biblioapp-pwa-v3.2';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -128,7 +128,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v3.0 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v3.2 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -223,48 +223,48 @@ html[data-skin="rubi"] {
 }
 
 html[data-skin="diamante"] {
-  --bg: #d9e6f2;
-  --bg2: #e7f0f8;
+  --bg: #9fb1c2;
+  --bg2: #b0c0cf;
   --gem-backdrop:
-    radial-gradient(ellipse 62% 50% at 16% 14%, rgba(255, 255, 255, 0.92), transparent 62%),
-    radial-gradient(ellipse 56% 48% at 86% 20%, rgba(147, 197, 253, 0.44), transparent 60%),
-    radial-gradient(ellipse 60% 52% at 22% 84%, rgba(196, 181, 253, 0.28), transparent 62%),
-    radial-gradient(ellipse 62% 50% at 82% 82%, rgba(165, 243, 252, 0.42), transparent 62%),
-    conic-gradient(from 210deg at 50% 48%, rgba(255, 255, 255, 0.48), rgba(186, 230, 253, 0.24), rgba(255, 255, 255, 0.50), rgba(224, 231, 255, 0.24), rgba(255, 255, 255, 0.48)),
-    linear-gradient(155deg, #edf4fa 0%, #d5e4f1 50%, #e4eef7 100%);
-  --surface: rgba(252, 254, 255, 0.84);
-  --surface-solid: #f4f8fc;
-  --surface-2: rgba(243, 248, 253, 0.82);
-  --input-bg: rgba(255, 255, 255, 0.94);
-  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.14) 36%, transparent 56%, rgba(186, 230, 253, 0.24) 100%);
-  --glass-rim: rgba(102, 134, 166, 0.36);
-  --glass-rim-top: rgba(255, 255, 255, 0.96);
-  --glass-inner-glow: rgba(255, 255, 255, 0.42);
-  --line: rgba(15, 76, 117, 0.20);
-  --line-strong: rgba(11, 79, 124, 0.48);
-  --txt: #0b192b;
-  --mut: #2b4258;
-  --a: #0b4f7c;
-  --b: #0e7490;
-  --c: #6d28d9;
-  --w: #92400e;
-  --d: #9f1239;
-  --ok: #065f46;
+    radial-gradient(ellipse 62% 50% at 16% 14%, rgba(236, 243, 250, 0.54), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 86% 20%, rgba(120, 166, 214, 0.38), transparent 60%),
+    radial-gradient(ellipse 60% 52% at 22% 84%, rgba(156, 146, 206, 0.26), transparent 62%),
+    radial-gradient(ellipse 62% 50% at 82% 82%, rgba(118, 186, 204, 0.36), transparent 62%),
+    conic-gradient(from 210deg at 50% 48%, rgba(230, 238, 247, 0.24), rgba(142, 178, 212, 0.22), rgba(226, 235, 245, 0.26), rgba(162, 180, 210, 0.22), rgba(230, 238, 247, 0.24)),
+    linear-gradient(155deg, #b6c5d3 0%, #96acc0 52%, #aabccf 100%);
+  --surface: rgba(210, 221, 232, 0.84);
+  --surface-solid: #cfdce8;
+  --surface-2: rgba(198, 211, 224, 0.82);
+  --input-bg: rgba(224, 233, 241, 0.92);
+  --glass-sheen: linear-gradient(135deg, rgba(245, 250, 255, 0.44) 0%, rgba(245, 250, 255, 0.08) 36%, transparent 56%, rgba(148, 186, 220, 0.20) 100%);
+  --glass-rim: rgba(74, 102, 130, 0.44);
+  --glass-rim-top: rgba(240, 247, 255, 0.74);
+  --glass-inner-glow: rgba(235, 244, 252, 0.22);
+  --line: rgba(15, 58, 92, 0.24);
+  --line-strong: rgba(8, 63, 102, 0.54);
+  --txt: #091524;
+  --mut: #1e3246;
+  --a: #083f66;
+  --b: #0b5e75;
+  --c: #5b21b6;
+  --w: #78350f;
+  --d: #881337;
+  --ok: #044432;
   --btn-txt: #ffffff;
-  --gold: #6f4406;
-  --gold-line: rgba(176, 122, 20, 0.62);
-  --glow-a: rgba(14, 116, 144, 0.10);
-  --glow-b: rgba(11, 79, 124, 0.09);
-  --grid-line: rgba(15, 76, 117, 0.045);
-  --topbar-bg: rgba(246, 250, 255, 0.88);
-  --drawer-bg: linear-gradient(175deg, rgba(250, 253, 255, 0.90) 0%, rgba(232, 242, 250, 0.94) 100%);
-  --modal-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 246, 252, 0.95) 100%);
-  --quote-bg: rgba(11, 79, 124, 0.08);
-  --quote-line: rgba(176, 122, 20, 0.36);
-  --quote-txt: #0b192b;
-  --danger-bg: rgba(159, 18, 57, 0.10);
-  --danger-txt: #881337;
-  --shadow-card: 0 16px 34px -16px rgba(15, 42, 68, 0.24);
+  --gold: #523003;
+  --gold-line: rgba(156, 104, 16, 0.68);
+  --glow-a: rgba(8, 63, 102, 0.13);
+  --glow-b: rgba(11, 94, 117, 0.11);
+  --grid-line: rgba(15, 58, 92, 0.055);
+  --topbar-bg: rgba(196, 210, 224, 0.88);
+  --drawer-bg: linear-gradient(175deg, rgba(212, 223, 234, 0.94) 0%, rgba(188, 203, 218, 0.96) 100%);
+  --modal-bg: linear-gradient(165deg, rgba(216, 226, 236, 0.95) 0%, rgba(194, 208, 222, 0.97) 100%);
+  --quote-bg: rgba(8, 63, 102, 0.10);
+  --quote-line: rgba(156, 104, 16, 0.42);
+  --quote-txt: #091524;
+  --danger-bg: rgba(136, 19, 55, 0.12);
+  --danger-txt: #7a0e31;
+  --shadow-card: 0 16px 34px -16px rgba(10, 30, 52, 0.30);
 }
 
 html[data-skin="ametista"] {
@@ -826,7 +826,7 @@ body {
 }
 .skin-dot-original { background: conic-gradient(from 45deg, #f43f5e, #e0f2fe, #a855f7, #2dd4bf, #f43f5e); }
 .skin-dot-rubi     { background: linear-gradient(135deg, #fb7185, #881337); }
-.skin-dot-diamante { background: linear-gradient(135deg, #ffffff, #93c5fd); border-color: #0b4f7c; }
+.skin-dot-diamante { background: linear-gradient(135deg, #d8e3ee, #7c9bb8); border-color: #083f66; }
 .skin-dot-ametista { background: linear-gradient(135deg, #d8b4fe, #4c1d95); }
 .skin-dot-opala    { background: linear-gradient(135deg, #5eead4, #c4b5fd 52%, #fda4af); }
 
@@ -1392,7 +1392,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v3.0 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v3.2 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1410,8 +1410,8 @@ html[data-skin="opala"] {
 
 html[data-skin="diamante"] {
   --groove-tex: url("./ranhuras-prata-light.svg");
-  --silver-rim: rgba(114, 146, 178, 0.44);
-  --silver-rim-bright: rgba(255, 255, 255, 0.96);
+  --silver-rim: rgba(74, 102, 130, 0.48);
+  --silver-rim-bright: rgba(240, 247, 255, 0.72);
   --gold-chip-bg: linear-gradient(145deg, #273447 0%, #111824 58%, #1e2a3b 100%);
   --gold-chip-border: #c9921e;
   --gold-ic: #ffe899;
@@ -1830,7 +1830,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v3.0 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v3.2 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1987,7 +1987,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v3.0 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v3.2 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2193,6 +2193,123 @@ html[data-contrast="high"] .bib-item {
   .filter-bar-3, .cite-grid { grid-template-columns: 1fr; }
 }
 
+
+/* =====================================================================
+   v3.2 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   ===================================================================== */
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.guide-pane {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.guide-pane.active {
+  display: flex;
+}
+
+.guide-step-card {
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--gold-line);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guide-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.guide-step-card strong {
+  font-size: 0.88rem;
+  color: var(--txt);
+}
+
+.guide-step-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--mut);
+}
+
+.guide-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--input-bg);
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 900;
+  margin-right: 6px;
+}
+
+.guide-go-btn {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--input-bg);
+  color: var(--a);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.guide-go-btn:hover {
+  border-color: var(--gold-line);
+  color: var(--gold);
+}
+
+.drawer-guide-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.25px solid var(--gold-line);
+  background: linear-gradient(135deg, var(--glow-a), var(--glow-b));
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.drawer-guide-btn:hover {
+  border-color: var(--a);
+  transform: translateY(-1px);
+}
+
+html[data-contrast="high"] .guide-step-card,
+html[data-contrast="high"] .guide-go-btn,
+html[data-contrast="high"] .drawer-guide-btn {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+@media (max-width: 560px) {
+  .guide-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -2229,6 +2346,7 @@ html[data-contrast="high"] .bib-item {
   <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
   <symbol id="ic-printer" viewBox="0 0 24 24"><polyline points="6 9 6 3 18 3 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+  <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.8 2.8 0 0 1 5.3.9c0 1.8-2.7 2.2-2.7 3.8"/><circle cx="12" cy="17.3" r="0.7" fill="currentColor"/></symbol>
 </svg>
 
 <div id="auth-overlay" class="auth-overlay">
@@ -2348,6 +2466,14 @@ html[data-contrast="high"] .bib-item {
         </div>
       </div>
 
+      <div>
+        <p class="drawer-group-label">Ajuda &amp; Guia de Uso</p>
+        <button id="btn-guia-drawer" class="drawer-guide-btn" type="button" aria-haspopup="dialog" aria-controls="modal-guia">
+          <span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
       <div class="drawer-box">
         <p class="drawer-group-label" style="margin:0">Vidro Translúcido (5 gemas)</p>
         <div class="skin-grid" role="group" aria-label="Escolher cor do layout">
@@ -2387,7 +2513,7 @@ html[data-contrast="high"] .bib-item {
         <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg>
         <span>Apoiar o projeto (Pix)</span>
       </button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.0 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.2 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -2396,7 +2522,7 @@ html[data-contrast="high"] .bib-item {
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.0 · Vidro Cristalino</div>
+        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.2 · Vidro Cristalino</div>
         <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
         <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
       </div>
@@ -2953,8 +3079,9 @@ html[data-contrast="high"] .bib-item {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.0 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.2 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+    <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
     <button id="btn-autor-footer" class="footer-link" type="button">Sobre Emerson Balbueno Teles</button>
     <button id="btn-pix-footer" class="footer-link" type="button">Apoiar (Pix)</button>
@@ -3142,6 +3269,116 @@ html[data-contrast="high"] .bib-item {
   </div>
 </div>
 
+<!-- MODAL GUIA: COMO FUNCIONA O BIBLIOAPP -->
+<div id="modal-guia" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guia-modal-title" hidden>
+  <div class="modal-card" style="width:min(100%, 640px)">
+    <div class="modal-head">
+      <div>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.2</p>
+        <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
+      </div>
+      <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
+    </div>
+
+    <p class="small mut" style="margin:0">O <strong>BiblioAPP</strong> reúne em um só lugar a rotina universitária e as ferramentas técnicas de Biblioteconomia — funcionando offline no navegador ou instalado como aplicativo PWA.</p>
+
+    <div class="guide-tabs" role="tablist" aria-label="Seções do guia de uso">
+      <button class="choice-pill guide-tab-btn active" data-guide-tab="inicio" type="button" role="tab" aria-selected="true">1. Primeiros Passos</button>
+      <button class="choice-pill guide-tab-btn" data-guide-tab="areas" type="button" role="tab" aria-selected="false">2. As 10 Áreas</button>
+      <button class="choice-pill guide-tab-btn" data-guide-tab="fluxos" type="button" role="tab" aria-selected="false">3. Atalhos</button>
+      <button class="choice-pill guide-tab-btn" data-guide-tab="dados" type="button" role="tab" aria-selected="false">4. Nuvem &amp; PWA</button>
+    </div>
+
+    <!-- ABA 1: PRIMEIROS PASSOS -->
+    <div class="guide-pane active" data-guide-pane="inicio">
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong><span class="guide-num">1</span>Escolha como entrar (Nuvem ou Local)</strong><button class="guide-go-btn" data-guide-go="perfil" type="button">Perfil →</button></div>
+        <p>Você pode <strong>Entrar com Google</strong> para sincronizar seus dados automaticamente entre celular e computador (via Cloud Firestore) ou clicar em <strong>Usar modo local</strong> para usar offline sem login, salvando tudo no próprio aparelho.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong><span class="guide-num">2</span>Cadastre seu perfil e as disciplinas do período</strong><button class="guide-go-btn" data-guide-go="formacao" type="button">Formação →</button></div>
+        <p>Em <strong>Formação &amp; Disciplinas</strong>, escolha seu semestre e cadastre suas matérias reais (professor, carga horária, dias/turno, notas e faltas). O app monta automaticamente sua <strong>Grade Horária Semanal</strong> e o controle do limite de <strong>25% de faltas</strong>.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong><span class="guide-num">3</span>Use a faixa superior para produtividade rápida</strong></div>
+        <p>No topo do app você tem o <strong>☰ Menu</strong>, a <strong>Busca Global (Ctrl+K)</strong> para achar qualquer nota, livro, disciplina, termo ou CDD, o <strong>Cronômetro Pomodoro</strong> (25m / 50m / 5m) e o painel de <strong>Acessibilidade WCAG</strong> (Alto Contraste, Fonte, Leitura Facilitada e Voz).</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong><span class="guide-num">4</span>Personalize o visual do seu jeito</strong></div>
+        <p>No próprio <strong>☰ Menu</strong> (ou em <strong>Perfil</strong>), alterne entre <strong>5 estilos de vidro translúcido</strong> (Prisma 4 Gemas, Rubi, Diamante, Ametista e Opala) e <strong>4 modos de layout</strong> (Dashboard HUD, Modular Grid, Compacto e Minimalista).</p>
+      </div>
+    </div>
+
+    <!-- ABA 2: AS 10 ÁREAS -->
+    <div class="guide-pane" data-guide-pane="areas">
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>01 · Início &amp; 02 · Mural</strong><button class="guide-go-btn" data-guide-go="inicio" type="button">Abrir →</button></div>
+        <p>Painel de telemetria com seu perfil, alertas de prazos vencidos/próximos, resumo do semestre, acesso rápido e <strong>Mural</strong> para fixar lembretes e dicas pessoais.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>03 · Formação &amp; Disciplinas</strong><button class="guide-go-btn" data-guide-go="formacao" type="button">Abrir →</button></div>
+        <p>Trilha sugerida do 1º ao 8º semestre, <strong>Glossário Técnico</strong> com 32 conceitos de Biblioteconomia, cadastro completo das suas disciplinas, <strong>Grade Semanal</strong>, medidor de 25% de faltas e <strong>Simulador de Nota</strong>.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>04 · Agenda &amp; 05 · Notas</strong><button class="guide-go-btn" data-guide-go="notas" type="button">Abrir Notas →</button></div>
+        <p>Controle de compromissos e provas (com edição e conclusão) e caderno de <strong>Notas/Fichamentos</strong> com vínculo à disciplina, tags, fixar no topo (★), busca e exportação em <code>.md</code>.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>07 · Acervo &amp; 10 · Links de Pesquisa</strong><button class="guide-go-btn" data-guide-go="acervo" type="button">Abrir Acervo →</button></div>
+        <p>Catálogo pessoal de livros, artigos, normas e links com código CDD clicável, status de leitura (<em>A ler → Lendo → Lido/Fichado</em>), filtro por disciplina e atalhos para bases como CAPES, BRAPCI, BDTD e Google Acadêmico.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>08 · CDD &amp; Treino</strong><button class="guide-go-btn" data-guide-go="cdd" type="button">Abrir CDD →</button></div>
+        <p>Consulta por número (incluindo subclasses <code>025.x</code> e <code>027.x</code>) ou assunto, favoritos, <strong>Treino Rápido</strong>, <strong>Montador de Número de Chamada</strong> (etiqueta de lombada) e <strong>Guia Rápido CDD × CDU</strong>.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>09 · Pesquisa &amp; ABNT</strong><button class="guide-go-btn" data-guide-go="pesquisa" type="button">Abrir Pesquisa →</button></div>
+        <p>Planejamento de TCC/artigo, <strong>Gerador ABNT NBR 6023</strong> com citações <strong>NBR 10520:2023</strong>, <strong>Bibliografia do Projeto ordenada A–Z</strong>, checklists e exportação em <code>.md</code> e <code>.txt</code>.</p>
+      </div>
+    </div>
+
+    <!-- ABA 3: FLUXOS INTEGRADOS -->
+    <div class="guide-pane" data-guide-pane="fluxos">
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>Disciplina → Agenda sem redigitar</strong></div>
+        <p>Ao cadastrar uma disciplina com prova ou entrega, use <strong>Salvar + Enviar prazo à Agenda</strong> (ou o botão <strong>+ Agenda</strong> no cartão) para lançar o compromisso automaticamente.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>Acervo → Fichamento pronto em Notas</strong></div>
+        <p>Clique no status de leitura do item para alternar (<em>A ler → Lendo → Lido/Fichado</em>) e toque em <strong>Fichar</strong> para abrir uma nova nota já preenchida com título, disciplina, CDD e referência.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>Gerador ABNT → Bibliografia A–Z e Acervo</strong></div>
+        <p>Preencha autor e título no Gerador ABNT para obter a referência formatada e as chamadas no texto (indireta e direta). Em 1 clique você copia, envia à <strong>Bibliografia do Projeto (A–Z)</strong> ou salva direto no <strong>Acervo</strong>.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>Busca Global (Ctrl+K) e Etiqueta de Lombada</strong></div>
+        <p>Pressione <code>Ctrl+K</code> (ou clique em <strong>Buscar</strong> no topo) para encontrar qualquer dado em todas as abas. Na aba <strong>CDD</strong>, o Montador de Número de Chamada sugere códigos Cutter-Sanborn didáticos e aceita edição manual para a etiqueta oficial.</p>
+      </div>
+    </div>
+
+    <!-- ABA 4: NUVEM, BACKUP E INSTALAÇÃO PWA -->
+    <div class="guide-pane" data-guide-pane="dados">
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>Privacidade, Backup JSON e Alerta de Segurança</strong><button class="guide-go-btn" data-guide-go="perfil" type="button">Backup →</button></div>
+        <p>No modo local, seus dados ficam salvos apenas no navegador do aparelho. Use <strong>Exportar backup</strong> em <em>Perfil</em> regularmente (o app avisa no <em>Início</em> se passar de 7 dias ou 10 alterações sem backup) e <strong>Imprimir resumo</strong> para gerar PDF.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>Sincronização na Nuvem (Google + Firestore)</strong></div>
+        <p>Quando você entra com Google e o Cloud Firestore está ativo no projeto Firebase, as alterações sincronizam automaticamente entre celular e PC — com botões manuais de enviar/baixar na aba <strong>Perfil</strong>.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>Instalar como Aplicativo (Android, iPhone e PC)</strong></div>
+        <p>Toque em <strong>Instalar</strong> na faixa superior ou no <strong>☰ Menu</strong>. No Chrome/Edge compatível, a instalação ocorre em 1 toque; em outros aparelhos (como iPhone/Safari), o app abre automaticamente o diagnóstico PWA com o passo a passo exato.</p>
+      </div>
+      <div class="guide-step-card">
+        <div class="guide-step-head"><strong>Acessibilidade WCAG 2.1 AA/AAA</strong></div>
+        <p>O botão <strong>Acessibilidade</strong> oferece <em>Alto Contraste</em>, aumento de fonte (<em>115% / 130%</em>), <em>Leitura Facilitada</em>, <em>Baixo Estímulo Sensorial</em> (desliga animações e vidro/ranhuras) e <em>Leitura em Voz Alta</em> em português.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -3151,7 +3388,7 @@ const SECTION_LABELS = { inicio:'Início', formacao:'Formação', agenda:'Agenda
 const SKIN_META = {
   original: { label:'Prisma (4 Gemas)', tc:'#0b1324' },
   rubi:     { label:'Vidro Rubi', tc:'#1a0710' },
-  diamante: { label:'Vidro Diamante', tc:'#dce8f2' },
+  diamante: { label:'Vidro Diamante', tc:'#9fb1c2' },
   ametista: { label:'Vidro Ametista', tc:'#140926' },
   opala:    { label:'Vidro Opala', tc:'#081a22' }
 };
@@ -3417,6 +3654,7 @@ document.addEventListener('keydown', (ev) => {
     if (window.biblioCloseInstall) window.biblioCloseInstall();
     if (window.biblioCloseGSearch) window.biblioCloseGSearch();
     if (window.biblioClosePomo) window.biblioClosePomo();
+    if (window.biblioCloseGuia) window.biblioCloseGuia();
     closeDrawer();
   }
 });
@@ -4129,7 +4367,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.0', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.2', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -4729,6 +4967,48 @@ function updateBackupAlert() {
 }
 $('btn-home-backup-now')?.addEventListener('click', () => $('backup-export')?.click());
 
+
+/* --- MODAL GUIA: COMO FUNCIONA O BIBLIOAPP --- */
+let guiaOpener = null;
+function setGuiaTab(tabId) {
+  document.querySelectorAll('.guide-tab-btn').forEach((b) => {
+    const on = b.dataset.guideTab === tabId;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+  document.querySelectorAll('.guide-pane').forEach((p) => {
+    p.classList.toggle('active', p.dataset.guidePane === tabId);
+  });
+}
+function openGuiaModal(opener) {
+  closeDrawer();
+  guiaOpener = opener || document.activeElement;
+  setGuiaTab('inicio');
+  $('modal-guia').hidden = false;
+  $('btn-close-guia').focus();
+}
+function closeGuiaModal() {
+  if ($('modal-guia').hidden) return;
+  $('modal-guia').hidden = true;
+  if (guiaOpener && typeof guiaOpener.focus === 'function') guiaOpener.focus();
+}
+window.biblioCloseGuia = closeGuiaModal;
+
+$('btn-guia-drawer')?.addEventListener('click', (e) => openGuiaModal(e.currentTarget));
+$('btn-guia-footer')?.addEventListener('click', (e) => openGuiaModal(e.currentTarget));
+$('btn-close-guia')?.addEventListener('click', closeGuiaModal);
+$('modal-guia')?.addEventListener('click', (e) => { if (e.target === $('modal-guia')) closeGuiaModal(); });
+document.querySelectorAll('.guide-tab-btn').forEach((b) => {
+  b.addEventListener('click', () => setGuiaTab(b.dataset.guideTab));
+});
+document.querySelectorAll('[data-guide-go]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const target = b.dataset.guideGo;
+    closeGuiaModal();
+    if (target) show(target);
+  });
+});
+
 function init() {
   applySkin(document.documentElement.getAttribute('data-skin') || 'original', false);
   applyLayout(document.documentElement.getAttribute('data-layout') || 'hud', false);
@@ -4998,7 +5278,7 @@ init();
       instDiagList.replaceChildren();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
-        ['Service Worker offline (v3.0)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Service Worker offline (v3.2)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
         ['Prompt nativo de 1 toque', installed ? 'Já instalado' : (hasNative ? 'Disponível agora' : 'Use o menu do navegador'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -5297,7 +5577,7 @@ async function pushToCloud(manual) {
     const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
     await setDoc(ref, {
       appId: 'biblioapp',
-      version: '3.0',
+      version: '3.2',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
