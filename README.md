@@ -1,28 +1,28 @@
-# BiblioAPP (v3.4)
+# BiblioAPP (v3.5)
 
 **Autoria:** Emerson Balbueno Teles  
 Aplicativo PWA futurista, acessível (WCAG 2.1 AA/AAA) e offline-first para estudantes e pesquisadores de Biblioteconomia.
 
-## Novidades da v3.4
+## Novidades da v3.5
 - **Painel de Acessibilidade WCAG 2.1 AA/AAA (`Acessibilidade`):** Alto Contraste (preto/branco/amarelo AAA), Tamanho da Fonte (`100%`, `115%`, `130%`), Leitura Facilitada, Baixo Estímulo Sensorial e Leitura em Voz Alta (TTS pt-BR), com salvamento local e aplicação instantânea antes da pintura da tela.
 - **Ranhuras densas prateadas (`ranhuras-prata-dark.svg` e `ranhuras-prata-light.svg`):** acabamento metálico escovado com sulcos chanfrados e nós dourados nas 5 paletas (automaticamente suspenso no modo Baixo Estímulo e Alto Contraste).
 - **Ícones dourados destacados (`.gold-ic-chip`):** conjunto vetorial próprio em ouro luminoso dentro de medalhões grafite-ouro na barra superior, no menu hambúrguer, nos chips do topo e nos cabeçalhos das seções.
 - **Botão Instalar PWA corrigido e completo:** captura precoce do `beforeinstallprompt` no `<head>`, ícones `any` e `maskable` separados no `manifest.webmanifest` + `apple-touch-icon.png`, instalação nativa em 1 toque quando disponível e janela inteligente de diagnóstico/instruções por aparelho (Android, iPhone/iPad, PC) quando o navegador exigir instalação pelo menu.
 - **Preservado integralmente:** 5 paletas (*Original*, *Petróleo*, *Lilás*, *Acervo*, *Claro Editorial*), 4 layouts (*Dashboard HUD*, *Modular Grid*, *Compacto*, *Minimalista*), Pix solidário (`balbueno2027pesq.indep@gmail.com`), **Sobre Emerson Balbueno Teles**, login Google (Firebase), dados locais (`bef-*`) e travas de integridade.
 
-## Novidades da v3.4
+## Novidades da v3.5
 - **Vidro translúcido de gemas (`.crystal-backdrop` + glassmorphism real `blur(16px)`):** 5 opções de cristal translúcido — **Prisma (4 Gemas: Rubi, Diamante, Ametista e Opala)** como padrão, mais **Vidro Rubi**, **Vidro Diamante**, **Vidro Ametista** e **Vidro Opala**.
 - **Ranhuras prateadas + rabiscos dourados orgânicos:** texturas `ranhuras-prata-dark.svg` e `ranhuras-prata-light.svg` redesenhadas com ranhuras densas prateadas, facetas de vidro lapidado e traços livres dourados caligráficos (kintsugi/rabiscos).
 
-## Novidades da v3.4
+## Novidades da v3.5
 - **Leitura 100% limpa nos painéis de conteúdo:** ranhuras prateadas e rabiscos dourados removidos de dentro de todos os cartões, painéis, barra superior, menu hambúrguer, modais e rodapé — permanecendo exclusivamente na camada de fundo cristalino (`.crystal-backdrop`), enquanto as áreas de texto ganham acabamento de vidro jateado translúcido (`blur(22px)`) com alta legibilidade.
 
-## Novidades da v3.4
+## Novidades da v3.5
 - **Iniciais completas (`EBT`):** badge do usuário na barra superior e no perfil ajustado para 3 iniciais (ignorando preposições) e sincronizado com o nome completo (*Emerson Balbueno Teles*).
 - **Ranhuras futuristas + rabiscos mecânicos dourados:** padrões `ranhuras-prata-dark.svg` e `ranhuras-prata-light.svg` (`360×360`) aprimorados com painéis chanfrados de titânio-prata, nós hexagonais e desenhos mecânicos dourados (arcos de engrenagem, rotores, paquímetros e hastes articuladas), aplicados exclusivamente no fundo cristalino sem interferir na leitura.
 - **Busca Global (`Ctrl+K`), Edição completa, Gerador ABNT NBR 6023, Pomodoro e Glossário ampliado (32 termos):** pesquisa unificada em todo o app, botões *Editar* e filtros em Notas/Acervo/Agenda, formatação automática de referências ABNT com envio direto ao Acervo, cronômetro de foco na barra superior, alertas de prazo no Início e modo de impressão limpa.
 
-## Novidades da v3.4 (Pacote Completo Integrado)
+## Novidades da v3.5 (Pacote Completo Integrado)
 - **Nuvem (Firebase Firestore) + Modo Local Offline:** sincronização automática por conta Google na coleção `biblioapp_users/{uid}`, com botões manuais em *Perfil* e opção **"Usar modo local (offline / sem login)"** para nunca travar sem internet.
   - *Regra sugerida no Firebase Console → Firestore → Regras:*
     ```
@@ -40,16 +40,20 @@ Aplicativo PWA futurista, acessível (WCAG 2.1 AA/AAA) e offline-first para estu
 - **Núcleo técnico de Biblioteconomia:** CDD expandida com subclasses `025.x`, `004–006` e `027.x`, **Guia rápido CDD × CDU** com sinais auxiliares, **Montador de Número de Chamada** (etiqueta de lombada com amostra didática Cutter-Sanborn + campo manual), **Citações ABNT NBR 10520:2023** e **Bibliografia do Projeto ordenada A–Z**.
 - **Exportação & Segurança:** exportação do projeto de pesquisa em **`.md`** e **`.txt`**, exportação de notas em **`.md`** e alerta inteligente de backup local.
 
-## Novidades da v3.4
+## Novidades da v3.5
 - **Guia interativo “Como funciona o BiblioAPP” no Menu Hambúrguer (`☰ Menu`) e no rodapé:** janela organizada em 4 abas (*Primeiros Passos*, *As 10 Áreas*, *Atalhos Integrados* e *Nuvem, Backup & PWA*) com botões diretos para abrir cada módulo.
 
-## Novidades da v3.4
+## Novidades da v3.5
 - **Vidro Diamante menos claro (prata-gelo fosco):** fundo, painéis translúcidos, topo, menu, modais e `ranhuras-prata-light.svg` rebaixados para tons prata-azulados mais fechados e confortáveis (`#9FB1C2` / `#D2DDE8`), eliminando excesso de brilho branco e mantendo contraste WCAG AA/AAA.
 
-## Novidades da v3.4
+## Novidades da v3.5
 - **Correção crítica de sintaxe JavaScript:** eliminadas 3 quebras de linha literais dentro de strings no `<script>` principal (`Exportar Notas .md` e atalho `Fichar` do Acervo) que bloqueavam a inicialização do Menu Hambúrguer, das abas e dos botões.
 - **EBT e nome clicáveis:** tanto o chip **`EBT · Emerson Balbueno Teles`** no canto superior direito quanto o cartão **`EBT · Emerson Balbueno Teles`** em *Meu perfil acadêmico* agora são botões clicáveis que abrem diretamente **Sobre Emerson Balbueno Teles**.
 
-## Novidades da v3.4
+## Novidades da v3.5
 - **Janela “Instalar BiblioAPP” totalmente interativa para celular (Android/iPhone) e PC:** abas clicáveis (*Celular Android*, *iPhone / iPad*, *Computador*), **QR Code offline escaneável** para abrir direto no celular, botão **Enviar link p/ WhatsApp**, **Copiar link**, **Compartilhar**, botão **Instalar agora** sempre clicável e verificação em tempo real do `manifest.webmanifest`.
 - **Manifesto resiliente:** ícones `any` e `maskable` em entradas separadas apontando para `icon-192.png` e `icon-512.png`, evitando 404 mesmo em atualizações parciais.
+
+## Novidades da v3.5 (Correção Responsiva Mobile / PWA)
+- **Fim da sobra e rolagem lateral no celular:** trava `overflow-x: clip` + `overscroll-behavior-x: none`, faixa superior enxuta no mobile (`☰`, `BiblioAPP`, `🔍`, `💛`, `♿`, `EBT`) cabendo com folga até em telas de 320px, com atalhos de **Busca Global**, **Pomodoro** e **Sair / Entrar Google** adicionados ao **☰ Menu**.
+- **Fim da sobreposição de textos e botões:** `.actions` e `.chips` migrados de CSS Grid `max-content` para Flexbox com quebra automática, `.title` com quebra limpa, `.cdu-table` encapsulada em contêiner com rolagem interna, margem negativa removida de `.profile-author-trigger`, quebra segura de URLs longas e trava de rolagem de fundo ao abrir o menu ou modais.

@@ -74,7 +74,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v3.4';
+      var CURRENT_CACHE = 'biblioapp-pwa-v3.5';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -128,7 +128,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v3.4 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v3.5 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1392,7 +1392,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v3.4 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v3.5 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1830,7 +1830,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v3.4 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v3.5 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1987,7 +1987,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v3.4 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v3.5 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2195,7 +2195,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v3.4 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v3.5 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2312,7 +2312,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v3.4 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v3.5 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2353,7 +2353,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v3.4 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v3.5 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2428,6 +2428,295 @@ html[data-contrast="high"] .inst-action-link {
   background: #000000 !important;
   color: #ffffff !important;
   border: 2px solid #ffe600 !important;
+}
+
+
+/* =====================================================================
+   v3.5 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   ===================================================================== */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+body.overlay-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.topbar,
+.topbar-inner,
+.app,
+.app-footer,
+.hero,
+.panel,
+.box,
+.item,
+.mini,
+.call,
+.quote-box,
+.abnt-preview,
+.bib-item {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.grid2 > *,
+.grid3 > *,
+.stats > *,
+.list > *,
+.checks > *,
+.links > *,
+.mini-grid > *,
+.profile-wrap > *,
+.filter-bar > *,
+.filter-bar-3 > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.field,
+.sel,
+.ta {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Quebra segura de textos longos e URLs para nunca vazar lateralmente */
+.item,
+.box,
+.call,
+.mini,
+.badge,
+.status,
+.cchip,
+.mono,
+.abnt-preview,
+.bib-text,
+.quote-box,
+.alert-strip {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.badge,
+.status,
+.cchip {
+  max-width: 100%;
+  height: auto;
+  padding: 4px 10px;
+  line-height: 1.3;
+}
+
+.mono {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Corrige sobreposição de botões em .title e .actions (troca grid max-content por flexbox com quebra) */
+.title {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.title > div,
+.title > h2,
+.title > h3 {
+  min-width: 0;
+}
+
+.actions,
+.chips {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.actions > button,
+.actions > label,
+.chips > button {
+  max-width: 100%;
+}
+
+/* Remove margem negativa de .profile-author-trigger que vazava o cartão no celular */
+.profile-author-trigger {
+  width: 100%;
+  margin: 0 !important;
+  padding: 8px;
+  max-width: 100%;
+}
+
+.modal-card {
+  max-width: calc(100vw - 24px);
+  overflow-x: hidden;
+}
+
+.drawer-panel {
+  max-width: 90vw;
+}
+
+/* Layout mobile enxuto e 100% contido na largura do aparelho (320px–760px) */
+@media (max-width: 760px) {
+  .topbar-inner {
+    padding: 8px 10px;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .topbar-left {
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .hamburger-btn {
+    min-height: 36px;
+    padding: 0 7px;
+    border-radius: 10px;
+  }
+
+  .brand-mark {
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .brand-copy {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .brand-title {
+    font-size: 0.92rem;
+  }
+
+  .author-strip {
+    font-size: 0.66rem;
+    max-width: 100%;
+  }
+
+  .topbar-right {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  /* Move Pomodoro, Instalar e Sair para dentro do ☰ Menu no mobile para a faixa superior caber sem sobra */
+  #btn-pomo-topo,
+  #install-top-btn,
+  #google-logout-btn {
+    display: none !important;
+  }
+
+  .btn-hud-tool,
+  .btn-pix,
+  .btn-a11y {
+    min-height: 36px;
+    padding: 0 7px;
+    border-radius: 10px;
+  }
+
+  .auth-chip {
+    padding: 3px 5px;
+    min-height: 36px;
+  }
+
+  .auth-avatar {
+    min-width: 30px;
+    height: 26px;
+    padding: 0 5px;
+    font-size: 0.65rem;
+  }
+
+  .app {
+    padding: 10px 10px 26px;
+  }
+
+  .hero {
+    padding: 14px 12px;
+    border-radius: 18px;
+  }
+
+  .hero h1 {
+    font-size: 1.38rem;
+  }
+
+  .panel {
+    padding: 12px 10px;
+    margin-top: 12px;
+    border-radius: 18px;
+  }
+
+  .box {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .mini,
+  .item,
+  .call {
+    padding: 11px;
+    border-radius: 14px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+
+  .stats .mini:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+  }
+
+  .profile-wrap {
+    gap: 10px;
+  }
+
+  .filter-bar,
+  .filter-bar-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .filter-bar .sel,
+  .filter-bar-3 .sel {
+    width: 100% !important;
+  }
+
+  .inst-device-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .app-footer {
+    margin: 0 10px 20px;
+    padding: 12px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-logo {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2587,6 +2876,14 @@ html[data-contrast="high"] .inst-action-link {
       </div>
 
       <div>
+        <p class="drawer-group-label">Atalhos Rápidos</p>
+        <div class="drawer-nav-list">
+          <button id="btn-gsearch-drawer" class="drawer-nav-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-search"></use></svg></span>Busca Global (Ctrl+K)</span><span class="nav-num">🔍</span></button>
+          <button id="btn-pomo-drawer" class="drawer-nav-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-clock"></use></svg></span>Cronômetro Pomodoro</span><span id="pomo-drawer-time" class="nav-num">25:00</span></button>
+        </div>
+      </div>
+
+      <div>
         <p class="drawer-group-label">Ajuda &amp; Guia de Uso</p>
         <button id="btn-guia-drawer" class="drawer-guide-btn" type="button" aria-haspopup="dialog" aria-controls="modal-guia">
           <span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</span>
@@ -2633,7 +2930,8 @@ html[data-contrast="high"] .inst-action-link {
         <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg>
         <span>Apoiar o projeto (Pix)</span>
       </button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.4 · WCAG · Offline-First</p>
+      <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.5 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -2642,7 +2940,7 @@ html[data-contrast="high"] .inst-action-link {
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.4 · Vidro Cristalino</div>
+        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.5 · Vidro Cristalino</div>
         <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
         <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
       </div>
@@ -2983,7 +3281,7 @@ html[data-contrast="high"] .inst-action-link {
       <div class="box">
         <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>Guia Rápido: CDD × CDU &amp; Sinais Auxiliares</h2><span class="tiny">Síntese técnica</span></div>
         <p class="tiny" style="margin:0 0 8px"><strong>CDD (Dewey):</strong> estritamente hierárquica/enumerativa (mínimo 3 dígitos antes do ponto). <strong>CDU (Otlet &amp; La Fontaine):</strong> analítico-sintética, dispensa zeros finais obrigatórios e combina assuntos com sinais auxiliares:</p>
-        <table class="cdu-table">
+        <div class="timetable-wrap"><table class="cdu-table">
           <thead><tr><th>Sinal CDU</th><th>Função</th><th>Exemplo</th></tr></thead>
           <tbody>
             <tr><td class="cdu-sym">+</td><td>Adição / coordenação (dois assuntos)</td><td>02+069 (Biblioteconomia e Museologia)</td></tr>
@@ -2994,7 +3292,7 @@ html[data-contrast="high"] .inst-action-link {
             <tr><td class="cdu-sym">(1/9)</td><td>Auxiliar comum de lugar</td><td>027.7(81) (Bibliotecas universitárias no Brasil)</td></tr>
             <tr><td class="cdu-sym">"..."</td><td>Auxiliar comum de tempo</td><td>02"20" (Biblioteconomia no século XXI)</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
 
@@ -3199,7 +3497,7 @@ html[data-contrast="high"] .inst-action-link {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.4 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.5 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -3415,7 +3713,7 @@ html[data-contrast="high"] .inst-action-link {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.4</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.5</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -4495,7 +4793,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.4', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.5', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -4782,6 +5080,7 @@ function runGlobalSearch() {
 }
 
 $('btn-gsearch-topo')?.addEventListener('click', (e) => openGSearch(e.currentTarget));
+$('btn-gsearch-drawer')?.addEventListener('click', (e) => openGSearch(e.currentTarget));
 $('btn-close-gsearch')?.addEventListener('click', closeGSearch);
 $('modal-gsearch')?.addEventListener('click', (e) => { if (e.target === $('modal-gsearch')) closeGSearch(); });
 $('gsearch-input')?.addEventListener('input', runGlobalSearch);
@@ -4843,6 +5142,7 @@ function renderPomoUI() {
   const t = fmtClock(pomoRem);
   if ($('pomo-display')) $('pomo-display').textContent = t;
   if ($('pomo-topo-time')) $('pomo-topo-time').textContent = t;
+  if ($('pomo-drawer-time')) $('pomo-drawer-time').textContent = t;
   if ($('btn-pomo-topo')) $('btn-pomo-topo').classList.toggle('is-running', pomoRunning);
   if ($('pomo-start-btn')) $('pomo-start-btn').textContent = pomoRunning ? 'Pausar' : 'Iniciar';
   if ($('pomo-sessions')) $('pomo-sessions').textContent = 'Sessões concluídas hoje: ' + readPomoStats();
@@ -4888,6 +5188,7 @@ function closePomo() {
 window.biblioClosePomo = closePomo;
 
 $('btn-pomo-topo')?.addEventListener('click', (e) => openPomo(e.currentTarget));
+$('btn-pomo-drawer')?.addEventListener('click', (e) => openPomo(e.currentTarget));
 $('btn-close-pomo')?.addEventListener('click', closePomo);
 $('modal-pomo')?.addEventListener('click', (e) => { if (e.target === $('modal-pomo')) closePomo(); });
 $('pomo-start-btn')?.addEventListener('click', togglePomo);
@@ -5136,6 +5437,15 @@ document.querySelectorAll('[data-guide-go]').forEach((b) => {
     if (target) show(target);
   });
 });
+
+
+/* --- TRAVA DE ROLAGEM DE FUNDO QUANDO MENU/MODAL ESTIVER ABERTO --- */
+function syncOverlayLock() {
+  const anyOpen = ['drawer-backdrop','modal-pix','modal-autor','modal-a11y','modal-instalar','modal-gsearch','modal-pomo','modal-guia']
+    .some((id) => { const el = document.getElementById(id); return el && !el.hidden; });
+  document.body.classList.toggle('overlay-open', anyOpen);
+}
+new MutationObserver(syncOverlayLock).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
 
 function init() {
   applySkin(document.documentElement.getAttribute('data-skin') || 'original', false);
@@ -5509,7 +5819,7 @@ init();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
         ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Verifique upload' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v3.4)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Service Worker offline (v3.5)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
         ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -5768,11 +6078,15 @@ function syncAuthBadge(user) {
     if (userText) userText.textContent = full;
     if (userAvatar) userAvatar.textContent = initials(full);
     if (logoutBtn) logoutBtn.textContent = 'Sair';
+    const dlbl = document.getElementById('btn-logout-drawer-label');
+    if (dlbl) dlbl.textContent = 'Sair da conta Google';
   } else {
     const full = readProfileName() || 'Emerson Balbueno Teles';
     if (userText) userText.textContent = full + ' (Local)';
     if (userAvatar) userAvatar.textContent = initials(full);
     if (logoutBtn) logoutBtn.textContent = 'Entrar Google';
+    const dlbl = document.getElementById('btn-logout-drawer-label');
+    if (dlbl) dlbl.textContent = 'Entrar com Google (Nuvem)';
   }
 }
 window.biblioSyncAuthBadge = () => syncAuthBadge(currentAuthUser);
@@ -5802,7 +6116,7 @@ async function pushToCloud(manual) {
     const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
     await setDoc(ref, {
       appId: 'biblioapp',
-      version: '3.4',
+      version: '3.5',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
@@ -5929,6 +6243,10 @@ localModeBtn?.addEventListener('click', enterLocalMode);
 btnPush?.addEventListener('click', () => pushToCloud(true));
 btnPull?.addEventListener('click', () => pullFromCloud(true));
 
+document.getElementById('btn-logout-drawer')?.addEventListener('click', () => {
+  if (window.biblioCloseDrawer) window.biblioCloseDrawer();
+  logoutBtn?.click();
+});
 logoutBtn?.addEventListener('click', async () => {
   if (!currentAuthUser) {
     try { localStorage.removeItem(LOCAL_MODE_KEY); } catch {}
