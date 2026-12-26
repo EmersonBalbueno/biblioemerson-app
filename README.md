@@ -1,18 +1,11 @@
-# BiblioAPP (v2.5)
+# BiblioAPP (v2.6)
 
 **Autoria:** Emerson Balbueno Teles  
-Aplicativo PWA futurista e offline-first para estudantes e pesquisadores de Biblioteconomia: formação por semestre, cadastro completo de disciplinas, agenda, notas, acervo, links, consulta e treino de CDD, painel de pesquisa, guia/checklist ABNT, mural, perfil acadêmico e backup local em JSON.
+Aplicativo PWA futurista, acessível (WCAG 2.1 AA/AAA) e offline-first para estudantes e pesquisadores de Biblioteconomia.
 
-## Novidades da v2.5
-- **Identidade atualizada:** renomeado para **BiblioAPP**, com novos ícones (`icon.svg`, `icon-192.png`, `icon-512.png`), autoria fixa na faixa superior e modal **Sobre Emerson Balbueno Teles** (`autor-config.js`).
-- **Visual futurista & Menu Hambúrguer (`☰ Menu`):** navegação categorizada em gaveta lateral com acesso rápido às 10 áreas do app.
-- **5 Paletas de cores:** **Original** (Cyber Marinho), **Petróleo**, **Lilás**, **Acervo** e **Claro Editorial** (salvas localmente).
-- **4 Opções de layout:** **Dashboard HUD**, **Modular Grid**, **Compacto** e **Minimalista**.
-- **Apoio via Pix (`pix-config.js`):** botão destacado na barra superior e no menu com cópia rápida da chave.
-- **Isolamento de Service Worker (`biblioapp-pwa-v2.5`) e Guardião de Integridade:** impede conflito de cache com outros aplicativos hospedados no mesmo domínio do GitHub Pages.
-- **Correções técnicas:** corrigido o Treino Rápido da CDD e a quebra de linha dos trabalhos cadastrados por disciplina; 100% compatível com os dados locais já salvos anteriormente.
-
-## Como publicar no GitHub Pages (`biblioemerson-app`)
-1. Extraia o ZIP em uma pasta vazia.
-2. Envie `index.html`, `pix-config.js`, `autor-config.js`, `manifest.webmanifest`, `sw.js`, `icon.svg`, `icon-192.png`, `icon-512.png`, `README.md` e `.github/workflows/guardiao-integridade.yml` para a raiz do repositório `biblioemerson-app`.
-3. Aguarde 1 a 2 minutos e pressione `Ctrl + F5` em `https://emersonbalbueno.github.io/biblioemerson-app/`.
+## Novidades da v2.6
+- **Painel de Acessibilidade WCAG 2.1 AA/AAA (`Acessibilidade`):** Alto Contraste (preto/branco/amarelo AAA), Tamanho da Fonte (`100%`, `115%`, `130%`), Leitura Facilitada, Baixo Estímulo Sensorial e Leitura em Voz Alta (TTS pt-BR), com salvamento local e aplicação instantânea antes da pintura da tela.
+- **Ranhuras densas prateadas (`ranhuras-prata-dark.svg` e `ranhuras-prata-light.svg`):** acabamento metálico escovado com sulcos chanfrados e nós dourados nas 5 paletas (automaticamente suspenso no modo Baixo Estímulo e Alto Contraste).
+- **Ícones dourados destacados (`.gold-ic-chip`):** conjunto vetorial próprio em ouro luminoso dentro de medalhões grafite-ouro na barra superior, no menu hambúrguer, nos chips do topo e nos cabeçalhos das seções.
+- **Botão Instalar PWA corrigido e completo:** captura precoce do `beforeinstallprompt` no `<head>`, ícones `any` e `maskable` separados no `manifest.webmanifest` + `apple-touch-icon.png`, instalação nativa em 1 toque quando disponível e janela inteligente de diagnóstico/instruções por aparelho (Android, iPhone/iPad, PC) quando o navegador exigir instalação pelo menu.
+- **Preservado integralmente:** 5 paletas (*Original*, *Petróleo*, *Lilás*, *Acervo*, *Claro Editorial*), 4 layouts (*Dashboard HUD*, *Modular Grid*, *Compacto*, *Minimalista*), Pix solidário (`balbueno2027pesq.indep@gmail.com`), **Sobre Emerson Balbueno Teles**, login Google (Firebase), dados locais (`bef-*`) e travas de integridade.

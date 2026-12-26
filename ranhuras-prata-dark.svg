@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="agD" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DCE8F8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#A8BDD6" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="agDiag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6F1FF" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#9EB4CE" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F0F7FF" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="goldNode" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2B8"/>
+      <stop offset="55%" stop-color="#E5B443"/>
+      <stop offset="100%" stop-color="#A87414"/>
+    </linearGradient>
+  </defs>
+  <!-- Ranhuras horizontais densas em prata escovada -->
+  <g stroke="url(#agD)" stroke-width="0.95">
+    <line x1="0" y1="8" x2="220" y2="8"/>
+    <line x1="0" y1="20" x2="220" y2="20" stroke-opacity="0.55"/>
+    <line x1="0" y1="34" x2="220" y2="34"/>
+    <line x1="0" y1="48" x2="220" y2="48" stroke-opacity="0.5"/>
+    <line x1="0" y1="64" x2="220" y2="64"/>
+    <line x1="0" y1="78" x2="220" y2="78" stroke-opacity="0.6"/>
+    <line x1="0" y1="94" x2="220" y2="94"/>
+    <line x1="0" y1="110" x2="220" y2="110" stroke-opacity="0.5"/>
+    <line x1="0" y1="126" x2="220" y2="126"/>
+    <line x1="0" y1="142" x2="220" y2="142" stroke-opacity="0.6"/>
+    <line x1="0" y1="158" x2="220" y2="158"/>
+    <line x1="0" y1="174" x2="220" y2="174" stroke-opacity="0.55"/>
+    <line x1="0" y1="190" x2="220" y2="190"/>
+    <line x1="0" y1="206" x2="220" y2="206" stroke-opacity="0.55"/>
+  </g>
+  <!-- Micro-ranhuras diagonais usinadas -->
+  <g stroke="url(#agDiag)" stroke-width="0.85">
+    <line x1="-20" y1="110" x2="110" y2="-20"/>
+    <line x1="-20" y1="220" x2="220" y2="-20"/>
+    <line x1="90" y1="240" x2="240" y2="90"/>
+  </g>
+  <!-- Sulcos metálicos chanfrados (sombra profunda + friso prateado vivo) -->
+  <g stroke="#03070D" stroke-width="2.2" stroke-opacity="0.62" fill="none">
+    <path d="M0 36 H56 L74 18 H148 L166 36 H220"/>
+    <path d="M0 108 H38 L56 126 H134 L152 108 H220"/>
+    <path d="M0 178 H68 L86 160 H164 L182 178 H220"/>
+  </g>
+  <g stroke="#D8E6F7" stroke-width="1.25" stroke-opacity="0.34" fill="none">
+    <path d="M0 38 H58 L76 20 H146 L164 38 H220"/>
+    <path d="M0 110 H36 L54 128 H136 L154 110 H220"/>
+    <path d="M0 180 H70 L88 162 H162 L180 180 H220"/>
+  </g>
+  <!-- Nós metálicos dourados destacados nos vértices -->
+  <polygon points="74,18 78.5,22.5 74,27 69.5,22.5" fill="url(#goldNode)" fill-opacity="0.72"/>
+  <polygon points="152,108 156.5,112.5 152,117 147.5,112.5" fill="url(#goldNode)" fill-opacity="0.72"/>
+  <polygon points="86,160 90.5,164.5 86,169 81.5,164.5" fill="url(#goldNode)" fill-opacity="0.68"/>
+  <circle cx="166" cy="36" r="2.2" fill="#E6F2FF" fill-opacity="0.48"/>
+  <circle cx="56" cy="126" r="2.2" fill="#E6F2FF" fill-opacity="0.48"/>
+</svg>

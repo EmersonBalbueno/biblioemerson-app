@@ -1,10 +1,10 @@
 /**
  * sw.js — Service Worker Offline-First com Isolamento Estrito de Escopo
- * BiblioAPP · v2.5
+ * BiblioAPP · v2.6
  * Autoria: Emerson Balbueno Teles
  */
 
-const CACHE_NAME = 'biblioapp-pwa-v2.5';
+const CACHE_NAME = 'biblioapp-pwa-v2.6';
 const OWN_PREFIXES = ['biblioapp-pwa-', 'biblioemerson-pwa-'];
 
 const ASSETS = [
@@ -13,9 +13,14 @@ const ASSETS = [
   './pix-config.js',
   './autor-config.js',
   './manifest.webmanifest',
+  './ranhuras-prata-dark.svg',
+  './ranhuras-prata-light.svg',
   './icon.svg',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-maskable-192.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png'
 ];
 
 async function sanearCachesNoEscopo() {
@@ -26,14 +31,11 @@ async function sanearCachesNoEscopo() {
     keys.map(async (key) => {
       if (key === CACHE_NAME) return;
 
-      // Remove apenas versões antigas do próprio BiblioAPP / BiblioEmerson
       if (OWN_PREFIXES.some((p) => key.startsWith(p))) {
         await caches.delete(key);
         return;
       }
 
-      // Preserva caches de outros aplicativos no mesmo domínio (ex.: Caderno de Estudo, Trilha),
-      // removendo somente entradas que apontem para o escopo do BiblioAPP.
       try {
         const foreignCache = await caches.open(key);
         const reqs = await foreignCache.keys();
@@ -95,7 +97,6 @@ self.addEventListener('fetch', (event) => {
   const myScope = self.registration ? self.registration.scope : new URL('./', self.location.href).href;
   if (!url.href.startsWith(myScope)) return;
 
-  // Configurações editáveis (Pix e Sobre o Autor): network-first com fallback isolado
   if (url.pathname.endsWith('/pix-config.js') || url.pathname.endsWith('/autor-config.js')) {
     event.respondWith(
       fetch(request, { cache: 'no-cache' })
@@ -117,7 +118,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navegação: network-first com fallback offline estrito no cache do BiblioAPP
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request, { cache: 'no-cache' })
@@ -142,7 +142,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Demais ativos locais: cache-first isolado com revalidação em segundo plano
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(request, { ignoreSearch: true }).then((cached) => {

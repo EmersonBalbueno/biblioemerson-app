@@ -2,14 +2,21 @@
   "id": "./",
   "name": "BiblioAPP — Biblioteconomia, Estudo e Pesquisa",
   "short_name": "BiblioAPP",
-  "description": "Aplicativo PWA futurista para estudantes e pesquisadores de Biblioteconomia: formação por semestre, disciplinas, agenda, notas, acervo, CDD, pesquisa, ABNT e backup local.",
+  "description": "Aplicativo PWA futurista e acessível (WCAG 2.1 AA/AAA) para Biblioteconomia: formação por semestre, disciplinas, agenda, notas, acervo, CDD, pesquisa, ABNT e backup local.",
   "lang": "pt-BR",
-  "start_url": "./index.html",
+  "dir": "ltr",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#0b1423",
   "theme_color": "#0b1423",
+  "prefer_related_applications": false,
   "categories": [
     "education",
     "books",
@@ -17,22 +24,34 @@
   ],
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-app-id="biblioapp" data-skin="original" data-layout="hud">
+<html lang="pt-BR" data-app-id="biblioapp" data-skin="original" data-layout="hud" data-contrast="normal" data-font-scale="100" data-easy-read="false" data-low-sensory="false">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-<link rel="apple-touch-icon" href="./icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,13 +34,43 @@
     }
     root.setAttribute('data-skin', skin);
     root.setAttribute('data-layout', layout);
+
+    // Restaura acessibilidade WCAG antes da primeira pintura (zero flash)
+    try {
+      var a11yRaw = window.localStorage.getItem('biblioapp-a11y');
+      if (a11yRaw) {
+        var ap = JSON.parse(a11yRaw);
+        if (ap && typeof ap === 'object') {
+          root.setAttribute('data-contrast', ap.contrast === 'high' ? 'high' : 'normal');
+          root.setAttribute('data-font-scale', (ap.fontScale === '115' || ap.fontScale === '130') ? ap.fontScale : '100');
+          root.setAttribute('data-easy-read', ap.easyRead ? 'true' : 'false');
+          root.setAttribute('data-low-sensory', ap.lowSensory ? 'true' : 'false');
+        }
+      } else if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.setAttribute('data-low-sensory', 'true');
+      }
+    } catch (e) {}
+
+    // Captura precoce do evento nativo de instalação PWA (nunca perde o beforeinstallprompt!)
+    window.__biblioInstallPrompt = null;
+    window.__biblioInstalled = false;
+    window.addEventListener('beforeinstallprompt', function (ev) {
+      ev.preventDefault();
+      window.__biblioInstallPrompt = ev;
+      window.dispatchEvent(new CustomEvent('biblioapp:install-ready'));
+    });
+    window.addEventListener('appinstalled', function () {
+      window.__biblioInstallPrompt = null;
+      window.__biblioInstalled = true;
+      window.dispatchEvent(new CustomEvent('biblioapp:installed'));
+    });
     var tcMap = { original: '#0b1423', petroleo: '#081a24', lilas: '#151024', acervo: '#081c16', claro: '#e4edf3' };
     var tc = document.querySelector('meta[name="theme-color"]');
     if (tc) tc.setAttribute('content', tcMap[skin] || '#0b1423');
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v2.5';
+      var CURRENT_CACHE = 'biblioapp-pwa-v2.6';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -1297,6 +1327,393 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
   .btn-pix, .btn-install-silver { padding: 0 9px; }
 }
 
+
+/* =====================================================================
+   v2.6 — RANHURAS DENSAS PRATEADAS, ÍCONES DOURADOS DESTACADOS & WCAG AAA
+   ===================================================================== */
+:root,
+html[data-skin="original"],
+html[data-skin="petroleo"],
+html[data-skin="lilas"],
+html[data-skin="acervo"] {
+  --groove-tex: url("./ranhuras-prata-dark.svg");
+  --silver-rim: rgba(214, 229, 245, 0.34);
+  --silver-rim-bright: rgba(240, 248, 255, 0.52);
+  --gold-chip-bg: linear-gradient(145deg, #253042 0%, #0d1420 56%, #1c2637 100%);
+  --gold-chip-border: #e5b443;
+  --gold-ic: #ffe899;
+}
+
+html[data-skin="claro"] {
+  --groove-tex: url("./ranhuras-prata-light.svg");
+  --silver-rim: rgba(114, 138, 162, 0.42);
+  --silver-rim-bright: rgba(255, 255, 255, 0.90);
+  --gold-chip-bg: linear-gradient(145deg, #273447 0%, #111824 58%, #1e2a3b 100%);
+  --gold-chip-border: #cf9620;
+  --gold-ic: #ffe899;
+}
+
+/* Fundo e superfícies revestidos com ranhuras densas prateadas */
+body {
+  background-image:
+    var(--groove-tex),
+    radial-gradient(circle at 12% 8%, var(--glow-a), transparent 40%),
+    radial-gradient(circle at 88% 82%, var(--glow-b), transparent 42%),
+    linear-gradient(180deg, var(--bg2), var(--bg));
+  background-size: 220px 220px, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+.topbar {
+  background-image: var(--groove-tex);
+  background-size: 220px 220px;
+  border-bottom: 1.5px solid var(--silver-rim);
+}
+
+.hero,
+.panel,
+.box,
+.app-footer {
+  background-image: var(--groove-tex);
+  background-size: 220px 220px;
+  border-color: var(--silver-rim);
+  box-shadow:
+    inset 0 1px 0 var(--silver-rim-bright),
+    inset 0 0 0 1px rgba(210, 226, 244, 0.08),
+    var(--shadow-card);
+}
+
+.hero {
+  border: 1.5px solid var(--gold-line);
+  box-shadow:
+    inset 0 0 0 1.5px var(--silver-rim),
+    inset 0 1px 0 var(--silver-rim-bright),
+    var(--shadow-card);
+}
+
+.drawer-panel,
+.modal-card {
+  background-image: var(--groove-tex), var(--drawer-bg);
+  background-size: 220px 220px, auto;
+}
+
+.modal-card {
+  background-image: var(--groove-tex), var(--modal-bg);
+}
+
+/* Sprite SVG oculto */
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Medalhão / Chip de Ícone Dourado Destacado */
+.gold-ic-chip {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--gold-chip-bg);
+  border: 1.35px solid var(--gold-chip-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 220, 0.32),
+    0 0 10px rgba(229, 180, 67, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold-ic);
+}
+
+.gold-ic-chip-sm {
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+}
+
+.ic {
+  width: 16px;
+  height: 16px;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.ic-sm {
+  width: 14px;
+  height: 14px;
+}
+
+.gold-ic-chip .ic {
+  filter: drop-shadow(0 0 4px rgba(255, 226, 128, 0.45));
+}
+
+.drawer-nav-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.title-with-ic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botão Acessibilidade na barra superior */
+.btn-a11y {
+  appearance: none;
+  min-height: 38px;
+  padding: 0 10px 0 7px;
+  border-radius: 12px;
+  border: 1.35px solid var(--gold-line);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-a11y:hover {
+  border-color: var(--a);
+  transform: translateY(-1px);
+}
+
+.a11y-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffe066;
+  box-shadow: 0 0 8px #ffe066;
+  display: inline-block;
+}
+.a11y-dot[hidden] { display: none !important; }
+
+/* Painel Acessibilidade & Modal Instalar */
+.a11y-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.a11y-toggle-copy strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.a11y-toggle-copy span {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--mut);
+  line-height: 1.4;
+}
+
+.a11y-switch {
+  min-width: 86px;
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1.25px solid var(--line-strong);
+  background: var(--input-bg);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.a11y-switch[aria-pressed="true"] {
+  background: linear-gradient(135deg, #fff0b8 0%, #e7b33e 55%, #c98e1d 100%);
+  color: #1a1204;
+  border-color: #946410;
+}
+
+.a11y-scale-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.diag-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diag-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.81rem;
+}
+
+.diag-ok { color: var(--ok); font-weight: 800; }
+.diag-warn { color: var(--w); font-weight: 800; }
+
+.install-steps {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* =====================================================================
+   ESTADOS WCAG 2.1 AA/AAA (FONTE · LEITURA FACILITADA · BAIXO ESTÍMULO · ALTO CONTRASTE)
+   ===================================================================== */
+html[data-font-scale="115"] { font-size: 115%; }
+html[data-font-scale="130"] { font-size: 130%; }
+
+html[data-easy-read="true"] body {
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  word-spacing: 0.08em;
+}
+
+html[data-easy-read="true"] p,
+html[data-easy-read="true"] li,
+html[data-easy-read="true"] .small,
+html[data-easy-read="true"] .tiny {
+  line-height: 1.78 !important;
+  max-width: 70ch;
+}
+
+html[data-low-sensory="true"] body,
+html[data-low-sensory="true"] .topbar,
+html[data-low-sensory="true"] .hero,
+html[data-low-sensory="true"] .panel,
+html[data-low-sensory="true"] .box,
+html[data-low-sensory="true"] .app-footer,
+html[data-low-sensory="true"] .drawer-panel,
+html[data-low-sensory="true"] .modal-card {
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-low-sensory="true"] *,
+html[data-low-sensory="true"] *::before,
+html[data-low-sensory="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+html[data-contrast="high"] {
+  --bg: #000000;
+  --bg2: #000000;
+  --surface: #000000;
+  --surface-solid: #000000;
+  --surface-2: #0a0a0a;
+  --input-bg: #000000;
+  --line: #ffffff;
+  --line-strong: #ffe600;
+  --txt: #ffffff;
+  --mut: #ffffff;
+  --a: #ffe600;
+  --b: #ffe600;
+  --c: #ffe600;
+  --w: #ffe600;
+  --d: #ffe600;
+  --ok: #ffe600;
+  --btn-txt: #000000;
+  --gold: #ffe600;
+  --gold-line: #ffe600;
+  --topbar-bg: #000000;
+  --drawer-bg: #000000;
+  --modal-bg: #000000;
+  --quote-bg: #000000;
+  --quote-line: #ffe600;
+  --quote-txt: #ffffff;
+  --danger-bg: #000000;
+  --danger-txt: #ffe600;
+  --gold-chip-bg: #000000;
+  --gold-chip-border: #ffe600;
+  --gold-ic: #ffe600;
+  --shadow-card: none;
+}
+
+html[data-contrast="high"] body,
+html[data-contrast="high"] .topbar,
+html[data-contrast="high"] .hero,
+html[data-contrast="high"] .panel,
+html[data-contrast="high"] .box,
+html[data-contrast="high"] .item,
+html[data-contrast="high"] .mini,
+html[data-contrast="high"] .call,
+html[data-contrast="high"] .app-footer,
+html[data-contrast="high"] .drawer-panel,
+html[data-contrast="high"] .modal-card {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+  box-shadow: none !important;
+}
+
+html[data-contrast="high"] .btn,
+html[data-contrast="high"] .btn-pix,
+html[data-contrast="high"] .btn-install-silver,
+html[data-contrast="high"] .tab.active,
+html[data-contrast="high"] .choice-pill.active,
+html[data-contrast="high"] .a11y-switch[aria-pressed="true"] {
+  background: #ffe600 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  animation: none !important;
+}
+
+html[data-contrast="high"] .ghost,
+html[data-contrast="high"] .tag,
+html[data-contrast="high"] .danger,
+html[data-contrast="high"] .hamburger-btn,
+html[data-contrast="high"] .btn-a11y,
+html[data-contrast="high"] .drawer-autor-btn,
+html[data-contrast="high"] .modal-close,
+html[data-contrast="high"] .field,
+html[data-contrast="high"] .sel,
+html[data-contrast="high"] .ta {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+@media (max-width: 760px) {
+  .a11y-label-full { display: none; }
+  .btn-a11y { padding: 0 7px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1307,9 +1724,32 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 </head>
 <body>
 
+<!-- SPRITE DE ÍCONES VETORIAIS DOURADOS (ZERO DEPENDÊNCIA EXTERNA) -->
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="ic-menu" viewBox="0 0 24 24"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></symbol>
+  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 4h6l1 6 3 3H5l3-3 1-6z"/></symbol>
+  <symbol id="ic-grad" viewBox="0 0 24 24"><path d="M2 9.5L12 4l10 5.5L12 15 2 9.5z"/><path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/><path d="M22 9.5v6"/></symbol>
+  <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="ic-note" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><line x1="9" y1="7.5" x2="16" y2="7.5"/></symbol>
+  <symbol id="ic-hash" viewBox="0 0 24 24"><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="10" y1="4" x2="8" y2="20"/><line x1="16" y1="4" x2="14" y2="20"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></symbol>
+  <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7-4.5-9.2-8.7A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 5.3c-2.2 4.2-9.2 8.7-9.2 8.7z"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="ic-a11y" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M4.5 8.5h15"/><path d="M12 8.5v5.5"/><path d="M8.5 20l3.5-6 3.5 6"/></symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20.5 11l-6.3 1.8L12 19l-2.2-6.2L3.5 11l6.3-1.8z"/></symbol>
+  <symbol id="ic-volume" viewBox="0 0 24 24"><polygon points="4 9.5 9 9.5 14 5.5 14 18.5 9 14.5 4 14.5"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/><path d="M20 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="ic-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><polyline points="9 12 11 14 15.5 9.5"/></symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+
 <div id="auth-overlay" class="auth-overlay">
   <div class="auth-card">
-    <div class="pill">🔐 Acesso protegido · BiblioAPP</div>
+    <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span>Acesso protegido · BiblioAPP</div>
     <h2>Entre com sua conta Google</h2>
     <p>O <strong>BiblioAPP</strong> utiliza autenticação Google para proteger o acesso ao seu ambiente de estudo, organização e pesquisa em Biblioteconomia.</p>
     <p class="tiny" style="margin-top:8px">Autoria: <strong style="color:var(--gold)">Emerson Balbueno Teles</strong></p>
@@ -1326,7 +1766,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
   <div class="topbar-inner">
     <div class="topbar-left">
       <button id="btn-open-drawer" class="hamburger-btn" type="button" aria-label="Abrir menu principal do BiblioAPP" aria-expanded="false" aria-controls="nav-drawer">
-        <span aria-hidden="true">☰</span>
+        <span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-menu"></use></svg></span>
         <span class="hamburger-label">Menu</span>
       </button>
 
@@ -1346,13 +1786,19 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
     <div class="topbar-right">
       <button id="btn-pix-topo" class="btn-pix" type="button" aria-label="Apoiar o BiblioAPP via Pix" title="Apoiar (Pix)">
-        <span aria-hidden="true">💛</span>
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg>
         <span class="pix-label-full">Apoiar (Pix)</span>
       </button>
 
-      <button id="install-top-btn" class="btn-install-silver" type="button" aria-label="Instalar BiblioAPP como aplicativo PWA" title="Instalar App">
-        <span aria-hidden="true">⬇</span>
+      <button id="install-top-btn" class="btn-install-silver" type="button" aria-label="Instalar BiblioAPP como aplicativo PWA" title="Instalar BiblioAPP">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"></use></svg>
         <span class="install-label-full">Instalar</span>
+      </button>
+
+      <button id="btn-a11y-topo" class="btn-a11y" type="button" aria-haspopup="dialog" aria-controls="modal-a11y" aria-label="Abrir painel de Acessibilidade WCAG" title="Acessibilidade WCAG">
+        <span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-a11y"></use></svg></span>
+        <span class="a11y-label-full">Acessibilidade</span>
+        <span id="a11y-active-dot" class="a11y-dot" hidden aria-hidden="true"></span>
       </button>
 
       <div id="auth-user" class="auth-user" hidden>
@@ -1381,28 +1827,28 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
       <div>
         <p class="drawer-group-label">Visão Geral</p>
         <div class="drawer-nav-list">
-          <button class="drawer-nav-btn active" data-p="inicio" type="button"><span>🏠 Início</span><span class="nav-num">01</span></button>
-          <button class="drawer-nav-btn" data-p="mural" type="button"><span>📌 Mural</span><span class="nav-num">02</span></button>
+          <button class="drawer-nav-btn active" data-p="inicio" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-home"></use></svg></span>Início</span><span class="nav-num">01</span></button>
+          <button class="drawer-nav-btn" data-p="mural" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-pin"></use></svg></span>Mural</span><span class="nav-num">02</span></button>
         </div>
       </div>
 
       <div>
         <p class="drawer-group-label">Vida Acadêmica</p>
         <div class="drawer-nav-list">
-          <button class="drawer-nav-btn" data-p="formacao" type="button"><span>🎓 Formação &amp; Disciplinas</span><span class="nav-num">03</span></button>
-          <button class="drawer-nav-btn" data-p="agenda" type="button"><span>📅 Agenda</span><span class="nav-num">04</span></button>
-          <button class="drawer-nav-btn" data-p="notas" type="button"><span>📝 Notas</span><span class="nav-num">05</span></button>
-          <button class="drawer-nav-btn" data-p="perfil" type="button"><span>👤 Perfil &amp; Backup</span><span class="nav-num">06</span></button>
+          <button class="drawer-nav-btn" data-p="formacao" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-grad"></use></svg></span>Formação &amp; Disciplinas</span><span class="nav-num">03</span></button>
+          <button class="drawer-nav-btn" data-p="agenda" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-calendar"></use></svg></span>Agenda</span><span class="nav-num">04</span></button>
+          <button class="drawer-nav-btn" data-p="notas" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-note"></use></svg></span>Notas</span><span class="nav-num">05</span></button>
+          <button class="drawer-nav-btn" data-p="perfil" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Perfil &amp; Backup</span><span class="nav-num">06</span></button>
         </div>
       </div>
 
       <div>
         <p class="drawer-group-label">Ferramentas Técnicas</p>
         <div class="drawer-nav-list">
-          <button class="drawer-nav-btn" data-p="acervo" type="button"><span>📚 Acervo</span><span class="nav-num">07</span></button>
-          <button class="drawer-nav-btn" data-p="cdd" type="button"><span>🔢 CDD &amp; Treino</span><span class="nav-num">08</span></button>
-          <button class="drawer-nav-btn" data-p="pesquisa" type="button"><span>🔬 Pesquisa &amp; ABNT</span><span class="nav-num">09</span></button>
-          <button class="drawer-nav-btn" data-p="links" type="button"><span>🔗 Links de Pesquisa</span><span class="nav-num">10</span></button>
+          <button class="drawer-nav-btn" data-p="acervo" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Acervo</span><span class="nav-num">07</span></button>
+          <button class="drawer-nav-btn" data-p="cdd" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>CDD &amp; Treino</span><span class="nav-num">08</span></button>
+          <button class="drawer-nav-btn" data-p="pesquisa" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-search"></use></svg></span>Pesquisa &amp; ABNT</span><span class="nav-num">09</span></button>
+          <button class="drawer-nav-btn" data-p="links" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-link"></use></svg></span>Links de Pesquisa</span><span class="nav-num">10</span></button>
         </div>
       </div>
 
@@ -1429,15 +1875,23 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
     </div>
 
     <div class="drawer-foot">
+      <button id="btn-a11y-drawer" class="drawer-autor-btn" type="button">
+        <span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-a11y"></use></svg></span>Acessibilidade (WCAG)</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <button id="btn-install-drawer" class="btn-install-silver" type="button" style="width:100%">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"></use></svg>
+        <span>Instalar BiblioAPP (PWA)</span>
+      </button>
       <button id="btn-autor-drawer" class="drawer-autor-btn" type="button">
-        <span>Sobre Emerson Balbueno Teles</span>
+        <span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Sobre Emerson Balbueno Teles</span>
         <span aria-hidden="true">→</span>
       </button>
       <button id="btn-pix-drawer" class="btn-pix" type="button" style="width:100%">
-        <span aria-hidden="true">💛</span>
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg>
         <span>Apoiar o projeto (Pix)</span>
       </button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v2.5 · PWA Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v2.6 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -1446,21 +1900,21 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="pill">⚡ BiblioAPP · v2.5 · HUD Acadêmico</div>
+        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v2.6 · HUD Metálico</div>
         <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
-        <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico e backup local em um ambiente futurista.</p>
+        <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
       </div>
     </div>
 
     <div class="install-row">
-      <button id="install-app-btn" class="btn-install-silver" type="button">⬇ Instalar BiblioAPP</button>
-      <span id="install-app-status" class="install-msg">Publique esta pasta em um link HTTPS para instalar como app no Android ou PC.</span>
+      <button id="install-app-btn" class="btn-install-silver" type="button"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"></use></svg>Instalar BiblioAPP</button>
+      <span id="install-app-status" class="install-msg">Verificando suporte à instalação PWA...</span>
     </div>
     <div class="install-row hero-chips">
-      <span class="install-chip">📱 PWA instalável</span>
-      <span class="install-chip">💾 Offline-first</span>
-      <span class="install-chip">🎨 5 Paletas &amp; 4 Layouts</span>
-      <span class="install-chip">🔒 Login Google</span>
+      <span class="install-chip"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-download"></use></svg></span>PWA instalável</span>
+      <span class="install-chip"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-a11y"></use></svg></span>WCAG 2.1 AA/AAA</span>
+      <span class="install-chip"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>5 Paletas &amp; 4 Layouts</span>
+      <span class="install-chip"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span>Login Google</span>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Navegação rápida do BiblioAPP">
@@ -1480,7 +1934,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
   <section class="panel active" data-s="inicio">
     <div class="grid2">
       <div class="box">
-        <div class="title"><h2>Meu perfil acadêmico</h2><span id="home-level" class="badge">Graduação</span></div>
+        <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Meu perfil acadêmico</h2><span id="home-level" class="badge">Graduação</span></div>
         <div class="profile-wrap">
           <div id="home-avatar" class="avatar">EB</div>
           <div>
@@ -1492,7 +1946,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
         <div id="home-profile-meta" class="meta" style="margin-top:12px"></div>
       </div>
       <div class="box">
-        <div class="title"><h2>Próximo passo</h2><span class="tiny">Agenda</span></div>
+        <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-calendar"></use></svg></span>Próximo passo</h2><span class="tiny">Agenda</span></div>
         <div id="home-next" class="call"></div>
         <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))">
           <button class="tag" data-go="agenda" type="button">Abrir agenda</button>
@@ -1503,7 +1957,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
       </div>
     </div>
     <div class="box" style="margin-top:16px">
-      <div class="title"><h2>Visão geral</h2><span class="tiny">Telemetria automática</span></div>
+      <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>Visão geral</h2><span class="tiny">Telemetria automática</span></div>
       <div class="stats">
         <div class="mini"><div class="num" id="st-tasks">0</div><div class="small">Pendências</div></div>
         <div class="mini"><div class="num" id="st-notes">0</div><div class="small">Notas</div></div>
@@ -1526,7 +1980,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
   <section class="panel" data-s="formacao">
     <div class="grid2">
       <div class="box">
-        <div class="title"><h2>Trilha por semestre</h2><span class="tiny">Graduação em Biblioteconomia</span></div>
+        <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-grad"></use></svg></span>Trilha por semestre</h2><span class="tiny">Graduação em Biblioteconomia</span></div>
         <label for="sem-select">Semestre atual</label>
         <select id="sem-select" class="sel"><option value="1">1º semestre</option><option value="2">2º semestre</option><option value="3">3º semestre</option><option value="4">4º semestre</option><option value="5">5º semestre</option><option value="6">6º semestre</option><option value="7">7º semestre</option><option value="8">8º semestre</option></select>
         <div class="call small" id="sem-goal" style="margin-top:12px"></div>
@@ -1605,7 +2059,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
   <section class="panel" data-s="agenda">
     <div class="grid2">
       <div class="box">
-        <div class="title"><h2>Novo compromisso</h2><span class="tiny">Agenda</span></div>
+        <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-calendar"></use></svg></span>Novo compromisso</h2><span class="tiny">Agenda</span></div>
         <label for="task-title">Título</label><input id="task-title" class="field" placeholder="Ex.: Revisar leituras de Organização da Informação" />
         <div class="grid2" style="margin-top:12px">
           <div><label for="task-date">Data e hora</label><input id="task-date" class="field" type="datetime-local" /></div>
@@ -1623,7 +2077,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
   <section class="panel" data-s="notas">
     <div class="box">
-      <div class="title"><h2>Nova nota</h2><span class="tiny">Fichamentos, conceitos e resumos</span></div>
+      <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-note"></use></svg></span>Nova nota</h2><span class="tiny">Fichamentos, conceitos e resumos</span></div>
       <label for="note-title">Título</label><input id="note-title" class="field" placeholder="Ex.: Representação temática" />
       <label for="note-body" style="margin-top:12px">Conteúdo</label><textarea id="note-body" class="ta" placeholder="Registre ideias, dúvidas, resumos e referências."></textarea>
       <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="note-save" class="btn" type="button">Salvar</button><button id="note-clear" class="ghost" type="button">Limpar</button></div>
@@ -1633,7 +2087,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
   <section class="panel" data-s="acervo">
     <div class="box">
-      <div class="title"><h2>Novo item no acervo</h2><span class="tiny">Livros, artigos, links e arquivos</span></div>
+      <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Novo item no acervo</h2><span class="tiny">Livros, artigos, links e arquivos</span></div>
       <div class="grid3">
         <div><label for="item-title">Título</label><input id="item-title" class="field" placeholder="Ex.: Introdução à Biblioteconomia" /></div>
         <div><label for="item-type">Tipo</label><select id="item-type" class="sel"><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select></div>
@@ -1647,7 +2101,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
   <section class="panel" data-s="links">
     <div class="grid2">
-      <div class="box"><div class="title"><h2>Links fixos de pesquisa</h2><span class="tiny">Sugestões úteis</span></div><div id="default-links" class="links"></div></div>
+      <div class="box"><div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-link"></use></svg></span>Links fixos de pesquisa</h2><span class="tiny">Sugestões úteis</span></div><div id="default-links" class="links"></div></div>
       <div class="box">
         <div class="title"><h2>Adicionar link</h2><span class="tiny">Personalizado</span></div>
         <label for="link-title">Título</label><input id="link-title" class="field" placeholder="Ex.: BRAPCI" />
@@ -1661,7 +2115,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
   <section class="panel" data-s="cdd">
     <div class="grid2">
       <div class="box">
-        <div class="title"><h2>Consultar CDD</h2><span class="tiny">Número → assunto</span></div>
+        <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>Consultar CDD</h2><span class="tiny">Número → assunto</span></div>
         <div class="grid2" style="grid-template-columns:1fr auto"><input id="cdd-code" class="field" placeholder="Ex.: 020, 025.4, 370, 910" /><button id="cdd-search" class="btn" type="button">Consultar</button></div>
         <div class="chips" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(90px,max-content))">
           <button class="tag cdd-sug" data-code="020" type="button">020</button><button class="tag cdd-sug" data-code="025" type="button">025</button><button class="tag cdd-sug" data-code="370" type="button">370</button><button class="tag cdd-sug" data-code="610" type="button">610</button><button class="tag cdd-sug" data-code="780" type="button">780</button><button class="tag cdd-sug" data-code="910" type="button">910</button>
@@ -1687,7 +2141,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
   <section class="panel" data-s="pesquisa">
     <div class="grid2">
       <div class="box">
-        <div class="title"><h2>Área inicial de pesquisa</h2><span class="tiny">Projeto, artigo e TCC</span></div>
+        <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-search"></use></svg></span>Área inicial de pesquisa</h2><span class="tiny">Projeto, artigo e TCC</span></div>
         <div class="grid2"><div><label for="res-theme">Tema</label><input id="res-theme" class="field" placeholder="Ex.: Competência em informação em bibliotecas universitárias" /></div><div><label for="res-title">Título provisório</label><input id="res-title" class="field" placeholder="Ex.: Mediação da informação..." /></div></div>
         <label for="res-problem" style="margin-top:12px">Problema / pergunta</label><textarea id="res-problem" class="ta" placeholder="Qual pergunta seu trabalho pretende responder?"></textarea>
         <label for="res-objective" style="margin-top:12px">Objetivo geral</label><textarea id="res-objective" class="ta" placeholder="Ex.: analisar, identificar, compreender, mapear..."></textarea>
@@ -1793,7 +2247,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
   <section class="panel" data-s="mural">
     <div class="box">
-      <div class="title"><h2>Nova dica no mural</h2><span class="tiny">Experiências e lembretes</span></div>
+      <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-pin"></use></svg></span>Nova dica no mural</h2><span class="tiny">Experiências e lembretes</span></div>
       <div class="grid2"><div><label for="mural-text">Mensagem</label><textarea id="mural-text" class="ta" placeholder="Ex.: criar uma pasta para artigos de representação temática e outra para normas ABNT."></textarea></div><div><label for="mural-tag">Etiqueta</label><input id="mural-tag" class="field" placeholder="Organização, ABNT, Leitura" /></div></div>
       <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="mural-save" class="btn" type="button">Publicar</button><button id="mural-clear" class="ghost" type="button">Limpar</button><button id="mural-clear-all" class="danger" type="button">Limpar mural</button></div>
     </div>
@@ -1802,8 +2256,9 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v2.5 · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v2.6 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+    <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
     <button id="btn-autor-footer" class="footer-link" type="button">Sobre Emerson Balbueno Teles</button>
     <button id="btn-pix-footer" class="footer-link" type="button">Apoiar (Pix)</button>
   </div>
@@ -1824,7 +2279,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
       <p id="pix-benef" class="tiny" style="margin:0;color:var(--gold);font-weight:800"></p>
       <p id="pix-tipo" class="tiny" style="margin:0"></p>
       <code id="pix-chave" class="pix-key-code"></code>
-      <button id="btn-copy-pix" class="btn-pix" type="button" style="width:100%;min-height:42px;animation:none">📋 Copiar chave Pix</button>
+      <button id="btn-copy-pix" class="btn-pix" type="button" style="width:100%;min-height:42px;animation:none"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"></use></svg>Copiar chave Pix</button>
     </div>
     <div id="pix-box-pendente" class="modal-box" hidden>
       <p class="small" style="margin:0;color:var(--gold);font-weight:800">Chave Pix não configurada</p>
@@ -1852,6 +2307,97 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
     <div id="autor-proj-box" class="modal-box" hidden>
       <p class="modal-eyebrow" style="margin:0">Iniciativas educacionais relacionadas</p>
       <ul id="autor-proj-list" class="autor-list"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ACESSIBILIDADE WCAG 2.1 AA/AAA -->
+<div id="modal-a11y" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="a11y-modal-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <p class="modal-eyebrow">WCAG 2.1 AA/AAA · Conforto Visual &amp; Leitura</p>
+        <h2 id="a11y-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-a11y"></use></svg></span>Acessibilidade</h2>
+      </div>
+      <button id="btn-close-a11y" class="modal-close" type="button" aria-label="Fechar painel de Acessibilidade">Fechar</button>
+    </div>
+
+    <div class="a11y-toggle-row">
+      <div class="a11y-toggle-copy">
+        <strong>Alto Contraste (WCAG AAA)</strong>
+        <span>Fundo preto puro, texto branco e contornos amarelo-ouro de contraste máximo.</span>
+      </div>
+      <button id="a11y-btn-contrast" class="a11y-switch" type="button" aria-pressed="false">Desligado</button>
+    </div>
+
+    <div class="a11y-toggle-row">
+      <div class="a11y-toggle-copy">
+        <strong>Leitura Facilitada</strong>
+        <span>Aumenta o espaçamento entre linhas, palavras e letras para leitura mais confortável.</span>
+      </div>
+      <button id="a11y-btn-easyread" class="a11y-switch" type="button" aria-pressed="false">Desligado</button>
+    </div>
+
+    <div class="a11y-toggle-row">
+      <div class="a11y-toggle-copy">
+        <strong>Baixo Estímulo Sensorial</strong>
+        <span>Desativa animações, brilhos e ranhuras de fundo para uma interface serena e estática.</span>
+      </div>
+      <button id="a11y-btn-lowsensory" class="a11y-switch" type="button" aria-pressed="false">Desligado</button>
+    </div>
+
+    <div class="modal-box">
+      <p class="modal-eyebrow" style="margin:0">Tamanho da fonte</p>
+      <div class="a11y-scale-row" role="group" aria-label="Escolher tamanho da fonte">
+        <button class="choice-pill a11y-scale-btn" data-font-choice="100" type="button" aria-pressed="true">100% Padrão</button>
+        <button class="choice-pill a11y-scale-btn" data-font-choice="115" type="button" aria-pressed="false">115% Grande</button>
+        <button class="choice-pill a11y-scale-btn" data-font-choice="130" type="button" aria-pressed="false">130% Extra</button>
+      </div>
+    </div>
+
+    <div class="modal-box">
+      <p class="modal-eyebrow" style="margin:0">Leitura em Voz Alta (TTS · Português)</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <button id="a11y-btn-speak" class="btn" type="button" style="display:inline-flex;align-items:center;gap:6px"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-volume"></use></svg>Ler seção ativa</button>
+        <button id="a11y-btn-stop" class="ghost" type="button" style="display:inline-flex;align-items:center;gap:6px"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-stop"></use></svg>Parar leitura</button>
+        <select id="a11y-tts-rate" class="sel" aria-label="Velocidade da leitura em voz alta" style="width:auto;min-height:40px;padding:0 10px">
+          <option value="0.9">Pausada (0,9×)</option>
+          <option value="1.05" selected>Equilibrada (1,05×)</option>
+          <option value="1.2">Ágil (1,2×)</option>
+        </select>
+      </div>
+      <p id="a11y-tts-status" class="tiny" style="margin:0">Toque em “Ler seção ativa” para ouvir o conteúdo da tela aberta.</p>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end">
+      <button id="a11y-btn-reset" class="ghost" type="button">Restaurar padrões</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL INSTALAR BIBLIOAPP (DIAGNÓSTICO PWA + INSTALAÇÃO NATIVA + GUIA POR APARELHO) -->
+<div id="modal-instalar" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inst-modal-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <p class="modal-eyebrow">Aplicativo Instalável · PWA Offline-First</p>
+        <h2 id="inst-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-download"></use></svg></span>Instalar BiblioAPP</h2>
+      </div>
+      <button id="btn-close-instalar" class="modal-close" type="button" aria-label="Fechar janela de instalação">Fechar</button>
+    </div>
+
+    <p id="inst-modal-lead" class="small" style="margin:0"></p>
+
+    <ul id="inst-diag-list" class="diag-list"></ul>
+
+    <div id="inst-steps-box" class="modal-box">
+      <p id="inst-steps-title" class="modal-eyebrow" style="margin:0">Como instalar neste aparelho</p>
+      <ol id="inst-steps-list" class="install-steps"></ol>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button id="btn-inst-native-now" class="btn" type="button" hidden style="display:inline-flex;align-items:center;gap:6px"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"></use></svg>Instalar agora</button>
+      <button id="btn-inst-refresh-sw" class="ghost" type="button">Atualizar cache offline</button>
     </div>
   </div>
 </div>
@@ -1932,6 +2478,8 @@ const persist = () => {
   save(K.pf, S.profile); save(K.sb, S.subjects);
 };
 
+window.biblioShowToast = showToast;
+window.biblioCloseDrawer = closeDrawer;
 function showToast(msg) {
   const el = $('app-toast');
   if (!el) return;
@@ -2103,6 +2651,8 @@ document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape') {
     closePixModal();
     closeAutorModal();
+    if (window.biblioCloseA11y) window.biblioCloseA11y();
+    if (window.biblioCloseInstall) window.biblioCloseInstall();
     closeDrawer();
   }
 });
@@ -2489,7 +3039,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '2.5', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '2.6', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -2548,11 +3098,215 @@ init();
 
 <script id="biblioapp-pwa">
 (() => {
-  const installBtns = [document.getElementById('install-app-btn'), document.getElementById('install-top-btn')].filter(Boolean);
-  const installStatus = document.getElementById('install-app-status');
-  let deferredPrompt = null;
+  const toast = (m) => (window.biblioShowToast ? window.biblioShowToast(m) : null);
+  const closeDrawer = () => (window.biblioCloseDrawer ? window.biblioCloseDrawer() : null);
 
-  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  /* =====================================================================
+     1. PAINEL DE ACESSIBILIDADE WCAG 2.1 AA/AAA + VOZ (TTS pt-BR)
+     ===================================================================== */
+  const A11Y_KEY = 'biblioapp-a11y';
+  const DEFAULT_A11Y = { contrast: 'normal', fontScale: '100', easyRead: false, lowSensory: false, ttsRate: '1.05' };
+  let a11yState = { ...DEFAULT_A11Y };
+  let a11yOpener = null;
+
+  try {
+    const raw = localStorage.getItem(A11Y_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && typeof p === 'object') a11yState = { ...DEFAULT_A11Y, ...p };
+    }
+  } catch {}
+
+  const elA11yModal = document.getElementById('modal-a11y');
+  const elA11yDot = document.getElementById('a11y-active-dot');
+  const btnContrast = document.getElementById('a11y-btn-contrast');
+  const btnEasyRead = document.getElementById('a11y-btn-easyread');
+  const btnLowSensory = document.getElementById('a11y-btn-lowsensory');
+  const selRate = document.getElementById('a11y-tts-rate');
+  const ttsStatus = document.getElementById('a11y-tts-status');
+
+  function applyA11y(savePref) {
+    const root = document.documentElement;
+    const contrastMode = a11yState.contrast === 'high' ? 'high' : 'normal';
+    const fontScale = (a11yState.fontScale === '115' || a11yState.fontScale === '130') ? a11yState.fontScale : '100';
+    const easyRead = Boolean(a11yState.easyRead);
+    const lowSensory = Boolean(a11yState.lowSensory);
+
+    root.setAttribute('data-contrast', contrastMode);
+    root.setAttribute('data-font-scale', fontScale);
+    root.setAttribute('data-easy-read', String(easyRead));
+    root.setAttribute('data-low-sensory', String(lowSensory));
+
+    if (btnContrast) {
+      btnContrast.setAttribute('aria-pressed', String(contrastMode === 'high'));
+      btnContrast.textContent = contrastMode === 'high' ? 'Ativo' : 'Desligado';
+    }
+    if (btnEasyRead) {
+      btnEasyRead.setAttribute('aria-pressed', String(easyRead));
+      btnEasyRead.textContent = easyRead ? 'Ativo' : 'Desligado';
+    }
+    if (btnLowSensory) {
+      btnLowSensory.setAttribute('aria-pressed', String(lowSensory));
+      btnLowSensory.textContent = lowSensory ? 'Ativo' : 'Desligado';
+    }
+    document.querySelectorAll('.a11y-scale-btn').forEach((b) => {
+      const on = b.dataset.fontChoice === fontScale;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (selRate) selRate.value = a11yState.ttsRate || '1.05';
+
+    const anyActive = contrastMode === 'high' || fontScale !== '100' || easyRead || lowSensory;
+    if (elA11yDot) elA11yDot.hidden = !anyActive;
+
+    if (savePref) {
+      try { localStorage.setItem(A11Y_KEY, JSON.stringify({ contrast: contrastMode, fontScale, easyRead, lowSensory, ttsRate: a11yState.ttsRate || '1.05' })); } catch {}
+    }
+  }
+
+  function openA11y(opener) {
+    closeDrawer();
+    a11yOpener = opener || document.activeElement;
+    applyA11y(false);
+    if (elA11yModal) elA11yModal.hidden = false;
+    const c = document.getElementById('btn-close-a11y');
+    if (c) c.focus();
+  }
+
+  function closeA11y() {
+    if (!elA11yModal || elA11yModal.hidden) return;
+    elA11yModal.hidden = true;
+    if (a11yOpener && typeof a11yOpener.focus === 'function') a11yOpener.focus();
+  }
+  window.biblioCloseA11y = closeA11y;
+
+  ['btn-a11y-topo', 'btn-a11y-drawer', 'btn-a11y-footer'].forEach((id) => {
+    const b = document.getElementById(id);
+    if (b) b.addEventListener('click', (e) => openA11y(e.currentTarget));
+  });
+  document.getElementById('btn-close-a11y')?.addEventListener('click', closeA11y);
+  elA11yModal?.addEventListener('click', (e) => { if (e.target === elA11yModal) closeA11y(); });
+
+  btnContrast?.addEventListener('click', () => {
+    a11yState.contrast = a11yState.contrast === 'high' ? 'normal' : 'high';
+    applyA11y(true);
+    toast(a11yState.contrast === 'high' ? 'Alto Contraste (WCAG AAA) ativado.' : 'Alto Contraste desativado.');
+  });
+  btnEasyRead?.addEventListener('click', () => {
+    a11yState.easyRead = !a11yState.easyRead;
+    applyA11y(true);
+    toast(a11yState.easyRead ? 'Leitura Facilitada ativada.' : 'Leitura Facilitada desativada.');
+  });
+  btnLowSensory?.addEventListener('click', () => {
+    a11yState.lowSensory = !a11yState.lowSensory;
+    applyA11y(true);
+    toast(a11yState.lowSensory ? 'Baixo Estímulo Sensorial ativado.' : 'Baixo Estímulo Sensorial desativado.');
+  });
+  document.querySelectorAll('.a11y-scale-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      a11yState.fontScale = btn.dataset.fontChoice || '100';
+      applyA11y(true);
+      toast('Tamanho da fonte ajustado para ' + a11yState.fontScale + '%.');
+    });
+  });
+  selRate?.addEventListener('change', () => {
+    a11yState.ttsRate = selRate.value;
+    applyA11y(true);
+  });
+  document.getElementById('a11y-btn-reset')?.addEventListener('click', () => {
+    stopSpeech();
+    a11yState = { ...DEFAULT_A11Y };
+    applyA11y(true);
+    toast('Padrões de acessibilidade restaurados.');
+  });
+
+  // TTS Web Speech API (pt-BR natural)
+  function pickBestPtVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    let best = null, bestScore = -999;
+    for (const v of voices) {
+      const lang = String(v.lang || '').toLowerCase();
+      if (!lang.startsWith('pt')) continue;
+      const full = (v.name + ' ' + v.voiceURI).toLowerCase();
+      let sc = lang === 'pt-br' || lang === 'pt_br' ? 70 : 20;
+      if (/natural|neural|wavenet|studio/.test(full)) sc += 90;
+      else if (/online|enhanced|premium|google/.test(full)) sc += 60;
+      if (/antonio|antônio|felipe|daniel|luciana|francisca/.test(full)) sc += 25;
+      if (sc > bestScore) { bestScore = sc; best = v; }
+    }
+    return best;
+  }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+    if (ttsStatus) ttsStatus.textContent = 'Leitura em voz alta parada.';
+  }
+
+  function speakActivePanel() {
+    if (!('speechSynthesis' in window)) {
+      if (ttsStatus) ttsStatus.textContent = 'Este navegador não suporta síntese de voz (Web Speech API).';
+      toast('Leitura em voz alta indisponível neste navegador.');
+      return;
+    }
+    const activePanel = document.querySelector('.panel.active');
+    if (!activePanel) return;
+    const rawText = (activePanel.innerText || activePanel.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!rawText) return;
+    stopSpeech();
+    const utter = new SpeechSynthesisUtterance(rawText.slice(0, 3500));
+    utter.lang = 'pt-BR';
+    utter.rate = parseFloat(a11yState.ttsRate || '1.05') || 1.05;
+    const v = pickBestPtVoice();
+    if (v) utter.voice = v;
+    utter.onstart = () => { if (ttsStatus) ttsStatus.textContent = 'Lendo a seção ativa em voz alta...'; };
+    utter.onend = () => { if (ttsStatus) ttsStatus.textContent = 'Leitura concluída.'; };
+    utter.onerror = () => { if (ttsStatus) ttsStatus.textContent = 'Não foi possível iniciar a leitura em voz alta.'; };
+    window.speechSynthesis.speak(utter);
+  }
+
+  document.getElementById('a11y-btn-speak')?.addEventListener('click', speakActivePanel);
+  document.getElementById('a11y-btn-stop')?.addEventListener('click', stopSpeech);
+  applyA11y(false);
+
+  /* =====================================================================
+     2. MOTOR DE INSTALAÇÃO PWA ROBUSTO (1 TOQUE NATIVO + MODAL INTELIGENTE)
+     ===================================================================== */
+  const installBtns = [
+    document.getElementById('install-app-btn'),
+    document.getElementById('install-top-btn'),
+    document.getElementById('btn-install-drawer')
+  ].filter(Boolean);
+  const installStatus = document.getElementById('install-app-status');
+  const instModal = document.getElementById('modal-instalar');
+  const instLead = document.getElementById('inst-modal-lead');
+  const instDiagList = document.getElementById('inst-diag-list');
+  const instStepsTitle = document.getElementById('inst-steps-title');
+  const instStepsList = document.getElementById('inst-steps-list');
+  const btnInstNativeNow = document.getElementById('btn-inst-native-now');
+  let instOpener = null;
+
+  const isStandalone = () =>
+    Boolean(window.__biblioInstalled) ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+
+  const isHttpsOrLocal = () =>
+    location.protocol === 'https:' ||
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1';
+
+  function detectPlatform() {
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const isFirefox = /Firefox/i.test(ua);
+    const isEdge = /Edg\//i.test(ua);
+    const isInApp = /FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
+    return { isIOS, isAndroid, isFirefox, isEdge, isInApp };
+  }
 
   function setInstallMessage(message) {
     if (installStatus) installStatus.textContent = message;
@@ -2560,51 +3314,201 @@ init();
 
   function syncInstallButtons() {
     const installed = isStandalone();
+    const hasNative = Boolean(window.__biblioInstallPrompt);
     const topBtn = document.getElementById('install-top-btn');
     if (topBtn) topBtn.hidden = installed;
+    if (btnInstNativeNow) {
+      btnInstNativeNow.hidden = installed || !hasNative;
+      btnInstNativeNow.style.display = (installed || !hasNative) ? 'none' : 'inline-flex';
+    }
+    if (installed) {
+      setInstallMessage('BiblioAPP já está instalado e rodando em modo aplicativo (offline ativo).');
+    } else if (hasNative) {
+      setInstallMessage('Instalação direta pronta! Toque em “Instalar BiblioAPP” para instalar em 1 toque.');
+    } else if (!isHttpsOrLocal()) {
+      setInstallMessage('Abra o BiblioAPP pelo link HTTPS publicado (GitHub Pages) para habilitar a instalação.');
+    } else {
+      setInstallMessage('Pronto para instalar e usar offline. Toque em “Instalar BiblioAPP” para iniciar.');
+    }
   }
 
-  async function triggerInstall() {
+  async function renderInstallModal(opener) {
+    closeDrawer();
+    instOpener = opener || document.activeElement;
+    const installed = isStandalone();
+    const hasNative = Boolean(window.__biblioInstallPrompt);
+    const secure = isHttpsOrLocal();
+    const plat = detectPlatform();
+
+    let swActive = false;
+    if ('serviceWorker' in navigator && secure) {
+      try {
+        const reg = await navigator.serviceWorker.getRegistration('./');
+        swActive = Boolean(reg && (reg.active || reg.waiting || reg.installing));
+      } catch {}
+    }
+
+    if (instDiagList) {
+      instDiagList.replaceChildren();
+      const rows = [
+        ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
+        ['Service Worker offline (v2.6)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Prompt nativo de 1 toque', installed ? 'Já instalado' : (hasNative ? 'Disponível agora' : 'Use o menu do navegador'), installed || hasNative]
+      ];
+      rows.forEach(([lbl, val, ok]) => {
+        const li = document.createElement('li');
+        li.className = 'diag-item';
+        const s1 = document.createElement('span');
+        s1.textContent = lbl;
+        const s2 = document.createElement('span');
+        s2.className = ok ? 'diag-ok' : 'diag-warn';
+        s2.textContent = val;
+        li.appendChild(s1);
+        li.appendChild(s2);
+        instDiagList.appendChild(li);
+      });
+    }
+
+    if (instStepsList) instStepsList.replaceChildren();
+    const steps = [];
+    if (installed) {
+      if (instLead) instLead.textContent = 'O BiblioAPP já está instalado neste aparelho e funcionando em modo aplicativo independente.';
+      if (instStepsTitle) instStepsTitle.textContent = 'Status do aplicativo';
+      steps.push('Abra o BiblioAPP diretamente pelo ícone na tela inicial do celular ou área de trabalho.');
+      steps.push('Para buscar uma nova versão publicada, use o botão “Atualizar cache offline” abaixo.');
+    } else if (!secure) {
+      if (instLead) instLead.textContent = 'Arquivos abertos diretamente da pasta local (file://) não permitem instalação PWA pelos navegadores.';
+      if (instStepsTitle) instStepsTitle.textContent = 'Como habilitar a instalação';
+      steps.push('Publique os arquivos no GitHub Pages (https://emersonbalbueno.github.io/biblioemerson-app/).');
+      steps.push('Abra o link HTTPS no Chrome ou Edge e toque em “Instalar BiblioAPP”.');
+    } else if (plat.isInApp) {
+      if (instLead) instLead.textContent = 'Você está usando um navegador interno (ex.: WhatsApp/Instagram), que bloqueia a instalação de aplicativos PWA.';
+      if (instStepsTitle) instStepsTitle.textContent = 'Como instalar em 2 passos';
+      steps.push('Toque no menu ⋮ (ou ícone de compartilhar) e escolha “Abrir no Chrome” ou “Abrir no Safari”.');
+      steps.push('No navegador principal, toque no botão “Instalar BiblioAPP”.');
+    } else if (plat.isIOS) {
+      if (instLead) instLead.textContent = 'No iPhone e iPad (Safari), a instalação do BiblioAPP é feita pelo botão Compartilhar:';
+      if (instStepsTitle) instStepsTitle.textContent = 'Instalar no iPhone / iPad (Safari)';
+      steps.push('Toque no ícone de Compartilhar (quadrado com seta para cima) na barra inferior do Safari.');
+      steps.push('Role as opções e toque em “Adicionar à Tela de Início”.');
+      steps.push('Confirme em “Adicionar” no canto superior direito.');
+    } else if (plat.isAndroid) {
+      if (instLead) instLead.textContent = hasNative
+        ? 'O seu navegador liberou a instalação direta em 1 toque! Clique em “Instalar agora” abaixo.'
+        : 'O navegador ainda não exibiu o aviso automático (isso ocorre se você já fechou o aviso antes ou se o app já estiver instalado). Instale manualmente em 2 toques:';
+      if (instStepsTitle) instStepsTitle.textContent = 'Instalar no Android (Chrome / Edge)';
+      steps.push('Toque nos três pontinhos (⋮) no canto superior direito do Chrome.');
+      steps.push('Toque em “Instalar aplicativo” ou “Adicionar à tela inicial” e confirme em “Instalar”.');
+    } else {
+      if (instLead) instLead.textContent = hasNative
+        ? 'Instalação direta liberada! Clique em “Instalar agora” abaixo para fixar o BiblioAPP no computador.'
+        : 'No computador (Chrome ou Edge), você pode instalar o BiblioAPP direto pela barra de endereço:';
+      if (instStepsTitle) instStepsTitle.textContent = plat.isFirefox ? 'Firefox (Computador)' : 'Instalar no PC (Chrome / Edge)';
+      if (plat.isFirefox) {
+        steps.push('O Firefox para computador não oferece instalação PWA nativa por padrão.');
+        steps.push('Para instalar como aplicativo independente com janela própria, abra o link do BiblioAPP no Google Chrome ou Microsoft Edge.');
+      } else {
+        steps.push('Olhe no canto direito da barra de endereço e clique no ícone de monitor com seta para baixo (Instalar BiblioAPP).');
+        steps.push('Ou abra o menu ⋮ do navegador → “Transmitir, salvar e compartilhar” → “Instalar BiblioAPP”.');
+      }
+    }
+
+    steps.forEach((txt) => {
+      const li = document.createElement('li');
+      li.textContent = txt;
+      instStepsList.appendChild(li);
+    });
+
+    syncInstallButtons();
+    if (instModal) instModal.hidden = false;
+    document.getElementById('btn-close-instalar')?.focus();
+  }
+
+  function closeInstallModal() {
+    if (!instModal || instModal.hidden) return;
+    instModal.hidden = true;
+    if (instOpener && typeof instOpener.focus === 'function') instOpener.focus();
+  }
+  window.biblioCloseInstall = closeInstallModal;
+
+  async function runNativeInstall() {
+    const promptEv = window.__biblioInstallPrompt;
+    if (!promptEv) return false;
+    try {
+      await promptEv.prompt();
+      const choice = await promptEv.userChoice;
+      window.__biblioInstallPrompt = null;
+      if (choice && choice.outcome === 'accepted') {
+        setInstallMessage('Instalação iniciada! O ícone do BiblioAPP aparecerá na tela inicial.');
+        toast('Instalação do BiblioAPP iniciada!');
+        closeInstallModal();
+      } else {
+        setInstallMessage('Instalação cancelada. Você pode instalar quando quiser pelo botão Instalar.');
+        toast('Instalação cancelada.');
+      }
+      syncInstallButtons();
+      return true;
+    } catch {
+      window.__biblioInstallPrompt = null;
+      syncInstallButtons();
+      return false;
+    }
+  }
+
+  async function handleInstallClick(ev) {
     if (isStandalone()) {
-      setInstallMessage('O BiblioAPP já está instalado neste aparelho.');
+      toast('O BiblioAPP já está instalado neste aparelho.');
+      renderInstallModal(ev.currentTarget);
       return;
     }
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const choice = await deferredPrompt.userChoice;
-      setInstallMessage(choice.outcome === 'accepted' ? 'Instalação iniciada. Veja o BiblioAPP na tela inicial.' : 'Instalação cancelada. Você pode tentar novamente depois.');
-      deferredPrompt = null;
-    } else {
-      setInstallMessage('Se o aviso não abrir automaticamente, use o menu do navegador: ⋮ > Instalar app ou Adicionar à tela inicial.');
+    if (window.__biblioInstallPrompt) {
+      const ok = await runNativeInstall();
+      if (ok) return;
     }
+    renderInstallModal(ev.currentTarget);
   }
 
-  installBtns.forEach((btn) => btn.addEventListener('click', triggerInstall));
-  syncInstallButtons();
+  installBtns.forEach((btn) => btn.addEventListener('click', handleInstallClick));
+  btnInstNativeNow?.addEventListener('click', runNativeInstall);
+  document.getElementById('btn-close-instalar')?.addEventListener('click', closeInstallModal);
+  instModal?.addEventListener('click', (e) => { if (e.target === instModal) closeInstallModal(); });
 
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    deferredPrompt = event;
-    setInstallMessage('Pronto para instalar. Toque no botão “Instalar BiblioAPP”.');
-  });
-
-  window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    syncInstallButtons();
-    setInstallMessage('BiblioAPP instalado com sucesso.');
-  });
-
-  if ('serviceWorker' in navigator) {
-    if (location.protocol === 'http:' || location.protocol === 'https:') {
-      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(() => {
-        if (isStandalone()) setInstallMessage('BiblioAPP aberto em modo instalado (offline ativo).');
-        else setInstallMessage('BiblioAPP pronto para uso offline. Para instalar, use o botão ou o menu do navegador.');
-      }).catch(() => {
-        setInstallMessage('Não foi possível ativar o modo offline.');
-      });
-    } else {
-      setInstallMessage('Publique esta pasta em um link HTTPS para ativar a instalação PWA e o login Google.');
+  document.getElementById('btn-inst-refresh-sw')?.addEventListener('click', async () => {
+    if (!('serviceWorker' in navigator) || !isHttpsOrLocal()) {
+      toast('Disponível apenas no link HTTPS publicado.');
+      return;
     }
+    try {
+      const reg = await navigator.serviceWorker.getRegistration('./');
+      if (reg) {
+        await reg.update();
+        if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        toast('Verificação de atualização concluída! Recarregue se houver nova versão.');
+      } else {
+        await navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' });
+        toast('Service Worker offline registrado!');
+      }
+      renderInstallModal(instOpener);
+    } catch {
+      toast('Não foi possível atualizar o cache offline agora.');
+    }
+  });
+
+  window.addEventListener('biblioapp:install-ready', syncInstallButtons);
+  window.addEventListener('biblioapp:installed', () => {
+    syncInstallButtons();
+    toast('BiblioAPP instalado com sucesso!');
+  });
+
+  if ('serviceWorker' in navigator && isHttpsOrLocal()) {
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then((reg) => {
+      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      syncInstallButtons();
+    }).catch(() => {
+      setInstallMessage('Não foi possível ativar o modo offline neste navegador.');
+    });
+  } else {
+    syncInstallButtons();
   }
 })();
 </script>
