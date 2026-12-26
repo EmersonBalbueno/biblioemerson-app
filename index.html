@@ -74,7 +74,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v3.2';
+      var CURRENT_CACHE = 'biblioapp-pwa-v3.3';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -128,7 +128,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v3.2 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v3.3 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1392,7 +1392,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v3.2 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v3.3 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1830,7 +1830,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v3.2 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v3.3 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1987,7 +1987,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v3.2 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v3.3 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2195,7 +2195,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v3.2 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v3.3 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2310,6 +2310,47 @@ html[data-contrast="high"] .drawer-guide-btn {
   .guide-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+
+/* =====================================================================
+   v3.3 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   ===================================================================== */
+.auth-chip-btn {
+  appearance: none;
+  color: var(--txt);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+.auth-chip-btn:hover {
+  border-color: var(--gold-line);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+}
+.profile-author-trigger {
+  appearance: none;
+  width: 100%;
+  padding: 8px;
+  margin: -8px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+}
+.profile-author-trigger:hover {
+  border-color: var(--gold-line);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+html[data-contrast="high"] .auth-chip-btn,
+html[data-contrast="high"] .profile-author-trigger {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -2416,7 +2457,7 @@ html[data-contrast="high"] .drawer-guide-btn {
       </button>
 
       <div id="auth-user" class="auth-user" hidden>
-        <span class="auth-chip"><span id="auth-avatar" class="auth-avatar">EBT</span><span id="auth-user-text" class="auth-name-text">Usuário</span></span>
+        <button id="btn-autor-chip" class="auth-chip auth-chip-btn" type="button" title="Sobre Emerson Balbueno Teles" aria-label="Abrir Sobre Emerson Balbueno Teles"><span id="auth-avatar" class="auth-avatar">EBT</span><span id="auth-user-text" class="auth-name-text">Emerson Balbueno Teles</span></button>
         <button id="google-logout-btn" class="btn-logout" type="button">Sair</button>
       </div>
     </div>
@@ -2513,7 +2554,7 @@ html[data-contrast="high"] .drawer-guide-btn {
         <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg>
         <span>Apoiar o projeto (Pix)</span>
       </button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.2 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.3 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -2522,7 +2563,7 @@ html[data-contrast="high"] .drawer-guide-btn {
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.2 · Vidro Cristalino</div>
+        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.3 · Vidro Cristalino</div>
         <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
         <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
       </div>
@@ -2561,14 +2602,14 @@ html[data-contrast="high"] .drawer-guide-btn {
     <div class="grid2" style="margin-top:12px">
       <div class="box">
         <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Meu perfil acadêmico</h2><span id="home-level" class="badge">Graduação</span></div>
-        <div class="profile-wrap">
+        <button id="btn-autor-home" class="profile-wrap profile-author-trigger" type="button" title="Sobre Emerson Balbueno Teles" aria-label="Abrir Sobre Emerson Balbueno Teles">
           <div id="home-avatar" class="avatar">EBT</div>
-          <div>
+          <div style="text-align:left">
             <h3 id="home-name" style="margin:0 0 6px;font-size:1.1rem">Emerson Balbueno Teles</h3>
             <div id="home-course-line" class="small mut">Biblioteconomia • UFPB • 3º período</div>
             <div class="tiny" style="margin-top:8px" id="home-profile-summary">Base técnica, estudo por semestre e preparação inicial para pesquisa.</div>
           </div>
-        </div>
+        </button>
         <div id="home-profile-meta" class="meta" style="margin-top:12px"></div>
       </div>
       <div class="box">
@@ -3079,7 +3120,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.2 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.3 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -3274,7 +3315,7 @@ html[data-contrast="high"] .drawer-guide-btn {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.2</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.3</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -3640,9 +3681,11 @@ $('btn-copy-pix').addEventListener('click', async () => {
   }
 });
 
-$('btn-autor-topo').addEventListener('click', (e) => openAutorModal(e.currentTarget));
-$('btn-autor-drawer').addEventListener('click', (e) => openAutorModal(e.currentTarget));
-$('btn-autor-footer').addEventListener('click', (e) => openAutorModal(e.currentTarget));
+$('btn-autor-topo')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
+$('btn-autor-drawer')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
+$('btn-autor-footer')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
+$('btn-autor-chip')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
+$('btn-autor-home')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
 $('btn-close-autor').addEventListener('click', closeAutorModal);
 $('modal-autor').addEventListener('click', (e) => { if (e.target === $('modal-autor')) closeAutorModal(); });
 
@@ -4092,15 +4135,8 @@ $('note-clear').onclick = () => { $('note-id').value = $('note-title').value = $
 $('btn-export-notes-md')?.addEventListener('click', () => {
   if (!S.notes.length) return showToast('Nenhuma nota para exportar.');
   const md = ['# Notas e Fichamentos — BiblioAPP', `_Exportado em ${new Date().toLocaleString('pt-BR')} · Autoria: ${S.profile.name || 'Emerson Balbueno Teles'}_`, '']
-    .concat(S.notes.map((n) => `## ${n.t}
-${n.subj ? `**Disciplina:** ${n.subj}  
-` : ''}${n.tags ? `**Tags:** ${n.tags}  
-` : ''}
-${n.b || ''}
-
----`))
-    .join('
-');
+    .concat(S.notes.map((n) => `## ${n.t}\n${n.subj ? `**Disciplina:** ${n.subj}  \n` : ''}${n.tags ? `**Tags:** ${n.tags}  \n` : ''}\n${n.b || ''}\n\n---`))
+    .join('\n');
   downloadTextFile('biblioapp-notas.md', md, 'text/markdown;charset=utf-8');
   showToast('Notas exportadas em biblioapp-notas.md!');
 });
@@ -4147,15 +4183,7 @@ function items() {
       $('note-title').value = `Fichamento: ${it.t}`;
       if ($('note-subj')) $('note-subj').value = it.subj || '';
       if ($('note-tags')) $('note-tags').value = ['fichamento', it.c ? 'CDD ' + it.c : '', it.tags || ''].filter(Boolean).join(', ');
-      $('note-body').value = `Fonte / Referência: ${it.d || it.t}
-${it.c ? 'CDD: ' + it.c + '
-' : ''}${it.u ? 'Link: ' + it.u + '
-' : ''}
-Ideias centrais:
-- 
-
-Citações / Páginas:
-- `;
+      $('note-body').value = `Fonte / Referência: ${it.d || it.t}\n${it.c ? 'CDD: ' + it.c + '\n' : ''}${it.u ? 'Link: ' + it.u + '\n' : ''}\nIdeias centrais:\n- \n\nCitações / Páginas:\n- `;
       $('note-body').focus();
       showToast('Modelo de fichamento preenchido em Notas!');
     };
@@ -4367,7 +4395,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.2', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.3', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -5278,7 +5306,7 @@ init();
       instDiagList.replaceChildren();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
-        ['Service Worker offline (v3.2)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Service Worker offline (v3.3)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
         ['Prompt nativo de 1 toque', installed ? 'Já instalado' : (hasNative ? 'Disponível agora' : 'Use o menu do navegador'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -5577,7 +5605,7 @@ async function pushToCloud(manual) {
     const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
     await setDoc(ref, {
       appId: 'biblioapp',
-      version: '3.2',
+      version: '3.3',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
