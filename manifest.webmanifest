@@ -1,11 +1,13 @@
 {
-  "name": "BiblioEmerson SuperApp",
-  "short_name": "BiblioEmerson",
-  "description": "SuperApp de Biblioteconomia com formação, disciplinas, CDD, pesquisa, ABNT e rotina acadêmica.",
-  "start_url": "./",
+  "id": "./",
+  "name": "BiblioAPP — Biblioteconomia, Estudo e Pesquisa",
+  "short_name": "BiblioAPP",
+  "description": "Aplicativo PWA futurista para estudantes e pesquisadores de Biblioteconomia: formação por semestre, disciplinas, agenda, notas, acervo, CDD, pesquisa, ABNT e backup local.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0b1423",
   "theme_color": "#0b1423",
   "categories": [
@@ -14,6 +16,12 @@
     "productivity"
   ],
   "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
@@ -26,6 +34,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "id": "./"
+  ]
 }

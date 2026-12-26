@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07111E"/>
+      <stop offset="52%" stop-color="#0E1E36"/>
+      <stop offset="100%" stop-color="#091628"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="40" y1="40" x2="472" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#59C8FF"/>
+      <stop offset="50%" stop-color="#39D98A"/>
+      <stop offset="100%" stop-color="#F3D98B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="120" x2="392" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7CE0FF"/>
+      <stop offset="100%" stop-color="#39D98A"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="84" stroke="url(#rim)" stroke-width="10" stroke-opacity="0.88"/>
+  <rect x="52" y="52" width="408" height="408" rx="64" stroke="#59C8FF" stroke-width="2.5" stroke-opacity="0.28"/>
+  <!-- Corner HUD ticks -->
+  <path d="M96 68 H144 M368 68 H416 M96 444 H144 M368 444 H416" stroke="#F3D98B" stroke-width="5" stroke-linecap="round" stroke-opacity="0.82"/>
+  <!-- Open futuristic book / info matrix emblem -->
+  <path d="M256 266 C214 240 162 232 112 240 V126 C164 118 214 128 256 156 C298 128 348 118 400 126 V240 C350 232 298 240 256 266 Z" fill="rgba(89,200,255,0.12)" stroke="url(#accent)" stroke-width="12" stroke-linejoin="round"/>
+  <line x1="256" y1="156" x2="256" y2="266" stroke="#F3D98B" stroke-width="8" stroke-linecap="round"/>
+  <line x1="146" y1="164" x2="218" y2="174" stroke="#59C8FF" stroke-width="6" stroke-linecap="round" stroke-opacity="0.72"/>
+  <line x1="146" y1="196" x2="218" y2="206" stroke="#59C8FF" stroke-width="6" stroke-linecap="round" stroke-opacity="0.52"/>
+  <line x1="294" y1="174" x2="366" y2="164" stroke="#39D98A" stroke-width="6" stroke-linecap="round" stroke-opacity="0.72"/>
+  <line x1="294" y1="206" x2="366" y2="196" stroke="#39D98A" stroke-width="6" stroke-linecap="round" stroke-opacity="0.52"/>
+  <!-- Star node -->
+  <path d="M256 84 L264 106 L286 114 L264 122 L256 144 L248 122 L226 114 L248 106 Z" fill="#F3D98B"/>
+  <!-- Wordmark -->
+  <text x="256" y="346" text-anchor="middle" fill="#EAF2FF" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="68" font-weight="900" letter-spacing="2">Biblio<tspan fill="#59C8FF">APP</tspan></text>
+  <text x="256" y="394" text-anchor="middle" fill="#F3D98B" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="5">BIBLIOTECONOMIA</text>
+</svg>

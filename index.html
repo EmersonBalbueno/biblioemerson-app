@@ -1,88 +1,1479 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-app-id="biblioapp" data-skin="original" data-layout="hud">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1423" />
+<meta name="author" content="Emerson Balbueno Teles" />
+<meta name="description" content="BiblioAPP — Ambiente futurista e offline-first para Biblioteconomia: formação por semestre, disciplinas, agenda, notas, acervo, CDD, pesquisa, ABNT, mural e backup local." />
 
 <link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="BiblioEmerson" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="BiblioAPP" />
 
-<title>BiblioEmerson SuperApp Final</title>
+<title>BiblioAPP — Biblioteconomia, Estudo e Pesquisa</title>
+
+<script src="./pix-config.js"></script>
+<script src="./autor-config.js"></script>
+<script id="biblioapp-preboot">
+(function () {
+  try {
+    var root = document.documentElement;
+    var skin = window.localStorage.getItem('biblioapp-skin') || 'original';
+    if (skin !== 'original' && skin !== 'petroleo' && skin !== 'lilas' && skin !== 'acervo' && skin !== 'claro') {
+      skin = 'original';
+    }
+    var layout = window.localStorage.getItem('biblioapp-layout') || 'hud';
+    if (layout !== 'hud' && layout !== 'modular' && layout !== 'compacto' && layout !== 'minimalista') {
+      layout = 'hud';
+    }
+    root.setAttribute('data-skin', skin);
+    root.setAttribute('data-layout', layout);
+    var tcMap = { original: '#0b1423', petroleo: '#081a24', lilas: '#151024', acervo: '#081c16', claro: '#e4edf3' };
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', tcMap[skin] || '#0b1423');
+
+    // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
+    if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+      var CURRENT_CACHE = 'biblioapp-pwa-v2.5';
+      var myScope = new URL('./', window.location.href).href;
+      var expectedSw = new URL('./sw.js', window.location.href).href;
+      if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
+        window.caches.keys().then(function (keys) {
+          keys.forEach(function (key) {
+            if (key === CURRENT_CACHE) return;
+            if (key.indexOf('biblioapp-pwa-') === 0 || key.indexOf('biblioemerson-pwa-') === 0) {
+              window.caches.delete(key).catch(function () {});
+              return;
+            }
+            window.caches.open(key).then(function (fc) {
+              return fc.keys().then(function (reqs) {
+                var removed = 0;
+                return Promise.all(reqs.map(function (req) {
+                  if (req && typeof req.url === 'string' && req.url.indexOf(myScope) === 0) {
+                    removed += 1;
+                    return fc.delete(req);
+                  }
+                  return Promise.resolve(false);
+                })).then(function () {
+                  if (removed > 0) {
+                    return fc.keys().then(function (left) {
+                      if (left.length === 0) return window.caches.delete(key);
+                    });
+                  }
+                });
+              });
+            }).catch(function () {});
+          });
+        }).catch(function () {});
+      }
+      if ('serviceWorker' in navigator && typeof navigator.serviceWorker.getRegistrations === 'function') {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (reg) {
+            if (!reg || reg.scope !== myScope) return;
+            var w = reg.active || reg.waiting || reg.installing;
+            var sUrl = w && w.scriptURL ? w.scriptURL.split('?')[0] : '';
+            if (sUrl && sUrl !== expectedSw) {
+              reg.unregister().catch(function () {});
+            } else {
+              if (reg.waiting) { try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {} }
+              try { reg.update().catch(function () {}); } catch (e) {}
+            }
+          });
+        }).catch(function () {});
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+
 <style>
-:root{--bg:#0b1423;--bg2:#07101b;--card:rgba(13,22,36,.92);--line:rgba(255,255,255,.08);--txt:#e8eef9;--mut:#9db0ca;--a:#59c8ff;--b:#39d98a;--c:#8b5cf6;--w:#fbbf24;--d:#fb7185;--ok:#9bf3c7}
-*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--txt);background:radial-gradient(circle at top,rgba(89,200,255,.14),transparent 28%),linear-gradient(180deg,var(--bg2),var(--bg));min-height:100vh}
-.app{max-width:1200px;margin:0 auto;padding:18px 14px 28px}.hero,.panel,.box,.item,.mini,.call{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border-radius:24px}.hero{padding:18px;position:sticky;top:10px;z-index:5;backdrop-filter:blur(10px)}.panel{display:none;padding:16px;margin-top:16px}.panel.active{display:block}.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:.84rem;font-weight:800}.hero h1{margin:10px 0 8px;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.03}.mut{color:var(--mut)}.small{font-size:.92rem;line-height:1.55}.tiny{font-size:.82rem;line-height:1.45;color:var(--mut)}
-.tabs,.grid2,.grid3,.stats,.list,.chips,.actions,.checks{display:grid;gap:12px}.tabs{grid-template-columns:repeat(9,minmax(0,1fr));margin-top:16px}.tab,.btn,.ghost,.danger,.tag{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);border-radius:16px;min-height:44px;padding:0 14px;font-weight:800;cursor:pointer}.tab.active{background:linear-gradient(135deg,rgba(89,200,255,.22),rgba(57,217,138,.18));border-color:rgba(89,200,255,.35)}.btn{border:none;background:linear-gradient(135deg,var(--a),var(--b));color:#072031}.danger{background:rgba(251,113,133,.14);color:#ffc1cb}.tag{min-height:34px;font-size:.82rem;padding:0 12px}.grid2{grid-template-columns:1.1fr .9fr}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(5,minmax(0,1fr))}.box,.mini,.item,.call{padding:14px}.title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}.title h2,.title h3,.item h3{margin:0;font-size:1rem}.num{font-size:1.7rem;font-weight:900;line-height:1;margin-bottom:8px}.field,.sel,.ta{width:100%;min-height:48px;border:1px solid rgba(255,255,255,.12);background:#09111d;color:var(--txt);border-radius:15px;padding:0 14px;outline:none}.ta{min-height:110px;padding:14px;resize:vertical}.field:focus,.sel:focus,.ta:focus{border-color:rgba(89,200,255,.55);box-shadow:0 0 0 4px rgba(89,200,255,.14)}label{display:block;font-size:.86rem;font-weight:800;margin:0 0 8px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.badge,.status,.cchip{display:inline-flex;align-items:center;gap:6px;padding:0 10px;min-height:30px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;font-weight:800;background:rgba(255,255,255,.05)}.status.ok{background:rgba(57,217,138,.14);color:var(--ok)}.status.open{background:rgba(251,191,36,.14);color:#ffe28d}.cchip{background:rgba(89,200,255,.14);color:#c6eeff;cursor:pointer}.progress{height:12px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;border:1px solid var(--line)}.progress span{display:block;height:100%;background:linear-gradient(135deg,var(--a),var(--b))}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(255,255,255,.05);padding:10px 12px;border-radius:14px;border:1px solid var(--line);font-size:.86rem;line-height:1.5}.checks{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.check{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.link{display:block;color:inherit;text-decoration:none}.link strong{display:block;margin-bottom:6px}.link span{display:block;color:var(--mut);font-size:.9rem;line-height:1.45}.profile-wrap{display:flex;gap:14px;align-items:center}.avatar{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#072031;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex:0 0 auto}.quote-box{padding:14px;border-radius:18px;background:rgba(139,92,246,.10);border:1px solid rgba(139,92,246,.22)}.quote-box em{display:block;font-size:1rem;line-height:1.55;color:#efe6ff;font-style:normal}.quote-box span{display:block;margin-top:8px;color:var(--mut);font-size:.86rem}.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.bullets{margin:8px 0 0 18px;padding:0;color:var(--mut);font-size:.9rem;line-height:1.55}
-.install-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.install-msg{color:var(--mut);font-size:.88rem;line-height:1.45}.install-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:.84rem;font-weight:700}
+/* =====================================================================
+   BIBLIOAPP v2.5 — 5 PALETAS DE LAYOUT + 4 MODOS DE INTERFACE FUTURISTA
+   ===================================================================== */
+:root,
+html[data-skin="original"] {
+  --bg: #0b1423;
+  --bg2: #060d18;
+  --surface: rgba(16, 29, 49, 0.90);
+  --surface-solid: #101d31;
+  --surface-2: rgba(21, 38, 62, 0.78);
+  --input-bg: #08111e;
+  --line: rgba(122, 180, 232, 0.18);
+  --line-strong: rgba(89, 200, 255, 0.42);
+  --txt: #eaf2ff;
+  --mut: #9fb4d1;
+  --a: #59c8ff;
+  --b: #39d98a;
+  --c: #8b5cf6;
+  --w: #fbbf24;
+  --d: #fb7185;
+  --ok: #9bf3c7;
+  --btn-txt: #051926;
+  --gold: #f3d98b;
+  --gold-line: rgba(228, 172, 52, 0.52);
+  --glow-a: rgba(89, 200, 255, 0.16);
+  --glow-b: rgba(57, 217, 138, 0.11);
+  --grid-line: rgba(89, 200, 255, 0.045);
+  --topbar-bg: rgba(7, 14, 26, 0.92);
+  --drawer-bg: linear-gradient(175deg, #0f1d33 0%, #091323 55%, #060d18 100%);
+  --modal-bg: linear-gradient(165deg, #12223a 0%, #0b1627 58%, #070f1c 100%);
+  --quote-bg: rgba(139, 92, 246, 0.12);
+  --quote-line: rgba(139, 92, 246, 0.30);
+  --quote-txt: #efe6ff;
+  --danger-bg: rgba(251, 113, 133, 0.14);
+  --danger-txt: #ffc1cb;
+  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+}
 
-.auth-locked .app{display:none}
-.auth-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(180deg,rgba(7,16,27,.96),rgba(11,20,35,.98));z-index:9999}
-.auth-card{width:min(100%,480px);border:1px solid var(--line);border-radius:28px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));box-shadow:0 22px 60px rgba(0,0,0,.34)}
-.auth-card h2{margin:0 0 8px;font-size:1.5rem}
-.auth-card p{margin:0;color:var(--mut);line-height:1.6}
-.auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.auth-note{margin-top:12px;color:var(--mut);font-size:.86rem;line-height:1.5}
-.auth-error{margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.22);color:#ffd1da;font-size:.88rem;display:none}
-.auth-user{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:12px}
-.auth-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:.84rem;font-weight:700}
-.auth-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#062031;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+html[data-skin="petroleo"] {
+  --bg: #081a24;
+  --bg2: #041118;
+  --surface: rgba(14, 38, 52, 0.90);
+  --surface-solid: #0e2634;
+  --surface-2: rgba(20, 50, 68, 0.78);
+  --input-bg: #07151e;
+  --line: rgba(124, 198, 224, 0.20);
+  --line-strong: rgba(56, 189, 248, 0.48);
+  --txt: #e8f5fa;
+  --mut: #9abbc9;
+  --a: #38bdf8;
+  --b: #2dd4bf;
+  --c: #60a5fa;
+  --w: #f5c34b;
+  --d: #fb7185;
+  --ok: #99f6e4;
+  --btn-txt: #041621;
+  --gold: #f3d98b;
+  --gold-line: rgba(228, 172, 52, 0.56);
+  --glow-a: rgba(56, 189, 248, 0.16);
+  --glow-b: rgba(228, 172, 52, 0.10);
+  --grid-line: rgba(56, 189, 248, 0.05);
+  --topbar-bg: rgba(5, 19, 27, 0.93);
+  --drawer-bg: linear-gradient(175deg, #102d3d 0%, #091d28 55%, #05121a 100%);
+  --modal-bg: linear-gradient(165deg, #123143 0%, #0b202d 58%, #06141d 100%);
+  --quote-bg: rgba(56, 189, 248, 0.10);
+  --quote-line: rgba(56, 189, 248, 0.28);
+  --quote-txt: #e0f5ff;
+  --danger-bg: rgba(251, 113, 133, 0.15);
+  --danger-txt: #ffc7d0;
+  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.68);
+}
 
-@media (max-width:1080px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.tabs,.stats,.grid2,.grid3,.checks{grid-template-columns:1fr}.hero{position:static}}
+html[data-skin="lilas"] {
+  --bg: #151024;
+  --bg2: #0d0919;
+  --surface: rgba(31, 24, 54, 0.90);
+  --surface-solid: #1f1836;
+  --surface-2: rgba(42, 33, 72, 0.78);
+  --input-bg: #110c20;
+  --line: rgba(183, 148, 244, 0.22);
+  --line-strong: rgba(183, 148, 244, 0.52);
+  --txt: #f2edff;
+  --mut: #b9add6;
+  --a: #b794f4;
+  --b: #63d8c4;
+  --c: #e6c770;
+  --w: #f5c34b;
+  --d: #fb7185;
+  --ok: #a7f3d0;
+  --btn-txt: #160d29;
+  --gold: #f3d98b;
+  --gold-line: rgba(230, 199, 112, 0.56);
+  --glow-a: rgba(183, 148, 244, 0.16);
+  --glow-b: rgba(230, 199, 112, 0.10);
+  --grid-line: rgba(183, 148, 244, 0.05);
+  --topbar-bg: rgba(16, 11, 29, 0.93);
+  --drawer-bg: linear-gradient(175deg, #271d45 0%, #19122e 55%, #0f0a1e 100%);
+  --modal-bg: linear-gradient(165deg, #291f47 0%, #1b1432 58%, #110c21 100%);
+  --quote-bg: rgba(183, 148, 244, 0.12);
+  --quote-line: rgba(230, 199, 112, 0.30);
+  --quote-txt: #f5efff;
+  --danger-bg: rgba(251, 113, 133, 0.16);
+  --danger-txt: #ffd1d9;
+  --shadow-card: 0 18px 40px -18px rgba(4, 2, 12, 0.72);
+}
+
+html[data-skin="acervo"] {
+  --bg: #081c16;
+  --bg2: #04120e;
+  --surface: rgba(15, 42, 34, 0.90);
+  --surface-solid: #0f2a22;
+  --surface-2: rgba(21, 56, 45, 0.78);
+  --input-bg: #071712;
+  --line: rgba(110, 212, 174, 0.20);
+  --line-strong: rgba(52, 211, 153, 0.48);
+  --txt: #e8f8f2;
+  --mut: #99c2b4;
+  --a: #34d399;
+  --b: #5eead4;
+  --c: #f3d98b;
+  --w: #f5c34b;
+  --d: #fb7185;
+  --ok: #a7f3d0;
+  --btn-txt: #051a13;
+  --gold: #f3d98b;
+  --gold-line: rgba(228, 172, 52, 0.56);
+  --glow-a: rgba(52, 211, 153, 0.16);
+  --glow-b: rgba(228, 172, 52, 0.10);
+  --grid-line: rgba(52, 211, 153, 0.05);
+  --topbar-bg: rgba(5, 20, 15, 0.93);
+  --drawer-bg: linear-gradient(175deg, #123328 0%, #0a2119 55%, #05140f 100%);
+  --modal-bg: linear-gradient(165deg, #13362a 0%, #0b231b 58%, #061611 100%);
+  --quote-bg: rgba(52, 211, 153, 0.10);
+  --quote-line: rgba(228, 172, 52, 0.30);
+  --quote-txt: #e6fff6;
+  --danger-bg: rgba(251, 113, 133, 0.16);
+  --danger-txt: #ffd1d9;
+  --shadow-card: 0 18px 40px -18px rgba(0, 8, 5, 0.72);
+}
+
+html[data-skin="claro"] {
+  --bg: #e4edf3;
+  --bg2: #dae6ee;
+  --surface: rgba(248, 251, 253, 0.95);
+  --surface-solid: #f7fafc;
+  --surface-2: rgba(232, 241, 247, 0.92);
+  --input-bg: #ffffff;
+  --line: rgba(15, 76, 117, 0.18);
+  --line-strong: rgba(15, 76, 117, 0.48);
+  --txt: #102030;
+  --mut: #3d5568;
+  --a: #0f4c75;
+  --b: #0f766e;
+  --c: #6d28d9;
+  --w: #92400e;
+  --d: #9f1239;
+  --ok: #065f46;
+  --btn-txt: #ffffff;
+  --gold: #7d4f0a;
+  --gold-line: rgba(180, 128, 28, 0.56);
+  --glow-a: rgba(15, 76, 117, 0.08);
+  --glow-b: rgba(15, 118, 110, 0.07);
+  --grid-line: rgba(15, 76, 117, 0.055);
+  --topbar-bg: rgba(244, 248, 252, 0.96);
+  --drawer-bg: linear-gradient(175deg, #f8fbfd 0%, #ebf2f7 60%, #e1ebf2 100%);
+  --modal-bg: linear-gradient(165deg, #ffffff 0%, #f1f6fa 100%);
+  --quote-bg: rgba(15, 76, 117, 0.07);
+  --quote-line: rgba(15, 76, 117, 0.24);
+  --quote-txt: #102030;
+  --danger-bg: rgba(159, 18, 57, 0.10);
+  --danger-txt: #881337;
+  --shadow-card: 0 14px 30px -16px rgba(15, 42, 66, 0.22);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--txt);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, var(--glow-a), transparent 38%),
+    radial-gradient(circle at 88% 82%, var(--glow-b), transparent 40%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(180deg, var(--bg2), var(--bg));
+  background-size: auto, auto, 38px 38px, 38px 38px, auto;
+  min-height: 100vh;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2.5px solid var(--a);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   FAIXA SUPERIOR FUTURISTA (HAMBÚRGUER · AUTORIA · PIX · INSTALAR · SAIR)
+   ===================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 26px -14px rgba(0, 0, 0, 0.55);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.topbar::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--a), var(--b), var(--gold), transparent);
+  opacity: 0.72;
+}
+
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hamburger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 13px;
+  border: 1.25px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.hamburger-btn:hover {
+  border-color: var(--a);
+  transform: translateY(-1px);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  border: 1px solid var(--gold-line);
+  background: #07111e;
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.brand-title span {
+  color: var(--a);
+}
+
+.active-section-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--a);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.author-strip {
+  margin: 3px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.15;
+  color: var(--mut);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.author-link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 800;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.author-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Botão Pix Dourado Pulsante */
+@keyframes pixPulse {
+  0%, 100% {
+    box-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.85), 0 0 0 0 rgba(220, 165, 52, 0.55), 0 2px 10px rgba(212, 152, 32, 0.30);
+  }
+  50% {
+    box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.95), 0 0 0 6px rgba(220, 165, 52, 0), 0 0 16px rgba(235, 180, 56, 0.62);
+  }
+}
+
+.btn-pix {
+  appearance: none;
+  border: 1.5px solid #946410;
+  background: linear-gradient(135deg, #fff0b8 0%, #e7b33e 52%, #c98e1d 100%);
+  color: #1a1204;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.8rem;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  animation: pixPulse 2.6s ease-in-out infinite;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-pix:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Botão Instalar Prateado Metálico */
+.btn-install-silver {
+  appearance: none;
+  border: 1.5px solid #6e7a8c;
+  background: linear-gradient(135deg, #f3f6fa 0%, #d4dce6 52%, #aeb8c6 100%);
+  color: #151c27;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.8rem;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-install-silver:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.auth-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-user[hidden] { display: none !important; }
+
+.auth-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.auth-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a), var(--b));
+  color: var(--btn-txt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.74rem;
+}
+
+.btn-logout {
+  min-height: 38px;
+  padding: 0 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* =====================================================================
+   GAVETA DO MENU HAMBÚRGUER (NAVEGAÇÃO + 5 CORES + 4 LAYOUTS + SOBRE + PIX)
+   ===================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(3, 8, 16, 0.68);
+  backdrop-filter: blur(4px);
+  display: flex;
+}
+
+.drawer-backdrop[hidden] { display: none !important; }
+
+.drawer-panel {
+  width: min(88vw, 344px);
+  height: 100%;
+  background: var(--drawer-bg);
+  border-right: 1.5px solid var(--line-strong);
+  box-shadow: 18px 0 48px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.drawer-head {
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drawer-head-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.drawer-sub {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.drawer-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.drawer-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drawer-group-label {
+  margin: 0 0 8px;
+  padding: 0 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+.drawer-nav-list {
+  display: grid;
+  gap: 6px;
+}
+
+.drawer-nav-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.drawer-nav-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+
+.drawer-nav-btn.active {
+  background: linear-gradient(135deg, var(--glow-a), var(--glow-b));
+  border-color: var(--line-strong);
+  color: var(--txt);
+}
+
+.drawer-nav-btn .nav-num {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--mut);
+}
+
+.drawer-nav-btn.active .nav-num {
+  color: var(--a);
+}
+
+.drawer-box {
+  padding: 11px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skin-grid, .layout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.choice-pill {
+  min-height: 36px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.choice-pill:hover {
+  border-color: var(--a);
+}
+
+.choice-pill.active,
+.choice-pill[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--a), var(--b));
+  color: var(--btn-txt);
+  border-color: transparent;
+}
+
+.skin-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  flex-shrink: 0;
+}
+.skin-dot-original { background: linear-gradient(135deg, #59c8ff, #0b1423); }
+.skin-dot-petroleo { background: linear-gradient(135deg, #38bdf8, #081a24); }
+.skin-dot-lilas    { background: linear-gradient(135deg, #b794f4, #151024); }
+.skin-dot-acervo   { background: linear-gradient(135deg, #34d399, #081c16); }
+.skin-dot-claro    { background: linear-gradient(135deg, #ffffff, #9ec2d8); border-color: #0f4c75; }
+
+.drawer-foot {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-autor-btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--gold-line);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.drawer-autor-btn:hover {
+  border-color: var(--a);
+}
+
+/* =====================================================================
+   CONTEÚDO PRINCIPAL & CARTÕES HUD FUTURISTAS
+   ===================================================================== */
+.app {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 14px 36px;
+}
+
+.hero, .panel, .box, .item, .mini, .call {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.hero {
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  border-color: var(--line-strong);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--a), var(--gold), var(--b), transparent);
+  pointer-events: none;
+}
+
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pill {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--a);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 10px 0 6px;
+  font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.mut { color: var(--mut); }
+.small { font-size: 0.92rem; line-height: 1.55; }
+.tiny { font-size: 0.81rem; line-height: 1.45; color: var(--mut); }
+
+.install-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.install-msg {
+  color: var(--mut);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.install-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* Barra rápida de abas (oculta no Minimalista e no celular onde o ☰ Menu comanda) */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.tab, .btn, .ghost, .danger, .tag {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-family: inherit;
+  border-radius: 13px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.tab { min-height: 36px; padding: 0 13px; font-size: 0.8rem; }
+.tab:hover, .ghost:hover, .tag:hover { border-color: var(--a); }
+.tab.active {
+  background: linear-gradient(135deg, var(--a), var(--b));
+  color: var(--btn-txt);
+  border-color: transparent;
+}
+
+.btn {
+  border: none;
+  background: linear-gradient(135deg, var(--a), var(--b));
+  color: var(--btn-txt);
+}
+.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+.danger {
+  background: var(--danger-bg);
+  color: var(--danger-txt);
+  border-color: rgba(251, 113, 133, 0.35);
+}
+
+.tag { min-height: 34px; font-size: 0.8rem; padding: 0 12px; }
+
+.panel { display: none; padding: 16px; margin-top: 16px; }
+.panel.active { display: block; }
+
+.grid2, .grid3, .stats, .list, .chips, .actions, .checks { display: grid; gap: 12px; }
+.grid2 { grid-template-columns: 1.08fr 0.92fr; }
+.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.box, .mini, .item, .call { padding: 14px; }
+.mini, .item, .call { background: var(--surface-2); box-shadow: none; border-radius: 16px; }
+
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.title h2, .title h3, .item h3 { margin: 0; font-size: 0.98rem; letter-spacing: 0.01em; }
+
+.num {
+  font-size: 1.7rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 6px;
+  color: var(--a);
+}
+
+.field, .sel, .ta {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  color: var(--txt);
+  font-family: inherit;
+  border-radius: 13px;
+  padding: 0 13px;
+  outline: none;
+}
+
+.ta { min-height: 104px; padding: 12px 13px; resize: vertical; }
+.field:focus, .sel:focus, .ta:focus {
+  border-color: var(--a);
+  box-shadow: 0 0 0 3px var(--glow-a);
+}
+
+label { display: block; font-size: 0.83rem; font-weight: 800; margin: 0 0 6px; }
+
+.meta { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+
+.badge, .status, .cchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  min-height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.77rem;
+  font-weight: 800;
+  background: var(--surface);
+  color: var(--txt);
+  text-decoration: none;
+}
+
+.status.ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); border-color: rgba(52, 211, 153, 0.36); }
+.status.open { background: rgba(251, 191, 36, 0.16); color: var(--w); border-color: rgba(251, 191, 36, 0.36); }
+.cchip { background: var(--glow-a); color: var(--a); border-color: var(--line-strong); cursor: pointer; }
+
+.progress {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--input-bg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--a), var(--b)); }
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--input-bg);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.checks { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+.link { display: block; color: inherit; text-decoration: none; transition: border-color 0.14s ease, transform 0.14s ease; }
+.link:hover { border-color: var(--a); transform: translateY(-1px); }
+.link strong { display: block; margin-bottom: 5px; color: var(--a); }
+.link span { display: block; color: var(--mut); font-size: 0.86rem; line-height: 1.42; }
+
+.profile-wrap { display: flex; gap: 14px; align-items: center; }
+.avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--a), var(--b));
+  color: var(--btn-txt);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex: 0 0 auto;
+}
+
+.quote-box {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--quote-bg);
+  border: 1px solid var(--quote-line);
+}
+.quote-box em { display: block; font-size: 0.96rem; line-height: 1.55; color: var(--quote-txt); font-style: normal; }
+.quote-box span { display: block; margin-top: 6px; color: var(--mut); font-size: 0.82rem; font-weight: 700; }
+
+.mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.bullets { margin: 8px 0 0 18px; padding: 0; color: var(--mut); font-size: 0.88rem; line-height: 1.55; }
+
+/* =====================================================================
+   4 MODOS DE LAYOUT (HUD · MODULAR · COMPACTO · MINIMALISTA)
+   ===================================================================== */
+html[data-layout="modular"] .box {
+  border-top: 2.5px solid var(--a);
+}
+html[data-layout="modular"] .grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html[data-layout="compacto"] .app { padding: 10px 12px 24px; }
+html[data-layout="compacto"] .hero { padding: 12px 14px; }
+html[data-layout="compacto"] .hero h1 { font-size: clamp(1.25rem, 2.4vw, 1.65rem); margin: 6px 0 4px; }
+html[data-layout="compacto"] .hero-chips { display: none; }
+html[data-layout="compacto"] .panel { padding: 12px; margin-top: 10px; }
+html[data-layout="compacto"] .box,
+html[data-layout="compacto"] .item,
+html[data-layout="compacto"] .mini { padding: 10px 12px; border-radius: 14px; }
+html[data-layout="compacto"] .grid2,
+html[data-layout="compacto"] .grid3,
+html[data-layout="compacto"] .stats,
+html[data-layout="compacto"] .list { gap: 8px; }
+html[data-layout="compacto"] .num { font-size: 1.4rem; }
+
+html[data-layout="minimalista"] .app { max-width: 980px; }
+html[data-layout="minimalista"] .hero { display: none; }
+html[data-layout="minimalista"] .panel { margin-top: 8px; border-radius: 16px; box-shadow: none; }
+html[data-layout="minimalista"] .box { box-shadow: none; }
+html[data-layout="minimalista"] .grid2,
+html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
+
+/* =====================================================================
+   RODAPÉ & MODAIS (PIX + SOBRE EMERSON BALBUENO TELES)
+   ===================================================================== */
+.app-footer {
+  max-width: 1240px;
+  margin: 0 auto 24px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--mut);
+}
+
+.app-footer strong { color: var(--txt); }
+
+.footer-link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(3, 8, 16, 0.78);
+  backdrop-filter: blur(5px);
+}
+.modal-backdrop[hidden] { display: none !important; }
+
+.modal-card {
+  width: min(100%, 520px);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 22px;
+  background: var(--modal-bg);
+  border: 1.5px solid var(--gold-line);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65);
+  color: var(--txt);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.modal-close {
+  appearance: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-box {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--gold-line);
+  background: var(--input-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-box[hidden] { display: none !important; }
+
+.pix-key-code {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--gold-line);
+  background: var(--surface-2);
+  color: var(--gold);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  word-break: break-all;
+  text-align: center;
+  user-select: all;
+}
+
+.autor-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--txt);
+}
+
+.autor-list a {
+  color: var(--a);
+  font-weight: 700;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 300;
+  max-width: min(92vw, 440px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--surface-solid);
+  border: 1.5px solid var(--gold-line);
+  color: var(--txt);
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+.toast[hidden] { display: none !important; }
+
+/* =====================================================================
+   TELA DE LOGIN GOOGLE (FIREBASE)
+   ===================================================================== */
+.auth-locked .topbar,
+.auth-locked .app,
+.auth-locked .app-footer { display: none !important; }
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 20% 15%, var(--glow-a), transparent 45%),
+    linear-gradient(180deg, var(--bg2), var(--bg));
+  z-index: 9999;
+}
+
+.auth-card {
+  width: min(100%, 480px);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 26px;
+  padding: 24px;
+  background: var(--modal-bg);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.52);
+}
+
+.auth-card h2 { margin: 12px 0 8px; font-size: 1.48rem; }
+.auth-card p { margin: 0; color: var(--mut); line-height: 1.58; }
+.auth-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.auth-note { margin-top: 12px; color: var(--mut); font-size: 0.83rem; line-height: 1.5; }
+.auth-error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--danger-bg);
+  border: 1px solid rgba(251, 113, 133, 0.30);
+  color: var(--danger-txt);
+  font-size: 0.86rem;
+  display: none;
+}
+
+/* =====================================================================
+   RESPONSIVIDADE & MOVIMENTO REDUZIDO
+   ===================================================================== */
+@media (max-width: 1020px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid2, .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .stats, .grid2, .grid3, .checks,
+  html[data-layout="modular"] .grid2 { grid-template-columns: 1fr; }
+  .tabs { display: none; }
+  .hamburger-label,
+  .pix-label-full,
+  .install-label-full,
+  .auth-name-text,
+  .active-section-pill { display: none; }
+  .brand-logo { width: 32px; height: 32px; }
+  .brand-title { font-size: 0.98rem; }
+  .author-strip { font-size: 0.69rem; }
+  .btn-pix, .btn-install-silver { padding: 0 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 </style>
 </head>
 <body>
 
 <div id="auth-overlay" class="auth-overlay">
   <div class="auth-card">
-    <div class="pill">🔐 Acesso protegido</div>
+    <div class="pill">🔐 Acesso protegido · BiblioAPP</div>
     <h2>Entre com sua conta Google</h2>
-    <p>O BiblioEmerson agora exige autenticação para acessar o conteúdo. Entre com Google para abrir seu ambiente de estudo em Biblioteconomia.</p>
+    <p>O <strong>BiblioAPP</strong> utiliza autenticação Google para proteger o acesso ao seu ambiente de estudo, organização e pesquisa em Biblioteconomia.</p>
+    <p class="tiny" style="margin-top:8px">Autoria: <strong style="color:var(--gold)">Emerson Balbueno Teles</strong></p>
     <div class="auth-actions">
       <button id="google-login-btn" class="btn" type="button">Entrar com Google</button>
     </div>
     <div id="auth-error" class="auth-error"></div>
-    <div class="auth-note">Para funcionar corretamente, publique o app em um link HTTPS e habilite o provedor Google no Firebase Authentication.</div>
+    <div class="auth-note">Para funcionar corretamente, publique o app em um link HTTPS e mantenha o provedor Google ativo no Firebase Authentication.</div>
   </div>
 </div>
 
+<!-- FAIXA SUPERIOR FUTURISTA -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <button id="btn-open-drawer" class="hamburger-btn" type="button" aria-label="Abrir menu principal do BiblioAPP" aria-expanded="false" aria-controls="nav-drawer">
+        <span aria-hidden="true">☰</span>
+        <span class="hamburger-label">Menu</span>
+      </button>
+
+      <div class="brand-mark">
+        <img class="brand-logo" src="./icon.svg" alt="" width="36" height="36" />
+        <div class="brand-copy">
+          <div class="brand-row">
+            <h1 class="brand-title">Biblio<span>APP</span></h1>
+            <span id="active-section-pill" class="active-section-pill">Início</span>
+          </div>
+          <p class="author-strip">
+            Autoria: <button id="btn-autor-topo" class="author-link" type="button" title="Sobre Emerson Balbueno Teles">Emerson Balbueno Teles</button>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btn-pix-topo" class="btn-pix" type="button" aria-label="Apoiar o BiblioAPP via Pix" title="Apoiar (Pix)">
+        <span aria-hidden="true">💛</span>
+        <span class="pix-label-full">Apoiar (Pix)</span>
+      </button>
+
+      <button id="install-top-btn" class="btn-install-silver" type="button" aria-label="Instalar BiblioAPP como aplicativo PWA" title="Instalar App">
+        <span aria-hidden="true">⬇</span>
+        <span class="install-label-full">Instalar</span>
+      </button>
+
+      <div id="auth-user" class="auth-user" hidden>
+        <span class="auth-chip"><span id="auth-avatar" class="auth-avatar">BA</span><span id="auth-user-text" class="auth-name-text">Usuário</span></span>
+        <button id="google-logout-btn" class="btn-logout" type="button">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- GAVETA DO MENU HAMBÚRGUER -->
+<div id="drawer-backdrop" class="drawer-backdrop" hidden>
+  <aside id="nav-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" tabindex="-1">
+    <div class="drawer-head">
+      <div class="drawer-head-info">
+        <img class="brand-logo" src="./icon.svg" alt="" width="34" height="34" />
+        <div>
+          <h2 id="drawer-heading" class="drawer-title">BiblioAPP</h2>
+          <p class="drawer-sub">Autoria: Emerson Balbueno Teles</p>
+        </div>
+      </div>
+      <button id="btn-close-drawer" class="drawer-close" type="button" aria-label="Fechar menu">✕</button>
+    </div>
+
+    <div class="drawer-scroll">
+      <div>
+        <p class="drawer-group-label">Visão Geral</p>
+        <div class="drawer-nav-list">
+          <button class="drawer-nav-btn active" data-p="inicio" type="button"><span>🏠 Início</span><span class="nav-num">01</span></button>
+          <button class="drawer-nav-btn" data-p="mural" type="button"><span>📌 Mural</span><span class="nav-num">02</span></button>
+        </div>
+      </div>
+
+      <div>
+        <p class="drawer-group-label">Vida Acadêmica</p>
+        <div class="drawer-nav-list">
+          <button class="drawer-nav-btn" data-p="formacao" type="button"><span>🎓 Formação &amp; Disciplinas</span><span class="nav-num">03</span></button>
+          <button class="drawer-nav-btn" data-p="agenda" type="button"><span>📅 Agenda</span><span class="nav-num">04</span></button>
+          <button class="drawer-nav-btn" data-p="notas" type="button"><span>📝 Notas</span><span class="nav-num">05</span></button>
+          <button class="drawer-nav-btn" data-p="perfil" type="button"><span>👤 Perfil &amp; Backup</span><span class="nav-num">06</span></button>
+        </div>
+      </div>
+
+      <div>
+        <p class="drawer-group-label">Ferramentas Técnicas</p>
+        <div class="drawer-nav-list">
+          <button class="drawer-nav-btn" data-p="acervo" type="button"><span>📚 Acervo</span><span class="nav-num">07</span></button>
+          <button class="drawer-nav-btn" data-p="cdd" type="button"><span>🔢 CDD &amp; Treino</span><span class="nav-num">08</span></button>
+          <button class="drawer-nav-btn" data-p="pesquisa" type="button"><span>🔬 Pesquisa &amp; ABNT</span><span class="nav-num">09</span></button>
+          <button class="drawer-nav-btn" data-p="links" type="button"><span>🔗 Links de Pesquisa</span><span class="nav-num">10</span></button>
+        </div>
+      </div>
+
+      <div class="drawer-box">
+        <p class="drawer-group-label" style="margin:0">Paleta de Cores (5 opções)</p>
+        <div class="skin-grid" role="group" aria-label="Escolher cor do layout">
+          <button class="choice-pill skin-choice" data-skin-choice="original" type="button" aria-pressed="true"><span class="skin-dot skin-dot-original"></span>Original</button>
+          <button class="choice-pill skin-choice" data-skin-choice="petroleo" type="button" aria-pressed="false"><span class="skin-dot skin-dot-petroleo"></span>Petróleo</button>
+          <button class="choice-pill skin-choice" data-skin-choice="lilas" type="button" aria-pressed="false"><span class="skin-dot skin-dot-lilas"></span>Lilás</button>
+          <button class="choice-pill skin-choice" data-skin-choice="acervo" type="button" aria-pressed="false"><span class="skin-dot skin-dot-acervo"></span>Acervo</button>
+          <button class="choice-pill skin-choice" data-skin-choice="claro" type="button" aria-pressed="false" style="grid-column:1 / -1"><span class="skin-dot skin-dot-claro"></span>Claro Editorial</button>
+        </div>
+      </div>
+
+      <div class="drawer-box">
+        <p class="drawer-group-label" style="margin:0">Opções de Layout (4 modos)</p>
+        <div class="layout-grid" role="group" aria-label="Escolher modo de layout">
+          <button class="choice-pill layout-choice" data-layout-choice="hud" type="button" aria-pressed="true">Dashboard HUD</button>
+          <button class="choice-pill layout-choice" data-layout-choice="modular" type="button" aria-pressed="false">Modular Grid</button>
+          <button class="choice-pill layout-choice" data-layout-choice="compacto" type="button" aria-pressed="false">Compacto</button>
+          <button class="choice-pill layout-choice" data-layout-choice="minimalista" type="button" aria-pressed="false">Minimalista</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button id="btn-autor-drawer" class="drawer-autor-btn" type="button">
+        <span>Sobre Emerson Balbueno Teles</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <button id="btn-pix-drawer" class="btn-pix" type="button" style="width:100%">
+        <span aria-hidden="true">💛</span>
+        <span>Apoiar o projeto (Pix)</span>
+      </button>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v2.5 · PWA Offline-First</p>
+    </div>
+  </aside>
+</div>
+
 <main class="app">
-
-    <div id="auth-user" class="auth-user" hidden>
-      <span class="auth-chip"><span id="auth-avatar" class="auth-avatar">BE</span><span id="auth-user-text">Usuário</span></span>
-      <button id="google-logout-btn" class="ghost" type="button">Sair</button>
-    </div>
-
   <section class="hero">
-    <div class="pill">📚 BiblioEmerson SuperApp Final</div>
-    <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
-    <p class="mut small">Versão final consolidada em arquivo único: formação, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico e backup local em um só lugar.</p>
-    <div class="install-row">
-      <button id="install-app-btn" class="btn" type="button">Instalar no Android</button>
-      <span id="install-app-status" class="install-msg">Publique esta pasta em um link HTTPS para instalar como app no Android.</span>
+    <div class="hero-top">
+      <div>
+        <div class="pill">⚡ BiblioAPP · v2.5 · HUD Acadêmico</div>
+        <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
+        <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico e backup local em um ambiente futurista.</p>
+      </div>
     </div>
+
     <div class="install-row">
+      <button id="install-app-btn" class="btn-install-silver" type="button">⬇ Instalar BiblioAPP</button>
+      <span id="install-app-status" class="install-msg">Publique esta pasta em um link HTTPS para instalar como app no Android ou PC.</span>
+    </div>
+    <div class="install-row hero-chips">
       <span class="install-chip">📱 PWA instalável</span>
-      <span class="install-chip">💾 Funciona offline após abrir</span>
-      <span class="install-chip">🔒 Precisa de link HTTPS</span>
+      <span class="install-chip">💾 Offline-first</span>
+      <span class="install-chip">🎨 5 Paletas &amp; 4 Layouts</span>
+      <span class="install-chip">🔒 Login Google</span>
     </div>
-    <div class="tabs">
-      <button class="tab active" data-p="inicio">Início</button>
-      <button class="tab" data-p="formacao">Formação</button>
-      <button class="tab" data-p="agenda">Agenda</button>
-      <button class="tab" data-p="notas">Notas</button>
-      <button class="tab" data-p="acervo">Acervo</button>
-      <button class="tab" data-p="links">Links</button>
-      <button class="tab" data-p="cdd">CDD</button>
-      <button class="tab" data-p="pesquisa">Pesquisa</button>
-      <button class="tab" data-p="perfil">Perfil</button>
-      <button class="tab" data-p="mural">Mural</button>
+
+    <div class="tabs" role="tablist" aria-label="Navegação rápida do BiblioAPP">
+      <button class="tab active" data-p="inicio" type="button">Início</button>
+      <button class="tab" data-p="formacao" type="button">Formação</button>
+      <button class="tab" data-p="agenda" type="button">Agenda</button>
+      <button class="tab" data-p="notas" type="button">Notas</button>
+      <button class="tab" data-p="acervo" type="button">Acervo</button>
+      <button class="tab" data-p="links" type="button">Links</button>
+      <button class="tab" data-p="cdd" type="button">CDD</button>
+      <button class="tab" data-p="pesquisa" type="button">Pesquisa</button>
+      <button class="tab" data-p="perfil" type="button">Perfil</button>
+      <button class="tab" data-p="mural" type="button">Mural</button>
     </div>
   </section>
 
@@ -104,30 +1495,30 @@
         <div class="title"><h2>Próximo passo</h2><span class="tiny">Agenda</span></div>
         <div id="home-next" class="call"></div>
         <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))">
-          <button class="tag" data-go="agenda">Abrir agenda</button>
-          <button class="tag" data-go="formacao">Ver semestre</button>
-          <button class="tag" data-go="cdd">Consultar CDD</button>
-          <button class="tag" data-go="pesquisa">Abrir pesquisa</button>
+          <button class="tag" data-go="agenda" type="button">Abrir agenda</button>
+          <button class="tag" data-go="formacao" type="button">Ver semestre</button>
+          <button class="tag" data-go="cdd" type="button">Consultar CDD</button>
+          <button class="tag" data-go="pesquisa" type="button">Abrir pesquisa</button>
         </div>
       </div>
     </div>
     <div class="box" style="margin-top:16px">
-      <div class="title"><h2>Visão geral</h2><span class="tiny">Atualização automática</span></div>
+      <div class="title"><h2>Visão geral</h2><span class="tiny">Telemetria automática</span></div>
       <div class="stats">
         <div class="mini"><div class="num" id="st-tasks">0</div><div class="small">Pendências</div></div>
         <div class="mini"><div class="num" id="st-notes">0</div><div class="small">Notas</div></div>
         <div class="mini"><div class="num" id="st-items">0</div><div class="small">Acervo</div></div>
         <div class="mini"><div class="num" id="st-cdd">0</div><div class="small">Favoritos CDD</div></div>
-        <div class="mini"><div class="num" id="st-sem">1º</div><div class="small">Semestre</div></div>
+        <div class="mini"><div class="num" id="st-sem">3º</div><div class="small">Semestre</div></div>
       </div>
     </div>
     <div class="grid3" style="margin-top:16px">
-      <div class="box"><div class="title"><h2>Trilha do semestre</h2><button class="tag" data-go="formacao">Abrir</button></div><div id="home-sem"></div></div>
-      <div class="box"><div class="title"><h2>Projeto / pesquisa</h2><button class="tag" data-go="pesquisa">Abrir</button></div><div id="home-research"></div><div class="tiny" id="home-level-tip" style="margin-top:10px"></div></div>
-      <div class="box"><div class="title"><h2>Links de pesquisa</h2><button class="tag" data-go="links">Gerenciar</button></div><div id="home-links" class="links"></div></div>
+      <div class="box"><div class="title"><h2>Trilha do semestre</h2><button class="tag" data-go="formacao" type="button">Abrir</button></div><div id="home-sem"></div></div>
+      <div class="box"><div class="title"><h2>Projeto / pesquisa</h2><button class="tag" data-go="pesquisa" type="button">Abrir</button></div><div id="home-research"></div><div class="tiny" id="home-level-tip" style="margin-top:10px"></div></div>
+      <div class="box"><div class="title"><h2>Links de pesquisa</h2><button class="tag" data-go="links" type="button">Gerenciar</button></div><div id="home-links" class="links"></div></div>
     </div>
     <div class="grid2" style="margin-top:16px">
-      <div class="box"><div class="title"><h2>Minhas disciplinas do período</h2><button class="tag" data-go="formacao">Gerenciar</button></div><div id="home-subjects"></div></div>
+      <div class="box"><div class="title"><h2>Minhas disciplinas do período</h2><button class="tag" data-go="formacao" type="button">Gerenciar</button></div><div id="home-subjects"></div></div>
       <div class="box"><div class="title"><h2>Frase em destaque</h2><span class="tiny">Biblioteconomia</span></div><div id="home-quote"></div></div>
     </div>
   </section>
@@ -150,7 +1541,7 @@
         <label for="glossary-q">Buscar</label>
         <div class="grid2" style="grid-template-columns:1fr auto">
           <input id="glossary-q" class="field" placeholder="Ex.: indexação, metadado, MARC21" />
-          <button id="glossary-btn" class="ghost">Buscar</button>
+          <button id="glossary-btn" class="ghost" type="button">Buscar</button>
         </div>
         <div id="glossary-list" class="list" style="margin-top:12px"></div>
       </div>
@@ -190,8 +1581,8 @@
         <label for="subj-notes" style="margin-top:12px">Observações</label>
         <textarea id="subj-notes" class="ta" placeholder="Links da turma, critérios do professor, bibliografia básica, lembretes..."></textarea>
         <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))">
-          <button id="subj-save" class="btn">Salvar disciplina</button>
-          <button id="subj-clear" class="ghost">Limpar</button>
+          <button id="subj-save" class="btn" type="button">Salvar disciplina</button>
+          <button id="subj-clear" class="ghost" type="button">Limpar</button>
         </div>
       </div>
       <div class="box">
@@ -215,27 +1606,27 @@
     <div class="grid2">
       <div class="box">
         <div class="title"><h2>Novo compromisso</h2><span class="tiny">Agenda</span></div>
-        <label>Título</label><input id="task-title" class="field" placeholder="Ex.: Revisar leituras de Organização da Informação" />
+        <label for="task-title">Título</label><input id="task-title" class="field" placeholder="Ex.: Revisar leituras de Organização da Informação" />
         <div class="grid2" style="margin-top:12px">
-          <div><label>Data e hora</label><input id="task-date" class="field" type="datetime-local" /></div>
-          <div><label>Observações</label><input id="task-note" class="field" placeholder="Metas, link, sala..." /></div>
+          <div><label for="task-date">Data e hora</label><input id="task-date" class="field" type="datetime-local" /></div>
+          <div><label for="task-note">Observações</label><input id="task-note" class="field" placeholder="Metas, link, sala..." /></div>
         </div>
-        <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="task-save" class="btn">Salvar</button><button id="task-clear" class="ghost">Limpar</button></div>
+        <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="task-save" class="btn" type="button">Salvar</button><button id="task-clear" class="ghost" type="button">Limpar</button></div>
       </div>
       <div class="box">
         <div class="title"><h2>Resumo</h2><span class="tiny">Pendentes e concluídos</span></div>
         <div class="grid2"><div class="mini"><div class="num" id="ag-open">0</div><div class="small">Pendentes</div></div><div class="mini"><div class="num" id="ag-done">0</div><div class="small">Concluídos</div></div></div>
       </div>
     </div>
-    <div class="box" style="margin-top:16px"><div class="title"><h2>Compromissos</h2><button id="ag-clear-done" class="ghost">Limpar concluídos</button></div><div id="agenda-list" class="list"></div></div>
+    <div class="box" style="margin-top:16px"><div class="title"><h2>Compromissos</h2><button id="ag-clear-done" class="ghost" type="button">Limpar concluídos</button></div><div id="agenda-list" class="list"></div></div>
   </section>
 
   <section class="panel" data-s="notas">
     <div class="box">
       <div class="title"><h2>Nova nota</h2><span class="tiny">Fichamentos, conceitos e resumos</span></div>
-      <label>Título</label><input id="note-title" class="field" placeholder="Ex.: Representação temática" />
-      <label style="margin-top:12px">Conteúdo</label><textarea id="note-body" class="ta" placeholder="Registre ideias, dúvidas, resumos e referências."></textarea>
-      <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="note-save" class="btn">Salvar</button><button id="note-clear" class="ghost">Limpar</button></div>
+      <label for="note-title">Título</label><input id="note-title" class="field" placeholder="Ex.: Representação temática" />
+      <label for="note-body" style="margin-top:12px">Conteúdo</label><textarea id="note-body" class="ta" placeholder="Registre ideias, dúvidas, resumos e referências."></textarea>
+      <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="note-save" class="btn" type="button">Salvar</button><button id="note-clear" class="ghost" type="button">Limpar</button></div>
     </div>
     <div class="box" style="margin-top:16px"><div class="title"><h2>Notas guardadas</h2><span id="note-count" class="tiny">0 notas</span></div><div id="notes-list" class="list"></div></div>
   </section>
@@ -244,12 +1635,12 @@
     <div class="box">
       <div class="title"><h2>Novo item no acervo</h2><span class="tiny">Livros, artigos, links e arquivos</span></div>
       <div class="grid3">
-        <div><label>Título</label><input id="item-title" class="field" placeholder="Ex.: Introdução à Biblioteconomia" /></div>
-        <div><label>Tipo</label><select id="item-type" class="sel"><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select></div>
-        <div><label>Código CDD</label><input id="item-cdd" class="field" placeholder="020, 370..." /></div>
+        <div><label for="item-title">Título</label><input id="item-title" class="field" placeholder="Ex.: Introdução à Biblioteconomia" /></div>
+        <div><label for="item-type">Tipo</label><select id="item-type" class="sel"><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select></div>
+        <div><label for="item-cdd">Código CDD</label><input id="item-cdd" class="field" placeholder="020, 370..." /></div>
       </div>
-      <div class="grid2" style="margin-top:12px"><div><label>URL</label><input id="item-url" class="field" placeholder="https://..." /></div><div><label>Descrição</label><input id="item-desc" class="field" placeholder="Resumo, autor, utilidade..." /></div></div>
-      <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="item-save" class="btn">Salvar</button><button id="item-clear" class="ghost">Limpar</button></div>
+      <div class="grid2" style="margin-top:12px"><div><label for="item-url">URL</label><input id="item-url" class="field" placeholder="https://..." /></div><div><label for="item-desc">Descrição</label><input id="item-desc" class="field" placeholder="Resumo, autor, utilidade..." /></div></div>
+      <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="item-save" class="btn" type="button">Salvar</button><button id="item-clear" class="ghost" type="button">Limpar</button></div>
     </div>
     <div class="box" style="margin-top:16px"><div class="title"><h2>Itens catalogados</h2><span id="item-count" class="tiny">0 itens</span></div><div id="items-list" class="list"></div></div>
   </section>
@@ -259,9 +1650,9 @@
       <div class="box"><div class="title"><h2>Links fixos de pesquisa</h2><span class="tiny">Sugestões úteis</span></div><div id="default-links" class="links"></div></div>
       <div class="box">
         <div class="title"><h2>Adicionar link</h2><span class="tiny">Personalizado</span></div>
-        <label>Título</label><input id="link-title" class="field" placeholder="Ex.: BRAPCI" />
-        <div class="grid2" style="margin-top:12px"><div><label>Categoria</label><input id="link-tag" class="field" placeholder="Pesquisa" /></div><div><label>URL</label><input id="link-url" class="field" placeholder="https://..." /></div></div>
-        <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="link-save" class="btn">Salvar</button><button id="link-clear" class="ghost">Limpar</button></div>
+        <label for="link-title">Título</label><input id="link-title" class="field" placeholder="Ex.: BRAPCI" />
+        <div class="grid2" style="margin-top:12px"><div><label for="link-tag">Categoria</label><input id="link-tag" class="field" placeholder="Pesquisa" /></div><div><label for="link-url">URL</label><input id="link-url" class="field" placeholder="https://..." /></div></div>
+        <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="link-save" class="btn" type="button">Salvar</button><button id="link-clear" class="ghost" type="button">Limpar</button></div>
       </div>
     </div>
     <div class="box" style="margin-top:16px"><div class="title"><h2>Links personalizados</h2><span id="link-count" class="tiny">0 links</span></div><div id="custom-links" class="list"></div></div>
@@ -271,25 +1662,25 @@
     <div class="grid2">
       <div class="box">
         <div class="title"><h2>Consultar CDD</h2><span class="tiny">Número → assunto</span></div>
-        <div class="grid2" style="grid-template-columns:1fr auto"><input id="cdd-code" class="field" placeholder="Ex.: 020, 025.4, 370, 910" /><button id="cdd-search" class="btn">Consultar</button></div>
+        <div class="grid2" style="grid-template-columns:1fr auto"><input id="cdd-code" class="field" placeholder="Ex.: 020, 025.4, 370, 910" /><button id="cdd-search" class="btn" type="button">Consultar</button></div>
         <div class="chips" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(90px,max-content))">
-          <button class="tag cdd-sug" data-code="020">020</button><button class="tag cdd-sug" data-code="025">025</button><button class="tag cdd-sug" data-code="370">370</button><button class="tag cdd-sug" data-code="610">610</button><button class="tag cdd-sug" data-code="780">780</button><button class="tag cdd-sug" data-code="910">910</button>
+          <button class="tag cdd-sug" data-code="020" type="button">020</button><button class="tag cdd-sug" data-code="025" type="button">025</button><button class="tag cdd-sug" data-code="370" type="button">370</button><button class="tag cdd-sug" data-code="610" type="button">610</button><button class="tag cdd-sug" data-code="780" type="button">780</button><button class="tag cdd-sug" data-code="910" type="button">910</button>
         </div>
         <div id="cdd-result" style="margin-top:14px"></div>
       </div>
       <div class="box">
         <div class="title"><h2>Buscar assunto</h2><span class="tiny">Assunto → número</span></div>
-        <div class="grid2" style="grid-template-columns:1fr auto"><input id="cdd-subject" class="field" placeholder="Ex.: biblioteca, educação, música" /><button id="cdd-subject-btn" class="ghost">Buscar</button></div>
+        <div class="grid2" style="grid-template-columns:1fr auto"><input id="cdd-subject" class="field" placeholder="Ex.: biblioteca, educação, música" /><button id="cdd-subject-btn" class="ghost" type="button">Buscar</button></div>
         <div id="cdd-subject-list" class="list" style="margin-top:12px"></div>
       </div>
     </div>
     <div class="grid2" style="margin-top:16px">
       <div class="box"><div class="title"><h2>Classes principais</h2><span class="tiny">Visão geral</span></div><div id="cdd-main" class="grid2"></div></div>
-      <div class="box"><div class="title"><h2>Treino rápido</h2><button id="quiz-new" class="ghost">Nova pergunta</button></div><div id="quiz-box"></div></div>
+      <div class="box"><div class="title"><h2>Treino rápido</h2><button id="quiz-new" class="ghost" type="button">Nova pergunta</button></div><div id="quiz-box"></div></div>
     </div>
     <div class="grid2" style="margin-top:16px">
-      <div class="box"><div class="title"><h2>Favoritos CDD</h2><button id="cdd-clear-fav" class="ghost">Limpar</button></div><div id="cdd-favs" class="list"></div></div>
-      <div class="box"><div class="title"><h2>Recentes</h2><button id="cdd-clear-rec" class="ghost">Limpar</button></div><div id="cdd-recents" class="list"></div></div>
+      <div class="box"><div class="title"><h2>Favoritos CDD</h2><button id="cdd-clear-fav" class="ghost" type="button">Limpar</button></div><div id="cdd-favs" class="list"></div></div>
+      <div class="box"><div class="title"><h2>Recentes</h2><button id="cdd-clear-rec" class="ghost" type="button">Limpar</button></div><div id="cdd-recents" class="list"></div></div>
     </div>
   </section>
 
@@ -297,12 +1688,12 @@
     <div class="grid2">
       <div class="box">
         <div class="title"><h2>Área inicial de pesquisa</h2><span class="tiny">Projeto, artigo e TCC</span></div>
-        <div class="grid2"><div><label>Tema</label><input id="res-theme" class="field" placeholder="Ex.: Competência em informação em bibliotecas universitárias" /></div><div><label>Título provisório</label><input id="res-title" class="field" placeholder="Ex.: Mediação da informação..." /></div></div>
-        <label style="margin-top:12px">Problema / pergunta</label><textarea id="res-problem" class="ta" placeholder="Qual pergunta seu trabalho pretende responder?"></textarea>
-        <label style="margin-top:12px">Objetivo geral</label><textarea id="res-objective" class="ta" placeholder="Ex.: analisar, identificar, compreender, mapear..."></textarea>
-        <div class="grid2" style="margin-top:12px"><div><label>Método</label><input id="res-method" class="field" placeholder="Pesquisa bibliográfica, estudo de caso..." /></div><div><label>Palavras-chave</label><input id="res-keywords" class="field" placeholder="mediação; bibliotecas; competência em informação" /></div></div>
-        <label style="margin-top:12px">Notas / autores / base teórica</label><textarea id="res-notes" class="ta" placeholder="Autores, conceitos, referências e próximos passos..."></textarea>
-        <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="res-save" class="btn">Salvar projeto</button><button id="res-clear" class="ghost">Limpar</button></div>
+        <div class="grid2"><div><label for="res-theme">Tema</label><input id="res-theme" class="field" placeholder="Ex.: Competência em informação em bibliotecas universitárias" /></div><div><label for="res-title">Título provisório</label><input id="res-title" class="field" placeholder="Ex.: Mediação da informação..." /></div></div>
+        <label for="res-problem" style="margin-top:12px">Problema / pergunta</label><textarea id="res-problem" class="ta" placeholder="Qual pergunta seu trabalho pretende responder?"></textarea>
+        <label for="res-objective" style="margin-top:12px">Objetivo geral</label><textarea id="res-objective" class="ta" placeholder="Ex.: analisar, identificar, compreender, mapear..."></textarea>
+        <div class="grid2" style="margin-top:12px"><div><label for="res-method">Método</label><input id="res-method" class="field" placeholder="Pesquisa bibliográfica, estudo de caso..." /></div><div><label for="res-keywords">Palavras-chave</label><input id="res-keywords" class="field" placeholder="mediação; bibliotecas; competência em informação" /></div></div>
+        <label for="res-notes" style="margin-top:12px">Notas / autores / base teórica</label><textarea id="res-notes" class="ta" placeholder="Autores, conceitos, referências e próximos passos..."></textarea>
+        <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="res-save" class="btn" type="button">Salvar projeto</button><button id="res-clear" class="ghost" type="button">Limpar</button></div>
       </div>
       <div class="box">
         <div class="title"><h2>Painel da pesquisa</h2><span class="tiny">Resumo local</span></div>
@@ -315,7 +1706,6 @@
       <div class="box"><div class="title"><h2>Checklist ABNT</h2><span class="tiny">Conferência</span></div><div id="abnt-checks" class="checks"></div></div>
     </div>
   </section>
-
 
   <section class="panel" data-s="perfil">
     <div class="grid2">
@@ -349,10 +1739,32 @@
         <label style="margin-top:12px" for="pf-focus">Foco atual</label>
         <textarea id="pf-focus" class="ta" placeholder="Ex.: classificação, indexação, TCC, revisão de literatura, tese..."></textarea>
         <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))">
-          <button id="pf-save" class="btn">Salvar perfil</button>
-          <button id="pf-reset-fields" class="ghost">Restaurar padrão</button>
+          <button id="pf-save" class="btn" type="button">Salvar perfil</button>
+          <button id="pf-reset-fields" class="ghost" type="button">Restaurar padrão</button>
         </div>
       </div>
+      <div class="box">
+        <div class="title"><h2>Aparência &amp; Opções de Layout</h2><span class="tiny">Salvo automaticamente</span></div>
+        <p class="small mut" style="margin-top:0">Escolha entre 5 paletas de cores (Original + 4 estilos) e 4 modos de organização da tela.</p>
+        <label>Paleta de cores</label>
+        <div class="skin-grid" style="margin-bottom:14px">
+          <button class="choice-pill skin-choice" data-skin-choice="original" type="button" aria-pressed="true"><span class="skin-dot skin-dot-original"></span>Original</button>
+          <button class="choice-pill skin-choice" data-skin-choice="petroleo" type="button" aria-pressed="false"><span class="skin-dot skin-dot-petroleo"></span>Petróleo</button>
+          <button class="choice-pill skin-choice" data-skin-choice="lilas" type="button" aria-pressed="false"><span class="skin-dot skin-dot-lilas"></span>Lilás</button>
+          <button class="choice-pill skin-choice" data-skin-choice="acervo" type="button" aria-pressed="false"><span class="skin-dot skin-dot-acervo"></span>Acervo</button>
+          <button class="choice-pill skin-choice" data-skin-choice="claro" type="button" aria-pressed="false" style="grid-column:1 / -1"><span class="skin-dot skin-dot-claro"></span>Claro Editorial</button>
+        </div>
+        <label>Modo de layout</label>
+        <div class="layout-grid">
+          <button class="choice-pill layout-choice" data-layout-choice="hud" type="button" aria-pressed="true">Dashboard HUD</button>
+          <button class="choice-pill layout-choice" data-layout-choice="modular" type="button" aria-pressed="false">Modular Grid</button>
+          <button class="choice-pill layout-choice" data-layout-choice="compacto" type="button" aria-pressed="false">Compacto</button>
+          <button class="choice-pill layout-choice" data-layout-choice="minimalista" type="button" aria-pressed="false">Minimalista</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
       <div class="box">
         <div class="title"><h2>Resumo da trilha</h2><span class="tiny">Orientação por nível</span></div>
         <div id="pf-summary" class="call"></div>
@@ -361,25 +1773,19 @@
           <div id="pf-priorities" class="list"></div>
         </div>
       </div>
-    </div>
-    <div class="grid2" style="margin-top:16px">
       <div class="box">
-        <div class="title"><h2>Backup dos dados</h2><span class="tiny">Exportar e importar</span></div>
-        <p class="small mut">Baixe um arquivo JSON com todos os dados do app: agenda, notas, acervo, links, CDD, pesquisa, mural e perfil.</p>
+        <div class="title"><h2>Backup &amp; Manutenção</h2><span class="tiny">Exportar e importar</span></div>
+        <p class="small mut">Baixe um arquivo JSON com todos os dados do BiblioAPP: agenda, notas, acervo, links, CDD, pesquisa, mural e perfil.</p>
         <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(160px,max-content))">
-          <button id="backup-export" class="btn">Exportar backup</button>
-          <label class="tag" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:44px;padding:0 16px">
+          <button id="backup-export" class="btn" type="button">Exportar backup</button>
+          <label class="tag" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:40px;padding:0 16px">
             Importar backup
             <input id="backup-import" type="file" accept="application/json" style="display:none" />
           </label>
         </div>
-        <div class="tiny" style="margin-top:10px">Os dados continuam locais neste aparelho/navegador.</div>
-      </div>
-      <div class="box">
-        <div class="title"><h2>Manutenção</h2><span class="tiny">Uso com cuidado</span></div>
-        <p class="small mut">Se quiser reiniciar tudo, limpe os dados locais do SuperApp. Essa ação apaga informações salvas no navegador.</p>
-        <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(160px,max-content))">
-          <button id="app-reset-all" class="danger">Apagar todos os dados</button>
+        <div class="tiny" style="margin-top:10px">Os dados continuam locais neste aparelho/navegador (compatível com backups anteriores do BiblioEmerson).</div>
+        <div class="actions" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(160px,max-content))">
+          <button id="app-reset-all" class="danger" type="button">Apagar todos os dados</button>
         </div>
       </div>
     </div>
@@ -388,128 +1794,761 @@
   <section class="panel" data-s="mural">
     <div class="box">
       <div class="title"><h2>Nova dica no mural</h2><span class="tiny">Experiências e lembretes</span></div>
-      <div class="grid2"><div><label>Mensagem</label><textarea id="mural-text" class="ta" placeholder="Ex.: criar uma pasta para artigos de representação temática e outra para normas ABNT."></textarea></div><div><label>Etiqueta</label><input id="mural-tag" class="field" placeholder="Organização, ABNT, Leitura" /></div></div>
-      <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="mural-save" class="btn">Publicar</button><button id="mural-clear" class="ghost">Limpar</button><button id="mural-clear-all" class="danger">Limpar mural</button></div>
+      <div class="grid2"><div><label for="mural-text">Mensagem</label><textarea id="mural-text" class="ta" placeholder="Ex.: criar uma pasta para artigos de representação temática e outra para normas ABNT."></textarea></div><div><label for="mural-tag">Etiqueta</label><input id="mural-tag" class="field" placeholder="Organização, ABNT, Leitura" /></div></div>
+      <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="mural-save" class="btn" type="button">Publicar</button><button id="mural-clear" class="ghost" type="button">Limpar</button><button id="mural-clear-all" class="danger" type="button">Limpar mural</button></div>
     </div>
     <div class="box" style="margin-top:16px"><div class="title"><h2>Mural</h2><span class="tiny">Uso pessoal/local</span></div><div id="mural-list" class="list"></div></div>
   </section>
 </main>
-<script>
-(()=>{
-const K={ag:'bef-ag',nt:'bef-nt',it:'bef-it',lk:'bef-lk',mu:'bef-mu',cf:'bef-cf',cr:'bef-cr',sm:'bef-sm',ds:'bef-ds',rs:'bef-rs',rc:'bef-rc',ab:'bef-ab',pf:'bef-pf',sb:'bef-sb'};
-const DFL=[['Google Acadêmico','https://scholar.google.com.br/','Pesquisas acadêmicas e artigos.'],['BDTD','https://bdtd.ibict.br/','Teses e dissertações.'],['Portal CAPES','https://www.periodicos.capes.gov.br/','Periódicos científicos e bases.'],['BRAPCI','https://www.brapci.inf.br/','Artigos em Ciência da Informação.'],['OCLC Dewey','https://www.oclc.org/en/dewey.html','Referência oficial da Dewey.']];
-const CDD=[['000','Informática, informação e obras gerais'],['010','Bibliografias'],['020','Biblioteconomia e ciência da informação'],['021','Relações das bibliotecas, arquivos e centros de informação'],['022','Administração do espaço físico'],['023','Gestão de pessoas'],['024','Não mais usado'],['025','Operações de biblioteca'],['026','Bibliotecas para assuntos específicos'],['027','Bibliotecas gerais'],['028','Leitura e uso de outras mídias de informação'],['029','Não mais usado'],['030','Enciclopédias e obras de referência'],['040','[Não atribuído]'],['050','Periódicos, revistas e séries'],['060','Organizações, associações e museologia'],['070','Mídia noticiosa, jornalismo e editoração'],['080','Citações'],['090','Manuscritos e livros raros'],['100','Filosofia e psicologia'],['110','Metafísica'],['120','Epistemologia, causalidade e gênero humano'],['130','Parapsicologia e ocultismo'],['140','Correntes filosóficas específicas'],['150','Psicologia'],['160','Lógica'],['170','Ética'],['180','Filosofia antiga, medieval e oriental'],['190','Filosofia ocidental moderna'],['200','Religião'],['210','Filosofia e teoria da religião'],['220','Bíblia'],['230','Cristianismo e teologia cristã'],['240','Prática e observância cristãs'],['250','Pastoral cristã e ordens religiosas'],['260','Teologia social e eclesiástica cristã'],['270','História do cristianismo'],['280','Denominações e seitas cristãs'],['290','Outras religiões'],['300','Ciências sociais'],['310','Estatísticas gerais'],['320','Ciência política'],['330','Economia'],['340','Direito'],['350','Administração pública e ciência militar'],['360','Problemas e serviços sociais; associações'],['370','Educação'],['380','Comércio, comunicações e transportes'],['390','Costumes, etiqueta e folclore'],['400','Língua'],['410','Linguística'],['420','Inglês e inglês antigo'],['430','Línguas germânicas; alemão'],['440','Línguas românicas; francês'],['450','Italiano, romeno e línguas relacionadas'],['460','Espanhol, português e galego'],['470','Latim e línguas itálicas'],['480','Grego clássico e línguas helênicas'],['490','Outras línguas'],['500','Ciência'],['510','Matemática'],['520','Astronomia'],['530','Física'],['540','Química'],['550','Ciências da Terra'],['560','Paleontologia; paleozoologia'],['570','Ciências da vida; biologia'],['580','Plantas (botânica)'],['590','Animais (zoologia)'],['600','Tecnologia'],['610','Medicina e saúde'],['620','Engenharia e operações afins'],['630','Agricultura'],['640','Gestão do lar e da família'],['650','Gestão, administração e relações públicas'],['660','Engenharia química'],['670','Manufatura'],['680','Fabricação para usos específicos'],['690','Construção'],['700','Artes e recreação'],['710','Arte cívica e paisagismo'],['720','Arquitetura'],['730','Escultura, cerâmica e metalurgia artística'],['740','Desenho e artes decorativas'],['750','Pintura'],['760','Artes gráficas; gravura e estampas'],['770','Fotografia, arte digital, cinema e vídeo'],['780','Música'],['790','Artes recreativas e cênicas'],['800','Literatura'],['810','Literatura americana em inglês'],['820','Literatura inglesa e anglo-saxônica'],['830','Literatura alemã'],['840','Literatura francesa'],['850','Literatura italiana, romena e rética'],['860','Literatura espanhola e portuguesa'],['870','Literatura latina e itálica'],['880','Literatura grega clássica'],['890','Outras literaturas'],['900','História e geografia'],['910','Geografia e viagens'],['920','Biografia, genealogia e insígnias'],['930','História do mundo antigo'],['940','História da Europa'],['950','História da Ásia'],['960','História da África'],['970','História da América do Norte'],['980','História da América do Sul'],['990','História de outras áreas']];
-const DISC={1:[['Introdução à Biblioteconomia','Campo, profissão e história da área.',['conceito de biblioteca','papel social','campos de atuação']],['Metodologia Científica','Tema, problema e objetivos.',['tema','problema','objetivos']],['Fontes de Informação','Tipos e avaliação de fontes.',['fontes primárias','fontes secundárias','referência']]],2:[['Organização da Informação','Princípios de organização e recuperação.',['organização','recuperação','sistemas']],['Representação Descritiva I','Descrição bibliográfica inicial.',['descrição','autoridade','pontos de acesso']],['Competência em Informação','Busca, avaliação e uso ético.',['busca','avaliação','uso ético']]],3:[['Representação Temática','Assuntos, descritores e linguagens.',['assunto','descritor','vocabulário controlado']],['Classificação','CDD e CDU.',['CDD','CDU','hierarquia temática']],['Catalogação','Noções de padrões catalográficos.',['catálogo','registro','autoridade']]],4:[['Indexação','Análise temática e termos.',['indexação','análise documental','tesauros']],['Desenvolvimento de Coleções','Seleção, aquisição e avaliação.',['política de coleção','seleção','avaliação']],['Normalização Bibliográfica','ABNT e apresentação de trabalhos.',['ABNT','referências','citações']]],5:[['Preservação','Conservação física e digital.',['preservação','conservação','memória']],['Metadados e Repositórios','Dublin Core e interoperabilidade.',['metadados','Dublin Core','OAI-PMH']],['Usuários da Informação','Necessidades e comportamento.',['estudos de usuários','demanda','serviços']]],6:[['Bibliotecas Universitárias','Serviços e apoio à pesquisa.',['bibliotecas especializadas','apoio à pesquisa','serviços']],['Automação de Bibliotecas','Softwares e catálogos online.',['software','automação','catálogo online']],['Pesquisa em Biblioteconomia','Projeto e revisão de literatura.',['artigo','projeto','revisão']]],7:[['Planejamento de TCC','Tema, método e cronograma.',['TCC','cronograma','escopo']],['Gestão de Projetos','Planejamento e indicadores.',['projeto','metas','indicadores']],['Tópicos Avançados','Integração técnica.',['interoperabilidade','padrões','integração']]],8:[['TCC','Escrita e apresentação final.',['escrita científica','banca','resultados']],['Estágio Supervisionado','Teoria e prática profissional.',['rotina profissional','relatório','observação técnica']],['Carreira e Pós-graduação','Currículo e projeto futuro.',['currículo','Lattes','projeto futuro']]]};
-const GLO=[['CDD','Classificação Decimal de Dewey, sistema de organização temática por números.'],['CDU','Classificação Decimal Universal, sistema analítico-sintético de organização do conhecimento.'],['Catalogação','Descrição e representação formal de recursos informacionais.'],['Indexação','Análise temática e atribuição de termos.'],['Classificação','Atribuição de classes para situar um documento em uma estrutura temática.'],['Descritor','Termo controlado que representa assunto.'],['Vocabulário controlado','Conjunto padronizado de termos.'],['Tesauro','Linguagem documentária com relações entre termos.'],['Metadado','Dado que descreve, identifica ou gerencia um recurso.'],['Dublin Core','Padrão simples de metadados muito usado em repositórios.'],['MARC21','Formato legível por máquina para registros bibliográficos.'],['RDA','Padrão de descrição e acesso de recursos informacionais.'],['AACR2','Conjunto anterior de regras de catalogação.'],['OAI-PMH','Protocolo de coleta de metadados.'],['Competência em informação','Capacidade de buscar, avaliar e usar informação adequadamente.'],['Mediação da informação','Ação de aproximar usuários e informação.'],['Lattes','Plataforma brasileira de currículos acadêmicos.'],['ORCID','Identificador digital persistente para pesquisadores.']];
-const ABNT=[['Citação direta curta','Até 3 linhas, no corpo do texto, entre aspas, com autor, ano e página.','Segundo Silva (2020, p. 15), “a organização da informação é central para a mediação do conhecimento”.'],['Citação direta longa','Mais de 3 linhas em bloco destacado, sem aspas.','SILVA, 2020, p. 15. Use bloco recuado, espaçamento simples e destaque visual.'],['Citação indireta','Ideia reescrita por você, com autoria e ano.','A organização da informação é base da mediação do conhecimento (SILVA, 2020).'],['Referência de livro','AUTOR. Título: subtítulo. Edição. Local: Editora, ano.','SILVA, João. Introdução à Biblioteconomia. 2. ed. João Pessoa: Exemplo, 2020.'],['Referência de artigo','AUTOR. Título do artigo. Título do periódico, local, volume, número, páginas, ano.','SILVA, João. Mediação da informação em bibliotecas. Revista Exemplo, João Pessoa, v. 10, n. 2, p. 20-35, 2020.'],['Referência de site','AUTOR/ENTIDADE. Título. Disponível em: URL. Acesso em: dia mês ano.','IBICT. Biblioteca Digital Brasileira de Teses e Dissertações. Disponível em: https://bdtd.ibict.br/. Acesso em: 11 maio 2026.']];
-const ABC=['Conferi autoria em todas as referências.','Padronizei títulos, subtítulos e uso de destaque.','Revisei ano, local e editora quando necessário.','Conferi URLs e data de acesso.','Verifiquei paginação nas citações diretas.','Mantive padrão único de pontuação e maiúsculas.'];
-const RCC=['Defini o tema de pesquisa.','Escrevi uma pergunta clara.','Redigi o objetivo geral.','Escolhi palavras-chave iniciais.','Listei autores e conceitos-base.','Esbocei método ou abordagem.'];
-const QUIZ=['020','025','028','320','340','370','410','510','610','650','720','780','910'];
-const MAP=new Map(CDD); let qcur=null;
-const uid=()=>Date.now()+Math.random().toString(16).slice(2);
-const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const td=(h,m)=>{let d=new Date();d.setDate(d.getDate()+1);d.setHours(h,m,0,0);return d.toISOString().slice(0,16)};
-let S={agenda:load(K.ag,[{id:uid(),t:'Revisar leituras de Organização da Informação',d:td(19,0),n:'Retomar textos-base e registrar conceitos principais.',ok:false}]),notes:load(K.nt,[{id:uid(),t:'Representação temática',b:'Separar conceitos centrais, autores citados em aula e exemplos de indexação para revisar depois.'}]),items:load(K.it,[{id:uid(),t:'Portal de Periódicos CAPES',tp:'Link',u:'https://www.periodicos.capes.gov.br/',c:'020',d:'Fonte útil para pesquisa acadêmica.'}]),links:load(K.lk,[]),mural:load(K.mu,[{id:uid(),t:'Criar uma pasta para artigos de representação temática e outra para normas ABNT.',g:'Organização'}]),cFav:load(K.cf,[]),cRec:load(K.cr,[]),sem:load(K.sm,3),dstat:load(K.ds,{}),research:load(K.rs,{theme:'',title:'',problem:'',objective:'',method:'',keywords:'',notes:''}),rcheck:load(K.rc,{}),abcheck:load(K.ab,{}),profile:load(K.pf,{level:'graduacao',phase:'3º período',name:'Emerson Balbueno Teles',inst:'UFPB',focus:'Classificação, organização da informação e fortalecimento da formação acadêmica.'}),subjects:load(K.sb,[])};
-const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
-const $=id=>document.getElementById(id);
-const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const fdt=v=>{if(!v)return'Sem data';let d=new Date(v);return isNaN(d)?v:new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(d)};
-const persist=()=>{save(K.ag,S.agenda);save(K.nt,S.notes);save(K.it,S.items);save(K.lk,S.links);save(K.mu,S.mural);save(K.cf,S.cFav);save(K.cr,S.cRec);save(K.sm,S.sem);save(K.ds,S.dstat);save(K.rs,S.research);save(K.rc,S.rcheck);save(K.ab,S.abcheck);save(K.pf,S.profile);save(K.sb,S.subjects)};
 
-const levelLabel=l=>({graduacao:'Graduação',pos:'Pós-graduação',doutorado:'Doutorado',posdoc:'Pós-doc'}[l]||'Graduação');
-const levelGuide=l=>({
-  graduacao:{summary:'Foco em base conceitual, disciplinas, técnicas de organização da informação, CDD, ABNT e rotina de estudos.',tips:['Consolidar fundamentos de catalogação, classificação e fontes de informação.','Registrar fichamentos por disciplina e montar rotina semanal.','Usar a CDD e o glossário técnico como treino contínuo.']},
-  pos:{summary:'Foco em projeto, revisão de literatura, escrita acadêmica, referências e aprofundamento metodológico.',tips:['Transformar leituras em matriz de revisão de literatura.','Definir problema, objetivos e método de forma enxuta.','Planejar artigos, seminários e produção acadêmica.']},
-  doutorado:{summary:'Foco em tese, base teórica robusta, produção científica, qualificação e gestão avançada da pesquisa.',tips:['Organizar capítulos, artigos e cronograma de qualificação.','Mapear autores centrais, lacunas e contribuições originais.','Usar o painel de pesquisa como núcleo da tese.']},
-  posdoc:{summary:'Foco em projeto avançado, colaboração, impacto científico, supervisão e produção de alto nível.',tips:['Gerenciar projeto, publicações e redes acadêmicas.','Monitorar agenda de submissões, eventos e relatórios.','Usar o app como centro de planejamento e documentação.']}
-}[l]||{summary:'',tips:[]});
-const QUOTES=[
-  {text:'“Books are for use.”',author:'S. R. Ranganathan'},
-  {text:'“The library is a growing organism.”',author:'S. R. Ranganathan'},
-  {text:'“The time is when the library is a school and the librarian in the highest sense a teacher.”',author:'Melvil Dewey'},
-  {text:'“The true essence of librarianship is the maximization of the effective use of graphic records.”',author:'Jesse Hauk Shera'}
-];
-const initials=n=>String(n||'BE').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'BE';
-const qhtml=q=>`<div class='quote-box'><em>${esc(q.text)}</em><span>${esc(q.author)}</span></div>`;
-function renderQuotes(){
-  const day=(new Date().getDate()+new Date().getMonth())%QUOTES.length;
-  $('home-quote').innerHTML=qhtml(QUOTES[day]);
-  $('formation-quote').innerHTML=qhtml(QUOTES[2]);
-  $('research-quote').innerHTML=qhtml(QUOTES[3]);
-}
-const subjWorks=s=>String((s&&s.works)||'').split('\\n').map(x=>x.trim()).filter(Boolean);
-const nval=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isNaN(n)?null:n};
-function subjectAverage(s){const vals=[nval(s.av1),nval(s.av2),nval(s.workGrade),nval(s.seminar)].filter(v=>v!==null);if(vals.length)return (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1);const manual=nval(s.grade);return manual!==null?manual.toFixed(1):'--'}
-const avgGrades=()=>{const vals=(S.subjects||[]).map(subjectAverage).map(v=>parseFloat(v)).filter(v=>!isNaN(v));return vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):'--'};
-function upcomingSubjects(){return (S.subjects||[]).filter(s=>s.nextDate).sort((a,b)=>String(a.nextDate).localeCompare(String(b.nextDate)))}
-function clearSubjectForm(){$('subj-id').value='';$('subj-name').value='';$('subj-prof').value='';$('subj-email').value='';$('subj-room').value='';$('subj-link').value='';$('subj-schedule').value='';$('subj-grade').value='';$('subj-absences').value='';$('subj-av1').value='';$('subj-av2').value='';$('subj-workgrade').value='';$('subj-seminar').value='';$('subj-next-date').value='';$('subj-next-task').value='';$('subj-works').value='';$('subj-notes').value=''}
-function editSubject(id){const s=(S.subjects||[]).find(x=>x.id===id);if(!s)return;$('subj-id').value=s.id;$('subj-name').value=s.name||'';$('subj-prof').value=s.prof||'';$('subj-email').value=s.email||'';$('subj-room').value=s.room||'';$('subj-link').value=s.link||'';$('subj-schedule').value=s.schedule||'';$('subj-grade').value=s.grade||'';$('subj-absences').value=s.absences||'';$('subj-av1').value=s.av1||'';$('subj-av2').value=s.av2||'';$('subj-workgrade').value=s.workGrade||'';$('subj-seminar').value=s.seminar||'';$('subj-next-date').value=s.nextDate||'';$('subj-next-task').value=s.nextTask||'';$('subj-works').value=s.works||'';$('subj-notes').value=s.notes||'';show('formacao');window.scrollTo({top:0,behavior:'smooth'})}
-function renderMySubjects(){
-  const list=S.subjects||[];
-  $('my-disc-count').textContent=list.length+' disciplinas';
-  const totalWorks=list.reduce((n,s)=>n+subjWorks(s).length,0);
-  const up=upcomingSubjects();
-  $('period-summary').innerHTML=list.length?`<div class='mini-grid'><div class='mini'><div class='tiny'>Período</div><strong>${esc(S.profile.phase||S.sem+'º período')}</strong></div><div class='mini'><div class='tiny'>Disciplinas</div><strong>${list.length}</strong></div><div class='mini'><div class='tiny'>Média atual</div><strong>${esc(avgGrades())}</strong></div><div class='mini'><div class='tiny'>Trabalhos</div><strong>${totalWorks}</strong></div></div><p class='small mut' style='margin-top:12px'>Use esta área para acompanhar professor, trabalhos, notas, faltas, contatos e prazos de cada disciplina do período.</p>`:`<div class='call'><p class='small mut'>Você ainda não cadastrou suas disciplinas do período atual. Use o formulário ao lado para montar seu semestre real.</p></div>`;
-  $('period-upcoming').innerHTML=up.length?`<div class='quote-box'><em>Próximas entregas e avaliações</em><span>${up.slice(0,3).map(s=>`${s.name}: ${s.nextTask||'atividade'} (${s.nextDate})`).join(' • ')}</span></div>`:'';
-  $('my-disc-list').innerHTML=list.length?list.map(s=>`<div class='item'><div class='title'><div><h3>${esc(s.name)}</h3><div class='tiny'>${esc(s.prof||'Professor(a) não informado')}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(90px,max-content))'><button class='tag sedit' data-id='${s.id}'>Editar</button><button class='danger sdel' data-id='${s.id}'>Excluir</button></div></div><div class='meta'><span class='badge'>Horário: ${esc(s.schedule||'Não informado')}</span><span class='badge'>Média: ${esc(subjectAverage(s))}</span><span class='badge'>Faltas: ${esc(s.absences||'0')}</span>${s.room?`<span class='badge'>Sala: ${esc(s.room)}</span>`:''}</div>${s.email||s.link?`<div class='meta'>${s.email?`<span class='badge'>${esc(s.email)}</span>`:''}${s.link?`<a class='badge' href='${esc(s.link)}' target='_blank' rel='noopener noreferrer'>Abrir link da turma</a>`:''}</div>`:''}${(s.nextTask||s.nextDate)?`<p class='small mut'><strong>Próxima atividade:</strong> ${esc(s.nextTask||'atividade')} ${s.nextDate?`• ${esc(s.nextDate)}`:''}</p>`:''}<div class='meta'>${nval(s.av1)!==null?`<span class='badge'>AV1: ${esc(s.av1)}</span>`:''}${nval(s.av2)!==null?`<span class='badge'>AV2: ${esc(s.av2)}</span>`:''}${nval(s.workGrade)!==null?`<span class='badge'>Trabalho: ${esc(s.workGrade)}</span>`:''}${nval(s.seminar)!==null?`<span class='badge'>Seminário: ${esc(s.seminar)}</span>`:''}${nval(s.grade)!==null?`<span class='badge'>Manual: ${esc(s.grade)}</span>`:''}</div>${subjWorks(s).length?`<ul class='bullets'>${subjWorks(s).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}${s.notes?`<p class='small mut'>${esc(s.notes)}</p>`:''}</div>`).join(''):`<div class='item'>Nenhuma disciplina cadastrada no período atual.</div>`;
-  document.querySelectorAll('.sedit').forEach(b=>b.onclick=()=>editSubject(b.dataset.id));
-  document.querySelectorAll('.sdel').forEach(b=>b.onclick=()=>{S.subjects=S.subjects.filter(x=>x.id!==b.dataset.id);persist();renderMySubjects();home()});
-}
-function profileRender(){
-  $('pf-level').value=S.profile.level||'graduacao';
-  $('pf-phase').value=S.profile.phase||'';
-  $('pf-name').value=S.profile.name||'';
-  $('pf-inst').value=S.profile.inst||'';
-  $('pf-focus').value=S.profile.focus||'';
-  const g=levelGuide(S.profile.level);
-  $('pf-summary').innerHTML=`<p class='small'><strong>${esc(levelLabel(S.profile.level))}</strong></p><p class='small mut'>${esc(g.summary)}</p><p class='small mut'>Fase atual: ${esc(S.profile.phase||'não definida')}</p><p class='small mut'>Foco: ${esc(S.profile.focus||'não definido')}</p>`;
-  $('pf-priorities').innerHTML=g.tips.map(t=>`<div class='item'><p class='small mut'>${esc(t)}</p></div>`).join('');
-}
+<footer class="app-footer">
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v2.5 · PWA Offline-First</span>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+    <button id="btn-autor-footer" class="footer-link" type="button">Sobre Emerson Balbueno Teles</button>
+    <button id="btn-pix-footer" class="footer-link" type="button">Apoiar (Pix)</button>
+  </div>
+</footer>
 
-function show(p){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.p===p));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.dataset.s===p));if(p==='inicio')home();if(p==='formacao')formation();if(p==='agenda')agenda();if(p==='notas')notes();if(p==='acervo')items();if(p==='links')links();if(p==='cdd'){cddFav();cddRec()}if(p==='pesquisa')research();if(p==='perfil')profileRender();if(p==='mural')mural();renderQuotes()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.p));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
-function home(){document.getElementById('st-tasks').textContent=S.agenda.filter(x=>!x.ok).length;document.getElementById('st-notes').textContent=S.notes.length;document.getElementById('st-items').textContent=S.items.length;document.getElementById('st-cdd').textContent=S.cFav.length;document.getElementById('st-sem').textContent=S.sem+'º';$('home-avatar').textContent=initials(S.profile.name||'BE');$('home-name').textContent=S.profile.name||'Estudante de Biblioteconomia';$('home-course-line').textContent='Biblioteconomia • '+(S.profile.inst||'Instituição')+' • '+(S.profile.phase||S.sem+'º período');$('home-level').textContent=levelLabel(S.profile.level);$('home-profile-summary').textContent=S.profile.focus||'Defina um foco atual para o seu semestre.';$('home-profile-meta').innerHTML=`<span class='badge'>${esc(levelLabel(S.profile.level))}</span><span class='badge'>${esc(S.profile.inst||'Instituição')}</span><span class='badge'>${esc(S.profile.phase||S.sem+'º período')}</span>`;$('home-level-tip').textContent='Trilha ativa: '+levelGuide(S.profile.level).summary;let nx=[...S.agenda].filter(x=>!x.ok).sort((a,b)=>(a.d||'').localeCompare(b.d||''))[0];document.getElementById('home-next').innerHTML=nx?`<strong>${esc(nx.t)}</strong><p class='small mut'>${esc(fdt(nx.d))}</p><p class='small mut'>${esc(nx.n||'Sem observações adicionais.')}</p>`:`<strong>Nenhum compromisso pendente.</strong><p class='small mut'>Você pode registrar uma nova tarefa na agenda.</p>`;let arr=DISC[S.sem]||[],done=arr.filter((d,i)=>S.dstat['s'+S.sem+'-'+i]==='concluida').length,pct=arr.length?Math.round(done*100/arr.length):0;document.getElementById('home-sem').innerHTML=`<p class='small mut'><strong>${S.sem}º semestre</strong></p><p class='small mut'>${goal(S.sem)}</p><div class='progress'><span style='width:${pct}%'></span></div><p class='tiny' style='margin-top:8px'>${done}/${arr.length} disciplinas marcadas como concluídas.</p>`;let r=S.research;document.getElementById('home-research').innerHTML=r.theme||r.title?`<p class='small mut'><strong>${esc(r.theme||r.title)}</strong></p><p class='small mut'>${esc((r.problem||'Sem problema definido ainda.').slice(0,140))}</p>`:`<p class='small mut'>Nenhum projeto salvo ainda. Use a aba Pesquisa para começar um projeto, TCC ou artigo.</p>`;document.getElementById('home-links').innerHTML=[...DFL.slice(0,2),...S.links.slice(0,2).map(x=>[x.t,x.u,x.g||'Link personalizado'])].map(([t,u,d])=>`<a class='link mini' href='${esc(u)}' target='_blank' rel='noopener noreferrer'><strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('');const mine=S.subjects||[];document.getElementById('home-subjects').innerHTML=mine.length?`<div class='mini-grid'>${mine.slice(0,4).map(s=>`<div class='mini'><strong>${esc(s.name)}</strong><div class='tiny'>${esc(s.prof||'Professor(a) não informado')}</div><div class='tiny'>Média: ${esc(subjectAverage(s))} • Trabalhos: ${subjWorks(s).length}</div>${(s.nextTask||s.nextDate)?`<div class='tiny'>Próximo: ${esc(s.nextTask||'atividade')} ${s.nextDate?`• ${esc(s.nextDate)}`:''}</div>`:''}</div>`).join('')}</div><p class='tiny' style='margin-top:10px'>Total: ${mine.length} disciplina(s) • Média atual: ${avgGrades()}</p>`:`<div class='call'><p class='small mut'>Cadastre suas disciplinas reais do ${esc(S.profile.phase||S.sem+'º período')} na aba Formação.</p></div>`}
-const goal=s=>({1:'Construir base conceitual da Biblioteconomia, leitura acadêmica e metodologia científica.',2:'Fortalecer organização da informação, competência em informação e bases tecnológicas.',3:'Aprofundar classificação, catalogação, representação temática e serviços de referência.',4:'Consolidar indexação, coleções, normalização e gestão.',5:'Expandir para preservação, metadados, repositórios e estudos de usuários.',6:'Articular pesquisa, automação e bibliotecas especializadas.',7:'Estruturar TCC, gestão de projetos e integração técnica.',8:'Finalizar TCC, estágio e preparação para carreira e pós-graduação.'}[s]||'Organizar estudos e consolidar competências.');
-function formation(){document.getElementById('sem-select').value=S.sem;document.getElementById('sem-goal').textContent=goal(S.sem);let arr=DISC[S.sem]||[];let done=0,stud=0;document.getElementById('disc-count').textContent=arr.length+' disciplinas';document.getElementById('disc-list').innerHTML=arr.map((d,i)=>{let k='s'+S.sem+'-'+i,st=S.dstat[k]||'pendente';if(st==='concluida')done++;if(st==='estudando')stud++;return `<div class='item'><div class='title'><h3>${esc(d[0])}</h3><span class='badge'>${esc(st==='concluida'?'Concluída':st==='estudando'?'Estudando':'Pendente')}</span></div><p class='small mut'>${esc(d[1])}</p><div class='meta'>${d[2].map(x=>`<span class='badge'>${esc(x)}</span>`).join('')}</div><div class='actions' style='margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))'><button class='tag dset' data-k='${k}' data-v='pendente'>Pendente</button><button class='tag dset' data-k='${k}' data-v='estudando'>Estudando</button><button class='tag dset' data-k='${k}' data-v='concluida'>Concluída</button></div></div>`}).join('')||`<div class='item'>Sem disciplinas cadastradas.</div>`;let pct=arr.length?Math.round(done*100/arr.length):0;document.getElementById('sem-pct').textContent=pct+'%';document.getElementById('sem-bar').style.width=pct+'%';document.getElementById('sem-meta').textContent=`${done}/${arr.length} concluídas • ${stud} em andamento`;document.querySelectorAll('.dset').forEach(b=>b.onclick=()=>{S.dstat[b.dataset.k]=b.dataset.v;persist();formation();home()});glossary();renderMySubjects()}
-function glossary(){let q=norm(document.getElementById('glossary-q').value.trim());let out=q?GLO.filter(x=>norm(x[0]+' '+x[1]).includes(q)):GLO.slice(0,8);document.getElementById('glossary-list').innerHTML=out.length?out.map(x=>`<div class='item'><h3>${esc(x[0])}</h3><p class='small mut'>${esc(x[1])}</p></div>`).join(''):`<div class='item'>Nenhum termo encontrado.</div>`}
-document.getElementById('sem-select').onchange=e=>{S.sem=+e.target.value;persist();formation();home()};document.getElementById('glossary-btn').onclick=glossary;document.getElementById('glossary-q').onkeydown=e=>{if(e.key==='Enter')glossary()};document.getElementById('subj-save').onclick=()=>{let id=$('subj-id').value,name=$('subj-name').value.trim(),prof=$('subj-prof').value.trim(),email=$('subj-email').value.trim(),room=$('subj-room').value.trim(),link=$('subj-link').value.trim(),schedule=$('subj-schedule').value.trim(),grade=$('subj-grade').value.trim(),absences=$('subj-absences').value.trim(),av1=$('subj-av1').value.trim(),av2=$('subj-av2').value.trim(),workGrade=$('subj-workgrade').value.trim(),seminar=$('subj-seminar').value.trim(),nextDate=$('subj-next-date').value.trim(),nextTask=$('subj-next-task').value.trim(),works=$('subj-works').value.trim(),notes=$('subj-notes').value.trim();if(!name)return alert('Digite o nome da disciplina.');let obj={id:id||uid(),name,prof,email,room,link,schedule,grade,absences,av1,av2,workGrade,seminar,nextDate,nextTask,works,notes,semester:S.sem};S.subjects=id?S.subjects.map(x=>x.id===id?obj:x):[obj,...S.subjects];persist();clearSubjectForm();renderMySubjects();home()};document.getElementById('subj-clear').onclick=clearSubjectForm;
-function agenda(){document.getElementById('ag-open').textContent=S.agenda.filter(x=>!x.ok).length;document.getElementById('ag-done').textContent=S.agenda.filter(x=>x.ok).length;let arr=[...S.agenda].sort((a,b)=>(a.ok-b.ok)||String(a.d||'').localeCompare(String(b.d||'')));document.getElementById('agenda-list').innerHTML=arr.length?arr.map(x=>`<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(fdt(x.d))}</div></div><span class='status ${x.ok?'ok':'open'}'>${x.ok?'Concluído':'Pendente'}</span></div>${x.n?`<p class='small mut'>${esc(x.n)}</p>`:''}<div class='actions' style='margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))'><button class='ghost agtoggle' data-id='${x.id}'>${x.ok?'Reabrir':'Concluir'}</button><button class='danger agdel' data-id='${x.id}'>Excluir</button></div></div>`).join(''):`<div class='item'>Nenhum compromisso cadastrado.</div>`;document.querySelectorAll('.agtoggle').forEach(b=>b.onclick=()=>{S.agenda=S.agenda.map(x=>x.id===b.dataset.id?{...x,ok:!x.ok}:x);persist();agenda();home()});document.querySelectorAll('.agdel').forEach(b=>b.onclick=()=>{S.agenda=S.agenda.filter(x=>x.id!==b.dataset.id);persist();agenda();home()})}
-document.getElementById('task-save').onclick=()=>{let t=$('task-title').value.trim(),d=$('task-date').value,n=$('task-note').value.trim();if(!t)return alert('Digite um título.');S.agenda.unshift({id:uid(),t,d,n,ok:false});persist();$('task-title').value=$('task-date').value=$('task-note').value='';agenda();home()};document.getElementById('task-clear').onclick=()=>{$('task-title').value=$('task-date').value=$('task-note').value=''};document.getElementById('ag-clear-done').onclick=()=>{S.agenda=S.agenda.filter(x=>!x.ok);persist();agenda();home()};
-function notes(){document.getElementById('note-count').textContent=S.notes.length+' notas';document.getElementById('notes-list').innerHTML=S.notes.length?S.notes.map(x=>`<div class='item'><div class='title'><h3>${esc(x.t)}</h3><button class='danger ndel' data-id='${x.id}'>Excluir</button></div><p class='small mut' style='white-space:pre-wrap'>${esc(x.b)}</p></div>`).join(''):`<div class='item'>Nenhuma nota criada.</div>`;document.querySelectorAll('.ndel').forEach(b=>b.onclick=()=>{S.notes=S.notes.filter(x=>x.id!==b.dataset.id);persist();notes();home()})}
-document.getElementById('note-save').onclick=()=>{let t=$('note-title').value.trim(),b=$('note-body').value.trim();if(!t)return alert('Digite um título para a nota.');S.notes.unshift({id:uid(),t,b});persist();$('note-title').value=$('note-body').value='';notes();home()};document.getElementById('note-clear').onclick=()=>{$('note-title').value=$('note-body').value=''};
-function items(){document.getElementById('item-count').textContent=S.items.length+' itens';document.getElementById('items-list').innerHTML=S.items.length?S.items.map(x=>`<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}</div></div><button class='danger idel' data-id='${x.id}'>Excluir</button></div>${x.d?`<p class='small mut'>${esc(x.d)}</p>`:''}<div class='meta'>${x.u?`<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>`:''}${x.c?`<button class='cchip iopen' data-code='${esc(x.c)}'>CDD ${esc(x.c)}</button>`:''}</div></div>`).join(''):`<div class='item'>Nenhum item no acervo.</div>`;document.querySelectorAll('.idel').forEach(b=>b.onclick=()=>{S.items=S.items.filter(x=>x.id!==b.dataset.id);persist();items();home()});document.querySelectorAll('.iopen').forEach(b=>b.onclick=()=>{show('cdd');$('cdd-code').value=b.dataset.code;renderCDD(searchCDD(b.dataset.code))})}
-document.getElementById('item-save').onclick=()=>{let t=$('item-title').value.trim(),tp=$('item-type').value,c=$('item-cdd').value.trim(),u=$('item-url').value.trim(),d=$('item-desc').value.trim();if(!t)return alert('Digite um título para o item.');S.items.unshift({id:uid(),t,tp,c,u,d});persist();$('item-title').value=$('item-cdd').value=$('item-url').value=$('item-desc').value='';$('item-type').value='Livro';items();home()};document.getElementById('item-clear').onclick=()=>{$('item-title').value=$('item-cdd').value=$('item-url').value=$('item-desc').value='';$('item-type').value='Livro'};
-function links(){document.getElementById('default-links').innerHTML=DFL.map(x=>`<a class='link mini' href='${esc(x[1])}' target='_blank' rel='noopener noreferrer'><strong>${esc(x[0])}</strong><span>${esc(x[2])}</span></a>`).join('');document.getElementById('link-count').textContent=S.links.length+' links';document.getElementById('custom-links').innerHTML=S.links.length?S.links.map(x=>`<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.g||'Sem categoria')}</div></div><button class='danger ldel' data-id='${x.id}'>Excluir</button></div><div class='meta'><a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir</a><span class='badge'>${esc(x.u)}</span></div></div>`).join(''):`<div class='item'>Nenhum link personalizado.</div>`;document.querySelectorAll('.ldel').forEach(b=>b.onclick=()=>{S.links=S.links.filter(x=>x.id!==b.dataset.id);persist();links();home()})}
-document.getElementById('link-save').onclick=()=>{let t=$('link-title').value.trim(),g=$('link-tag').value.trim(),u=$('link-url').value.trim();if(!t||!u)return alert('Preencha título e URL.');S.links.unshift({id:uid(),t,g,u});persist();$('link-title').value=$('link-tag').value=$('link-url').value='';links();home()};document.getElementById('link-clear').onclick=()=>{$('link-title').value=$('link-tag').value=$('link-url').value=''};
-const base3=v=>{let i=String(v).trim().replace(',','.').replace(/\s+/g,'').split('.')[0].replace(/\D/g,'');return i.length<3?null:i.slice(0,3)};
-function searchCDD(v){let raw=String(v||'').trim().replace(',','.').replace(/\s+/g,'');if(!raw)return{e:'Digite um número da CDD.'};if(MAP.has(raw))return{s:raw,m:'exact',c:raw,t:MAP.get(raw),h:hier(raw)};let b=base3(raw);if(!b)return{e:'Use pelo menos 3 dígitos, como 020, 370 ou 910.'};let cand=[b,b.slice(0,2)+'0',b[0]+'00'].find(x=>MAP.has(x));return cand?{s:raw,m:raw===cand?'exact':'approx',c:cand,t:MAP.get(cand),h:hier(cand)}:{e:'Esse número não está disponível na base simplificada.'}}
-const hier=c=>[...new Set([c[0]+'00',c.slice(0,2)+'0',c])].filter(x=>MAP.has(x)).map(x=>[x,MAP.get(x)]);
-function renderCDD(r){let box=document.getElementById('cdd-result');if(r.e){box.innerHTML=`<div class='item'><span class='status open'>Aviso</span><p class='small mut'>${esc(r.e)}</p></div>`;return}if(!S.cRec.includes(r.c)){S.cRec=[r.c,...S.cRec].slice(0,12);persist();cddRec()}box.innerHTML=`<div class='item'><span class='badge'>${r.m==='exact'?'Resultado exato':'Classe mais próxima'}</span><div class='title'><div><div class='num'>${esc(r.c)}</div><div class='small'>${esc(r.t)}</div></div><button id='fav-now' class='tag'>${S.cFav.includes(r.c)?'★ Favorito':'☆ Favoritar'}</button></div><p class='small mut'>Consulta: <strong>${esc(r.s)}</strong>${r.m==='approx'?'. O código foi aproximado para a classe cadastrada mais próxima.':''}</p><div class='list' style='margin-top:10px'>${r.h.map(x=>`<div class='mini'><strong>${esc(x[0])}</strong><div class='small mut'>${esc(x[1])}</div></div>`).join('')}</div></div>`;document.getElementById('fav-now').onclick=()=>{S.cFav=S.cFav.includes(r.c)?S.cFav.filter(x=>x!==r.c):[r.c,...S.cFav].slice(0,30);persist();cddFav();home();renderCDD(searchCDD(r.c))}}
-function runCDSubject(){let q=norm($('cdd-subject').value.trim());let out=q?CDD.filter(x=>norm(x[1]).includes(q)).slice(0,12):[];document.getElementById('cdd-subject-list').innerHTML=q?(out.length?out.map(x=>`<div class='item'><div class='title'><div><h3>${esc(x[0])}</h3><div class='tiny'>${esc(x[1])}</div></div><button class='tag suse' data-code='${x[0]}'>Usar</button></div></div>`).join(''):`<div class='item'>Nenhum assunto encontrado.</div>`):`<div class='item'>Digite um termo como biblioteca, educação, música ou religião.</div>`;document.querySelectorAll('.suse').forEach(b=>b.onclick=()=>{$('cdd-code').value=b.dataset.code;renderCDD(searchCDD(b.dataset.code))})}
-function cddMain(){document.getElementById('cdd-main').innerHTML=CDD.filter(x=>x[0].endsWith('00')).map(x=>`<div class='mini'><strong>${esc(x[0])}</strong><div class='small mut'>${esc(x[1])}</div></div>`).join('')}
-function cddFav(){document.getElementById('cdd-favs').innerHTML=S.cFav.length?S.cFav.map(c=>`<div class='item'><div class='title'><div><h3>${esc(c)}</h3><div class='tiny'>${esc(MAP.get(c)||'')}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(90px,max-content))'><button class='tag copen' data-code='${c}'>Abrir</button><button class='danger crem' data-code='${c}'>Remover</button></div></div></div>`).join(''):`<div class='item'>Nenhum favorito salvo.</div>`;document.querySelectorAll('.copen').forEach(b=>b.onclick=()=>{$('cdd-code').value=b.dataset.code;renderCDD(searchCDD(b.dataset.code))});document.querySelectorAll('.crem').forEach(b=>b.onclick=()=>{S.cFav=S.cFav.filter(x=>x!==b.dataset.code);persist();cddFav();home()})}
-function cddRec(){document.getElementById('cdd-recents').innerHTML=S.cRec.length?S.cRec.map(c=>`<div class='item'><div class='title'><div><h3>${esc(c)}</h3><div class='tiny'>${esc(MAP.get(c)||'')}</div></div><button class='tag copen' data-code='${c}'>Abrir</button></div></div>`).join(''):`<div class='item'>Nenhuma consulta recente.</div>`;document.querySelectorAll('#cdd-recents .copen').forEach(b=>b.onclick=()=>{$('cdd-code').value=b.dataset.code;renderCDD(searchCDD(b.dataset.code))})}
-function quiz(){let c=QUIZ[Math.floor(Math.random()*QUIZ.length)],correct=MAP.get(c),opts=[correct,...CDD.filter(x=>x[0]!==c&&x[0].endsWith('0')).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);qcur={c,correct:correct[1]};document.getElementById('quiz-box').innerHTML=`<p class='small mut'><strong>Que assunto corresponde a ${c}?</strong></p><div class='list'>${opts.map(o=>`<button class='ghost qopt' data-sub='${esc(o[1])}'>${esc(o[1])}</button>`).join('')}</div><div id='qres' class='tiny' style='margin-top:10px'></div>`;document.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{let ok=b.dataset.sub===qcur.correct;document.getElementById('qres').innerHTML=ok?`<span class='status ok'>Correto</span>`:`<span class='status open'>Resposta correta: ${esc(qcur.correct)}</span>`})}
-document.getElementById('cdd-search').onclick=()=>renderCDD(searchCDD($('cdd-code').value));document.getElementById('cdd-code').onkeydown=e=>{if(e.key==='Enter')renderCDD(searchCDD($('cdd-code').value))};document.querySelectorAll('.cdd-sug').forEach(b=>b.onclick=()=>{$('cdd-code').value=b.dataset.code;renderCDD(searchCDD(b.dataset.code))});document.getElementById('cdd-subject-btn').onclick=runCDSubject;document.getElementById('cdd-subject').onkeydown=e=>{if(e.key==='Enter')runCDSubject()};document.getElementById('cdd-clear-fav').onclick=()=>{S.cFav=[];persist();cddFav();home()};document.getElementById('cdd-clear-rec').onclick=()=>{S.cRec=[];persist();cddRec()};document.getElementById('quiz-new').onclick=quiz;
-function research(){let r=S.research;$('res-theme').value=r.theme||'';$('res-title').value=r.title||'';$('res-problem').value=r.problem||'';$('res-objective').value=r.objective||'';$('res-method').value=r.method||'';$('res-keywords').value=r.keywords||'';$('res-notes').value=r.notes||'';document.getElementById('res-summary').innerHTML=r.theme||r.title?`<div class='call'><p class='small'><strong>${esc(r.title||r.theme)}</strong></p><p class='small mut'>Tema: ${esc(r.theme||'Não definido')}</p><p class='small mut'>Problema: ${esc((r.problem||'Não definido').slice(0,220))}</p><p class='small mut'>Objetivo: ${esc((r.objective||'Não definido').slice(0,220))}</p><div class='meta'><span class='badge'>${esc(r.method||'Método não definido')}</span><span class='badge'>${esc(r.keywords||'Sem palavras-chave')}</span></div></div>`:`<div class='call'><p class='small mut'>Nenhum projeto salvo ainda. Use esta área para começar TCC, artigo ou projeto de pesquisa.</p></div>`;document.getElementById('res-checks').innerHTML=RCC.map((x,i)=>`<label class='check'><input type='checkbox' class='rck' data-i='${i}' ${S.rcheck[i]?'checked':''}><span class='small'>${esc(x)}</span></label>`).join('');document.querySelectorAll('.rck').forEach(b=>b.onchange=()=>{S.rcheck[b.dataset.i]=b.checked;persist()});document.getElementById('abnt-list').innerHTML=ABNT.map(x=>`<div class='item'><h3>${esc(x[0])}</h3><p class='small mut'>${esc(x[1])}</p><div class='mono'>${esc(x[2])}</div></div>`).join('');document.getElementById('abnt-checks').innerHTML=ABC.map((x,i)=>`<label class='check'><input type='checkbox' class='abk' data-i='${i}' ${S.abcheck[i]?'checked':''}><span class='small'>${esc(x)}</span></label>`).join('');document.querySelectorAll('.abk').forEach(b=>b.onchange=()=>{S.abcheck[b.dataset.i]=b.checked;persist()})}
-document.getElementById('res-save').onclick=()=>{S.research={theme:$('res-theme').value.trim(),title:$('res-title').value.trim(),problem:$('res-problem').value.trim(),objective:$('res-objective').value.trim(),method:$('res-method').value.trim(),keywords:$('res-keywords').value.trim(),notes:$('res-notes').value.trim()};persist();research();home()};document.getElementById('res-clear').onclick=()=>{$('res-theme').value=$('res-title').value=$('res-problem').value=$('res-objective').value=$('res-method').value=$('res-keywords').value=$('res-notes').value=''};
-function mural(){document.getElementById('mural-list').innerHTML=S.mural.length?S.mural.map(x=>`<div class='item'><div class='title'><div><h3>${esc(x.g||'Dica')}</h3><div class='tiny'>Mural pessoal</div></div><button class='danger mdel' data-id='${x.id}'>Excluir</button></div><p class='small mut'>${esc(x.t)}</p></div>`).join(''):`<div class='item'>Nenhuma dica no mural.</div>`;document.querySelectorAll('.mdel').forEach(b=>b.onclick=()=>{S.mural=S.mural.filter(x=>x.id!==b.dataset.id);persist();mural()})}
+<!-- MODAL PIX SOLIDÁRIO -->
+<div id="modal-pix" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pix-modal-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <p class="modal-eyebrow">Apoio Voluntário · BiblioAPP</p>
+        <h2 id="pix-modal-title" class="modal-title">Apoiar o projeto via Pix</h2>
+      </div>
+      <button id="btn-close-pix" class="modal-close" type="button" aria-label="Fechar janela Pix">Fechar</button>
+    </div>
+    <p id="pix-modal-msg" class="small" style="margin:0"></p>
+    <div id="pix-box-ativo" class="modal-box">
+      <p id="pix-benef" class="tiny" style="margin:0;color:var(--gold);font-weight:800"></p>
+      <p id="pix-tipo" class="tiny" style="margin:0"></p>
+      <code id="pix-chave" class="pix-key-code"></code>
+      <button id="btn-copy-pix" class="btn-pix" type="button" style="width:100%;min-height:42px;animation:none">📋 Copiar chave Pix</button>
+    </div>
+    <div id="pix-box-pendente" class="modal-box" hidden>
+      <p class="small" style="margin:0;color:var(--gold);font-weight:800">Chave Pix não configurada</p>
+      <p class="tiny" style="margin:0">Preencha o campo <code>chave</code> no arquivo <code>pix-config.js</code> para ativar o apoio via Pix.</p>
+    </div>
+  </div>
+</div>
 
-document.getElementById('pf-save').onclick=()=>{S.profile={level:$('pf-level').value,phase:$('pf-phase').value.trim(),name:$('pf-name').value.trim(),inst:$('pf-inst').value.trim(),focus:$('pf-focus').value.trim()};persist();profileRender();home()};
-document.getElementById('pf-reset-fields').onclick=()=>{S.profile={level:'graduacao',phase:'3º período',name:'Emerson Balbueno Teles',inst:'UFPB',focus:'Classificação, organização da informação e fortalecimento da formação acadêmica.'};persist();profileRender();home()};
-document.getElementById('backup-export').onclick=()=>{const payload={exportedAt:new Date().toISOString(),app:'BiblioEmerson SuperApp Final',data:S};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='biblioemerson-superapp-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)};
-document.getElementById('backup-import').onchange=async(e)=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const txt=await file.text();const parsed=JSON.parse(txt);if(!parsed.data)throw new Error('Formato inválido');S={...S,...parsed.data};persist();home();formation();agenda();notes();items();links();cddMain();renderCDD({e:'Backup importado com sucesso. Faça uma nova consulta quando quiser.'});runCDSubject();cddFav();cddRec();quiz();research();profileRender();renderQuotes();renderMySubjects();mural();alert('Backup importado com sucesso.')}catch(err){alert('Não foi possível importar o backup.')}};
-document.getElementById('app-reset-all').onclick=()=>{if(!confirm('Tem certeza? Isso apaga todos os dados salvos localmente neste navegador.'))return;Object.values(K).forEach(k=>localStorage.removeItem(k));location.reload()};
+<!-- MODAL SOBRE EMERSON BALBUENO TELES -->
+<div id="modal-autor" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="autor-modal-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <p id="autor-eyebrow" class="modal-eyebrow">Sobre Emerson Balbueno Teles</p>
+        <h2 id="autor-modal-title" class="modal-title">Emerson Balbueno Teles</h2>
+      </div>
+      <button id="btn-close-autor" class="modal-close" type="button" aria-label="Fechar janela Sobre Emerson Balbueno Teles">Fechar</button>
+    </div>
+    <p id="autor-formacao" class="tiny" style="margin:0;color:var(--gold);font-weight:800"></p>
+    <p id="autor-bio" class="small" style="margin:0"></p>
+    <div id="autor-princ-box" class="modal-box">
+      <p class="modal-eyebrow" style="margin:0">Diretrizes técnicas do projeto</p>
+      <ul id="autor-princ-list" class="autor-list"></ul>
+    </div>
+    <div id="autor-proj-box" class="modal-box" hidden>
+      <p class="modal-eyebrow" style="margin:0">Iniciativas educacionais relacionadas</p>
+      <ul id="autor-proj-list" class="autor-list"></ul>
+    </div>
+  </div>
+</div>
 
-document.getElementById('mural-save').onclick=()=>{let t=$('mural-text').value.trim(),g=$('mural-tag').value.trim();if(!t)return alert('Digite a mensagem da dica.');S.mural.unshift({id:uid(),t,g});persist();$('mural-text').value=$('mural-tag').value='';mural()};document.getElementById('mural-clear').onclick=()=>{$('mural-text').value=$('mural-tag').value=''};document.getElementById('mural-clear-all').onclick=()=>{S.mural=[];persist();mural()};
-function init(){home();formation();agenda();notes();items();links();cddMain();renderCDD({e:'Digite um código para consultar.'});runCDSubject();cddFav();cddRec();quiz();research();profileRender();renderQuotes();renderMySubjects();mural()}init();
-})();
-</script>
+<div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 (() => {
-  const installBtn = document.getElementById('install-app-btn');
+const K = { ag:'bef-ag', nt:'bef-nt', it:'bef-it', lk:'bef-lk', mu:'bef-mu', cf:'bef-cf', cr:'bef-cr', sm:'bef-sm', ds:'bef-ds', rs:'bef-rs', rc:'bef-rc', ab:'bef-ab', pf:'bef-pf', sb:'bef-sb' };
+const SECTION_LABELS = { inicio:'Início', formacao:'Formação', agenda:'Agenda', notas:'Notas', acervo:'Acervo', links:'Links', cdd:'CDD', pesquisa:'Pesquisa', perfil:'Perfil', mural:'Mural' };
+const SKIN_META = {
+  original: { label:'Original', tc:'#0b1423' },
+  petroleo: { label:'Petróleo', tc:'#081a24' },
+  lilas:    { label:'Lilás', tc:'#151024' },
+  acervo:   { label:'Acervo', tc:'#081c16' },
+  claro:    { label:'Claro Editorial', tc:'#e4edf3' }
+};
+const LAYOUT_META = {
+  hud: 'Dashboard HUD',
+  modular: 'Modular Grid',
+  compacto: 'Compacto',
+  minimalista: 'Minimalista'
+};
+
+const DFL = [['Google Acadêmico','https://scholar.google.com.br/','Pesquisas acadêmicas e artigos.'],['BDTD','https://bdtd.ibict.br/','Teses e dissertações.'],['Portal CAPES','https://www.periodicos.capes.gov.br/','Periódicos científicos e bases.'],['BRAPCI','https://www.brapci.inf.br/','Artigos em Ciência da Informação.'],['OCLC Dewey','https://www.oclc.org/en/dewey.html','Referência oficial da Dewey.']];
+const CDD = [['000','Informática, informação e obras gerais'],['010','Bibliografias'],['020','Biblioteconomia e ciência da informação'],['021','Relações das bibliotecas, arquivos e centros de informação'],['022','Administração do espaço físico'],['023','Gestão de pessoas'],['024','Não mais usado'],['025','Operações de biblioteca'],['026','Bibliotecas para assuntos específicos'],['027','Bibliotecas gerais'],['028','Leitura e uso de outras mídias de informação'],['029','Não mais usado'],['030','Enciclopédias e obras de referência'],['040','[Não atribuído]'],['050','Periódicos, revistas e séries'],['060','Organizações, associações e museologia'],['070','Mídia noticiosa, jornalismo e editoração'],['080','Citações'],['090','Manuscritos e livros raros'],['100','Filosofia e psicologia'],['110','Metafísica'],['120','Epistemologia, causalidade e gênero humano'],['130','Parapsicologia e ocultismo'],['140','Correntes filosóficas específicas'],['150','Psicologia'],['160','Lógica'],['170','Ética'],['180','Filosofia antiga, medieval e oriental'],['190','Filosofia ocidental moderna'],['200','Religião'],['210','Filosofia e teoria da religião'],['220','Bíblia'],['230','Cristianismo e teologia cristã'],['240','Prática e observância cristãs'],['250','Pastoral cristã e ordens religiosas'],['260','Teologia social e eclesiástica cristã'],['270','História do cristianismo'],['280','Denominações e seitas cristãs'],['290','Outras religiões'],['300','Ciências sociais'],['310','Estatísticas gerais'],['320','Ciência política'],['330','Economia'],['340','Direito'],['350','Administração pública e ciência militar'],['360','Problemas e serviços sociais; associações'],['370','Educação'],['380','Comércio, comunicações e transportes'],['390','Costumes, etiqueta e folclore'],['400','Língua'],['410','Linguística'],['420','Inglês e inglês antigo'],['430','Línguas germânicas; alemão'],['440','Línguas românicas; francês'],['450','Italiano, romeno e línguas relacionadas'],['460','Espanhol, português e galego'],['470','Latim e línguas itálicas'],['480','Grego clássico e línguas helênicas'],['490','Outras línguas'],['500','Ciência'],['510','Matemática'],['520','Astronomia'],['530','Física'],['540','Química'],['550','Ciências da Terra'],['560','Paleontologia; paleozoologia'],['570','Ciências da vida; biologia'],['580','Plantas (botânica)'],['590','Animais (zoologia)'],['600','Tecnologia'],['610','Medicina e saúde'],['620','Engenharia e operações afins'],['630','Agricultura'],['640','Gestão do lar e da família'],['650','Gestão, administração e relações públicas'],['660','Engenharia química'],['670','Manufatura'],['680','Fabricação para usos específicos'],['690','Construção'],['700','Artes e recreação'],['710','Arte cívica e paisagismo'],['720','Arquitetura'],['730','Escultura, cerâmica e metalurgia artística'],['740','Desenho e artes decorativas'],['750','Pintura'],['760','Artes gráficas; gravura e estampas'],['770','Fotografia, arte digital, cinema e vídeo'],['780','Música'],['790','Artes recreativas e cênicas'],['800','Literatura'],['810','Literatura americana em inglês'],['820','Literatura inglesa e anglo-saxônica'],['830','Literatura alemã'],['840','Literatura francesa'],['850','Literatura italiana, romena e rética'],['860','Literatura espanhola e portuguesa'],['870','Literatura latina e itálica'],['880','Literatura grega clássica'],['890','Outras literaturas'],['900','História e geografia'],['910','Geografia e viagens'],['920','Biografia, genealogia e insígnias'],['930','História do mundo antigo'],['940','História da Europa'],['950','História da Ásia'],['960','História da África'],['970','História da América do Norte'],['980','História da América do Sul'],['990','História de outras áreas']];
+const DISC = {
+  1:[['Introdução à Biblioteconomia','Campo, profissão e história da área.',['conceito de biblioteca','papel social','campos de atuação']],['Metodologia Científica','Tema, problema e objetivos.',['tema','problema','objetivos']],['Fontes de Informação','Tipos e avaliação de fontes.',['fontes primárias','fontes secundárias','referência']]],
+  2:[['Organização da Informação','Princípios de organização e recuperação.',['organização','recuperação','sistemas']],['Representação Descritiva I','Descrição bibliográfica inicial.',['descrição','autoridade','pontos de acesso']],['Competência em Informação','Busca, avaliação e uso ético.',['busca','avaliação','uso ético']]],
+  3:[['Representação Temática','Assuntos, descritores e linguagens.',['assunto','descritor','vocabulário controlado']],['Classificação','CDD e CDU.',['CDD','CDU','hierarquia temática']],['Catalogação','Noções de padrões catalográficos.',['catálogo','registro','autoridade']]],
+  4:[['Indexação','Análise temática e termos.',['indexação','análise documental','tesauros']],['Desenvolvimento de Coleções','Seleção, aquisição e avaliação.',['política de coleção','seleção','avaliação']],['Normalização Bibliográfica','ABNT e apresentação de trabalhos.',['ABNT','referências','citações']]],
+  5:[['Preservação','Conservação física e digital.',['preservação','conservação','memória']],['Metadados e Repositórios','Dublin Core e interoperabilidade.',['metadados','Dublin Core','OAI-PMH']],['Usuários da Informação','Necessidades e comportamento.',['estudos de usuários','demanda','serviços']]],
+  6:[['Bibliotecas Universitárias','Serviços e apoio à pesquisa.',['bibliotecas especializadas','apoio à pesquisa','serviços']],['Automação de Bibliotecas','Softwares e catálogos online.',['software','automação','catálogo online']],['Pesquisa em Biblioteconomia','Projeto e revisão de literatura.',['artigo','projeto','revisão']]],
+  7:[['Planejamento de TCC','Tema, método e cronograma.',['TCC','cronograma','escopo']],['Gestão de Projetos','Planejamento e indicadores.',['projeto','metas','indicadores']],['Tópicos Avançados','Integração técnica.',['interoperabilidade','padrões','integração']]],
+  8:[['TCC','Escrita e apresentação final.',['escrita científica','banca','resultados']],['Estágio Supervisionado','Teoria e prática profissional.',['rotina profissional','relatório','observação técnica']],['Carreira e Pós-graduação','Currículo e projeto futuro.',['currículo','Lattes','projeto futuro']]]
+};
+const GLO = [['CDD','Classificação Decimal de Dewey, sistema de organização temática por números.'],['CDU','Classificação Decimal Universal, sistema analítico-sintético de organização do conhecimento.'],['Catalogação','Descrição e representação formal de recursos informacionais.'],['Indexação','Análise temática e atribuição de termos.'],['Classificação','Atribuição de classes para situar um documento em uma estrutura temática.'],['Descritor','Termo controlado que representa assunto.'],['Vocabulário controlado','Conjunto padronizado de termos.'],['Tesauro','Linguagem documentária com relações entre termos.'],['Metadado','Dado que descreve, identifica ou gerencia um recurso.'],['Dublin Core','Padrão simples de metadados muito usado em repositórios.'],['MARC21','Formato legível por máquina para registros bibliográficos.'],['RDA','Padrão de descrição e acesso de recursos informacionais.'],['AACR2','Conjunto anterior de regras de catalogação.'],['OAI-PMH','Protocolo de coleta de metadados.'],['Competência em informação','Capacidade de buscar, avaliar e usar informação adequadamente.'],['Mediação da informação','Ação de aproximar usuários e informação.'],['Lattes','Plataforma brasileira de currículos acadêmicos.'],['ORCID','Identificador digital persistente para pesquisadores.']];
+const ABNT = [['Citação direta curta','Até 3 linhas, no corpo do texto, entre aspas, com autor, ano e página.','Segundo Silva (2020, p. 15), “a organização da informação é central para a mediação do conhecimento”.'],['Citação direta longa','Mais de 3 linhas em bloco destacado, sem aspas.','SILVA, 2020, p. 15. Use bloco recuado, espaçamento simples e destaque visual.'],['Citação indireta','Ideia reescrita por você, com autoria e ano.','A organização da informação é base da mediação do conhecimento (SILVA, 2020).'],['Referência de livro','AUTOR. Título: subtítulo. Edição. Local: Editora, ano.','SILVA, João. Introdução à Biblioteconomia. 2. ed. João Pessoa: Exemplo, 2020.'],['Referência de artigo','AUTOR. Título do artigo. Título do periódico, local, volume, número, páginas, ano.','SILVA, João. Mediação da informação em bibliotecas. Revista Exemplo, João Pessoa, v. 10, n. 2, p. 20-35, 2020.'],['Referência de site','AUTOR/ENTIDADE. Título. Disponível em: URL. Acesso em: dia mês ano.','IBICT. Biblioteca Digital Brasileira de Teses e Dissertações. Disponível em: https://bdtd.ibict.br/. Acesso em: 11 maio 2026.']];
+const ABC = ['Conferi autoria em todas as referências.','Padronizei títulos, subtítulos e uso de destaque.','Revisei ano, local e editora quando necessário.','Conferi URLs e data de acesso.','Verifiquei paginação nas citações diretas.','Mantive padrão único de pontuação e maiúsculas.'];
+const RCC = ['Defini o tema de pesquisa.','Escrevi uma pergunta clara.','Redigi o objetivo geral.','Escolhi palavras-chave iniciais.','Listei autores e conceitos-base.','Esbocei método ou abordagem.'];
+const QUIZ = ['020','025','028','320','340','370','410','510','610','650','720','780','910'];
+
+const MAP = new Map(CDD);
+let qcur = null;
+let toastTimer = null;
+let lastFocusEl = null;
+
+const uid = () => Date.now() + Math.random().toString(16).slice(2);
+const load = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const td = (h, m) => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d.toISOString().slice(0, 16); };
+
+let S = {
+  agenda: load(K.ag, [{ id: uid(), t: 'Revisar leituras de Organização da Informação', d: td(19, 0), n: 'Retomar textos-base e registrar conceitos principais.', ok: false }]),
+  notes: load(K.nt, [{ id: uid(), t: 'Representação temática', b: 'Separar conceitos centrais, autores citados em aula e exemplos de indexação para revisar depois.' }]),
+  items: load(K.it, [{ id: uid(), t: 'Portal de Periódicos CAPES', tp: 'Link', u: 'https://www.periodicos.capes.gov.br/', c: '020', d: 'Fonte útil para pesquisa acadêmica.' }]),
+  links: load(K.lk, []),
+  mural: load(K.mu, [{ id: uid(), t: 'Criar uma pasta para artigos de representação temática e outra para normas ABNT.', g: 'Organização' }]),
+  cFav: load(K.cf, []),
+  cRec: load(K.cr, []),
+  sem: load(K.sm, 3),
+  dstat: load(K.ds, {}),
+  research: load(K.rs, { theme: '', title: '', problem: '', objective: '', method: '', keywords: '', notes: '' }),
+  rcheck: load(K.rc, {}),
+  abcheck: load(K.ab, {}),
+  profile: load(K.pf, { level: 'graduacao', phase: '3º período', name: 'Emerson Balbueno Teles', inst: 'UFPB', focus: 'Classificação, organização da informação e fortalecimento da formação acadêmica.' }),
+  subjects: load(K.sb, [])
+};
+
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;' }[m]));
+const $ = (id) => document.getElementById(id);
+const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const fdt = (v) => { if (!v) return 'Sem data'; const d = new Date(v); return isNaN(d) ? v : new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(d); };
+const persist = () => {
+  save(K.ag, S.agenda); save(K.nt, S.notes); save(K.it, S.items); save(K.lk, S.links);
+  save(K.mu, S.mural); save(K.cf, S.cFav); save(K.cr, S.cRec); save(K.sm, S.sem);
+  save(K.ds, S.dstat); save(K.rs, S.research); save(K.rc, S.rcheck); save(K.ab, S.abcheck);
+  save(K.pf, S.profile); save(K.sb, S.subjects);
+};
+
+function showToast(msg) {
+  const el = $('app-toast');
+  if (!el) return;
+  el.textContent = String(msg || '');
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+}
+
+/* --- PALETAS DE CORES & MODOS DE LAYOUT --- */
+function applySkin(skin, announce) {
+  const s = SKIN_META[skin] ? skin : 'original';
+  document.documentElement.setAttribute('data-skin', s);
+  try { localStorage.setItem('biblioapp-skin', s); } catch {}
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', SKIN_META[s].tc);
+  document.querySelectorAll('.skin-choice').forEach((btn) => {
+    const on = btn.dataset.skinChoice === s;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+  if (announce) showToast('Paleta alterada para ' + SKIN_META[s].label + '.');
+}
+
+function applyLayout(layout, announce) {
+  const l = LAYOUT_META[layout] ? layout : 'hud';
+  document.documentElement.setAttribute('data-layout', l);
+  try { localStorage.setItem('biblioapp-layout', l); } catch {}
+  document.querySelectorAll('.layout-choice').forEach((btn) => {
+    const on = btn.dataset.layoutChoice === l;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+  if (announce) showToast('Layout alterado para ' + LAYOUT_META[l] + '.');
+}
+
+document.querySelectorAll('.skin-choice').forEach((btn) => {
+  btn.addEventListener('click', () => applySkin(btn.dataset.skinChoice, true));
+});
+document.querySelectorAll('.layout-choice').forEach((btn) => {
+  btn.addEventListener('click', () => applyLayout(btn.dataset.layoutChoice, true));
+});
+
+/* --- MENU HAMBÚRGUER --- */
+function openDrawer() {
+  lastFocusEl = document.activeElement;
+  $('drawer-backdrop').hidden = false;
+  $('btn-open-drawer').setAttribute('aria-expanded', 'true');
+  $('nav-drawer').focus();
+}
+
+function closeDrawer() {
+  if ($('drawer-backdrop').hidden) return;
+  $('drawer-backdrop').hidden = true;
+  $('btn-open-drawer').setAttribute('aria-expanded', 'false');
+  if (lastFocusEl && typeof lastFocusEl.focus === 'function') lastFocusEl.focus();
+}
+
+$('btn-open-drawer').addEventListener('click', openDrawer);
+$('btn-close-drawer').addEventListener('click', closeDrawer);
+$('drawer-backdrop').addEventListener('click', (ev) => {
+  if (ev.target === $('drawer-backdrop')) closeDrawer();
+});
+
+/* --- MODAIS: PIX & SOBRE EMERSON BALBUENO TELES --- */
+function openPixModal(opener) {
+  closeDrawer();
+  lastFocusEl = opener || document.activeElement;
+  const cfg = window.BIBLIOAPP_PIX_CONFIG || {};
+  $('pix-modal-msg').textContent = cfg.mensagem || 'O BiblioAPP é gratuito, sem anúncios e funciona offline.';
+  if (cfg.chave) {
+    $('pix-box-ativo').hidden = false;
+    $('pix-box-pendente').hidden = true;
+    $('pix-benef').textContent = 'Beneficiário: ' + (cfg.beneficiario || 'Emerson Balbueno Teles');
+    $('pix-tipo').textContent = 'Tipo de chave: ' + (cfg.tipoChave || 'E-mail');
+    $('pix-chave').textContent = cfg.chave;
+  } else {
+    $('pix-box-ativo').hidden = true;
+    $('pix-box-pendente').hidden = false;
+  }
+  $('modal-pix').hidden = false;
+  $('btn-close-pix').focus();
+}
+
+function closePixModal() {
+  if ($('modal-pix').hidden) return;
+  $('modal-pix').hidden = true;
+  if (lastFocusEl && typeof lastFocusEl.focus === 'function') lastFocusEl.focus();
+}
+
+function openAutorModal(opener) {
+  closeDrawer();
+  lastFocusEl = opener || document.activeElement;
+  const cfg = window.BIBLIOAPP_AUTOR_CONFIG || {};
+  $('autor-eyebrow').textContent = cfg.titulo || 'Sobre Emerson Balbueno Teles';
+  $('autor-modal-title').textContent = cfg.nome || 'Emerson Balbueno Teles';
+  $('autor-formacao').textContent = cfg.formacao || 'Graduando em Biblioteconomia (UFPB) · Autor e Responsável Técnico';
+  $('autor-bio').textContent = cfg.notaTecnica || '';
+
+  const pList = $('autor-princ-list');
+  pList.replaceChildren();
+  const princs = Array.isArray(cfg.principios) ? cfg.principios : [];
+  $('autor-princ-box').hidden = princs.length === 0;
+  princs.forEach((txt) => {
+    const li = document.createElement('li');
+    li.textContent = String(txt);
+    pList.appendChild(li);
+  });
+
+  const prList = $('autor-proj-list');
+  prList.replaceChildren();
+  const projs = Array.isArray(cfg.projetosRelacionados) ? cfg.projetosRelacionados : [];
+  $('autor-proj-box').hidden = projs.length === 0;
+  projs.forEach((p) => {
+    const li = document.createElement('li');
+    if (p && p.url && /^https?:\/\//i.test(p.url)) {
+      const a = document.createElement('a');
+      a.href = p.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = p.nome || p.url;
+      li.appendChild(a);
+      if (p.descricao) li.appendChild(document.createTextNode(' — ' + p.descricao));
+    } else if (p) {
+      li.textContent = p.descricao ? p.nome + ' — ' + p.descricao : String(p.nome || '');
+    }
+    prList.appendChild(li);
+  });
+
+  $('modal-autor').hidden = false;
+  $('btn-close-autor').focus();
+}
+
+function closeAutorModal() {
+  if ($('modal-autor').hidden) return;
+  $('modal-autor').hidden = true;
+  if (lastFocusEl && typeof lastFocusEl.focus === 'function') lastFocusEl.focus();
+}
+
+$('btn-pix-topo').addEventListener('click', (e) => openPixModal(e.currentTarget));
+$('btn-pix-drawer').addEventListener('click', (e) => openPixModal(e.currentTarget));
+$('btn-pix-footer').addEventListener('click', (e) => openPixModal(e.currentTarget));
+$('btn-close-pix').addEventListener('click', closePixModal);
+$('modal-pix').addEventListener('click', (e) => { if (e.target === $('modal-pix')) closePixModal(); });
+
+$('btn-copy-pix').addEventListener('click', async () => {
+  const key = (window.BIBLIOAPP_PIX_CONFIG && window.BIBLIOAPP_PIX_CONFIG.chave) || '';
+  if (!key) return;
+  try {
+    await navigator.clipboard.writeText(key);
+    showToast('Chave Pix copiada! Obrigado pelo apoio.');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = key;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Chave Pix copiada!'); } catch { showToast('Selecione e copie a chave exibida acima.'); }
+    ta.remove();
+  }
+});
+
+$('btn-autor-topo').addEventListener('click', (e) => openAutorModal(e.currentTarget));
+$('btn-autor-drawer').addEventListener('click', (e) => openAutorModal(e.currentTarget));
+$('btn-autor-footer').addEventListener('click', (e) => openAutorModal(e.currentTarget));
+$('btn-close-autor').addEventListener('click', closeAutorModal);
+$('modal-autor').addEventListener('click', (e) => { if (e.target === $('modal-autor')) closeAutorModal(); });
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') {
+    closePixModal();
+    closeAutorModal();
+    closeDrawer();
+  }
+});
+
+/* --- LÓGICA PRINCIPAL DO BIBLIOAPP (100% PRESERVADA + BUGS CORRIGIDOS) --- */
+const levelLabel = (l) => ({ graduacao:'Graduação', pos:'Pós-graduação', doutorado:'Doutorado', posdoc:'Pós-doc' }[l] || 'Graduação');
+const levelGuide = (l) => ({
+  graduacao:{ summary:'Foco em base conceitual, disciplinas, técnicas de organização da informação, CDD, ABNT e rotina de estudos.', tips:['Consolidar fundamentos de catalogação, classificação e fontes de informação.','Registrar fichamentos por disciplina e montar rotina semanal.','Usar a CDD e o glossário técnico como treino contínuo.'] },
+  pos:{ summary:'Foco em projeto, revisão de literatura, escrita acadêmica, referências e aprofundamento metodológico.', tips:['Transformar leituras em matriz de revisão de literatura.','Definir problema, objetivos e método de forma enxuta.','Planejar artigos, seminários e produção acadêmica.'] },
+  doutorado:{ summary:'Foco em tese, base teórica robusta, produção científica, qualificação e gestão avançada da pesquisa.', tips:['Organizar capítulos, artigos e cronograma de qualificação.','Mapear autores centrais, lacunas e contribuições originais.','Usar o painel de pesquisa como núcleo da tese.'] },
+  posdoc:{ summary:'Foco em projeto avançado, colaboração, impacto científico, supervisão e produção de alto nível.', tips:['Gerenciar projeto, publicações e redes acadêmicas.','Monitorar agenda de submissões, eventos e relatórios.','Usar o app como centro de planejamento e documentação.'] }
+}[l] || { summary:'', tips:[] });
+
+const QUOTES = [
+  { text:'“Books are for use.”', author:'S. R. Ranganathan' },
+  { text:'“The library is a growing organism.”', author:'S. R. Ranganathan' },
+  { text:'“The time is when the library is a school and the librarian in the highest sense a teacher.”', author:'Melvil Dewey' },
+  { text:'“The true essence of librarianship is the maximization of the effective use of graphic records.”', author:'Jesse Hauk Shera' }
+];
+const initials = (n) => String(n || 'BA').split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join('') || 'BA';
+const qhtml = (q) => `<div class='quote-box'><em>${esc(q.text)}</em><span>${esc(q.author)}</span></div>`;
+
+function renderQuotes() {
+  const day = (new Date().getDate() + new Date().getMonth()) % QUOTES.length;
+  $('home-quote').innerHTML = qhtml(QUOTES[day]);
+  $('formation-quote').innerHTML = qhtml(QUOTES[2]);
+  $('research-quote').innerHTML = qhtml(QUOTES[3]);
+}
+
+const subjWorks = (s) => String((s && s.works) || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+const nval = (v) => { const n = parseFloat(String(v || '').replace(',', '.')); return isNaN(n) ? null : n; };
+function subjectAverage(s) {
+  const vals = [nval(s.av1), nval(s.av2), nval(s.workGrade), nval(s.seminar)].filter((v) => v !== null);
+  if (vals.length) return (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+  const manual = nval(s.grade);
+  return manual !== null ? manual.toFixed(1) : '--';
+}
+const avgGrades = () => {
+  const vals = (S.subjects || []).map(subjectAverage).map((v) => parseFloat(v)).filter((v) => !isNaN(v));
+  return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : '--';
+};
+function upcomingSubjects() {
+  return (S.subjects || []).filter((s) => s.nextDate).sort((a, b) => String(a.nextDate).localeCompare(String(b.nextDate)));
+}
+function clearSubjectForm() {
+  ['subj-id','subj-name','subj-prof','subj-email','subj-room','subj-link','subj-schedule','subj-grade','subj-absences','subj-av1','subj-av2','subj-workgrade','subj-seminar','subj-next-date','subj-next-task','subj-works','subj-notes'].forEach((id) => { $(id).value = ''; });
+}
+function editSubject(id) {
+  const s = (S.subjects || []).find((x) => x.id === id);
+  if (!s) return;
+  $('subj-id').value = s.id; $('subj-name').value = s.name || ''; $('subj-prof').value = s.prof || '';
+  $('subj-email').value = s.email || ''; $('subj-room').value = s.room || ''; $('subj-link').value = s.link || '';
+  $('subj-schedule').value = s.schedule || ''; $('subj-grade').value = s.grade || ''; $('subj-absences').value = s.absences || '';
+  $('subj-av1').value = s.av1 || ''; $('subj-av2').value = s.av2 || ''; $('subj-workgrade').value = s.workGrade || '';
+  $('subj-seminar').value = s.seminar || ''; $('subj-next-date').value = s.nextDate || ''; $('subj-next-task').value = s.nextTask || '';
+  $('subj-works').value = s.works || ''; $('subj-notes').value = s.notes || '';
+  show('formacao');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderMySubjects() {
+  const list = S.subjects || [];
+  $('my-disc-count').textContent = list.length + ' disciplinas';
+  const totalWorks = list.reduce((n, s) => n + subjWorks(s).length, 0);
+  const up = upcomingSubjects();
+  $('period-summary').innerHTML = list.length
+    ? `<div class='mini-grid'><div class='mini'><div class='tiny'>Período</div><strong>${esc(S.profile.phase || S.sem + 'º período')}</strong></div><div class='mini'><div class='tiny'>Disciplinas</div><strong>${list.length}</strong></div><div class='mini'><div class='tiny'>Média atual</div><strong>${esc(avgGrades())}</strong></div><div class='mini'><div class='tiny'>Trabalhos</div><strong>${totalWorks}</strong></div></div><p class='small mut' style='margin-top:12px'>Use esta área para acompanhar professor, trabalhos, notas, faltas, contatos e prazos de cada disciplina do período.</p>`
+    : `<div class='call'><p class='small mut'>Você ainda não cadastrou suas disciplinas do período atual. Use o formulário ao lado para montar seu semestre real.</p></div>`;
+  $('period-upcoming').innerHTML = up.length
+    ? `<div class='quote-box'><em>Próximas entregas e avaliações</em><span>${up.slice(0, 3).map((s) => `${esc(s.name)}: ${esc(s.nextTask || 'atividade')} (${esc(s.nextDate)})`).join(' • ')}</span></div>`
+    : '';
+  $('my-disc-list').innerHTML = list.length
+    ? list.map((s) => `<div class='item'><div class='title'><div><h3>${esc(s.name)}</h3><div class='tiny'>${esc(s.prof || 'Professor(a) não informado')}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(90px,max-content))'><button class='tag sedit' data-id='${s.id}' type='button'>Editar</button><button class='danger sdel' data-id='${s.id}' type='button'>Excluir</button></div></div><div class='meta'><span class='badge'>Horário: ${esc(s.schedule || 'Não informado')}</span><span class='badge'>Média: ${esc(subjectAverage(s))}</span><span class='badge'>Faltas: ${esc(s.absences || '0')}</span>${s.room ? `<span class='badge'>Sala: ${esc(s.room)}</span>` : ''}</div>${s.email || s.link ? `<div class='meta'>${s.email ? `<span class='badge'>${esc(s.email)}</span>` : ''}${s.link ? `<a class='badge' href='${esc(s.link)}' target='_blank' rel='noopener noreferrer'>Abrir link da turma</a>` : ''}</div>` : ''}${s.nextTask || s.nextDate ? `<p class='small mut'><strong>Próxima atividade:</strong> ${esc(s.nextTask || 'atividade')} ${s.nextDate ? `• ${esc(s.nextDate)}` : ''}</p>` : ''}<div class='meta'>${nval(s.av1) !== null ? `<span class='badge'>AV1: ${esc(s.av1)}</span>` : ''}${nval(s.av2) !== null ? `<span class='badge'>AV2: ${esc(s.av2)}</span>` : ''}${nval(s.workGrade) !== null ? `<span class='badge'>Trabalho: ${esc(s.workGrade)}</span>` : ''}${nval(s.seminar) !== null ? `<span class='badge'>Seminário: ${esc(s.seminar)}</span>` : ''}${nval(s.grade) !== null ? `<span class='badge'>Manual: ${esc(s.grade)}</span>` : ''}</div>${subjWorks(s).length ? `<ul class='bullets'>${subjWorks(s).map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}${s.notes ? `<p class='small mut'>${esc(s.notes)}</p>` : ''}</div>`).join('')
+    : `<div class='item'>Nenhuma disciplina cadastrada no período atual.</div>`;
+  document.querySelectorAll('.sedit').forEach((b) => { b.onclick = () => editSubject(b.dataset.id); });
+  document.querySelectorAll('.sdel').forEach((b) => { b.onclick = () => { S.subjects = S.subjects.filter((x) => x.id !== b.dataset.id); persist(); renderMySubjects(); home(); }; });
+}
+
+function profileRender() {
+  $('pf-level').value = S.profile.level || 'graduacao';
+  $('pf-phase').value = S.profile.phase || '';
+  $('pf-name').value = S.profile.name || '';
+  $('pf-inst').value = S.profile.inst || '';
+  $('pf-focus').value = S.profile.focus || '';
+  const g = levelGuide(S.profile.level);
+  $('pf-summary').innerHTML = `<p class='small'><strong>${esc(levelLabel(S.profile.level))}</strong></p><p class='small mut'>${esc(g.summary)}</p><p class='small mut'>Fase atual: ${esc(S.profile.phase || 'não definida')}</p><p class='small mut'>Foco: ${esc(S.profile.focus || 'não definido')}</p>`;
+  $('pf-priorities').innerHTML = g.tips.map((t) => `<div class='item'><p class='small mut'>${esc(t)}</p></div>`).join('');
+}
+
+function show(p) {
+  document.querySelectorAll('.tab, .drawer-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.p === p));
+  document.querySelectorAll('.panel').forEach((x) => x.classList.toggle('active', x.dataset.s === p));
+  const pill = $('active-section-pill');
+  if (pill) pill.textContent = SECTION_LABELS[p] || 'Início';
+  closeDrawer();
+  if (p === 'inicio') home();
+  if (p === 'formacao') formation();
+  if (p === 'agenda') agenda();
+  if (p === 'notas') notes();
+  if (p === 'acervo') items();
+  if (p === 'links') links();
+  if (p === 'cdd') { cddFav(); cddRec(); }
+  if (p === 'pesquisa') research();
+  if (p === 'perfil') profileRender();
+  if (p === 'mural') mural();
+  renderQuotes();
+}
+
+document.querySelectorAll('.tab, .drawer-nav-btn').forEach((b) => { b.onclick = () => show(b.dataset.p); });
+document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => show(b.dataset.go); });
+
+const goal = (s) => ({
+  1:'Construir base conceitual da Biblioteconomia, leitura acadêmica e metodologia científica.',
+  2:'Fortalecer organização da informação, competência em informação e bases tecnológicas.',
+  3:'Aprofundar classificação, catalogação, representação temática e serviços de referência.',
+  4:'Consolidar indexação, coleções, normalização e gestão.',
+  5:'Expandir para preservação, metadados, repositórios e estudos de usuários.',
+  6:'Articular pesquisa, automação e bibliotecas especializadas.',
+  7:'Estruturar TCC, gestão de projetos e integração técnica.',
+  8:'Finalizar TCC, estágio e preparação para carreira e pós-graduação.'
+}[s] || 'Organizar estudos e consolidar competências.');
+
+function home() {
+  $('st-tasks').textContent = S.agenda.filter((x) => !x.ok).length;
+  $('st-notes').textContent = S.notes.length;
+  $('st-items').textContent = S.items.length;
+  $('st-cdd').textContent = S.cFav.length;
+  $('st-sem').textContent = S.sem + 'º';
+  $('home-avatar').textContent = initials(S.profile.name || 'BA');
+  $('home-name').textContent = S.profile.name || 'Estudante de Biblioteconomia';
+  $('home-course-line').textContent = 'Biblioteconomia • ' + (S.profile.inst || 'Instituição') + ' • ' + (S.profile.phase || S.sem + 'º período');
+  $('home-level').textContent = levelLabel(S.profile.level);
+  $('home-profile-summary').textContent = S.profile.focus || 'Defina um foco atual para o seu semestre.';
+  $('home-profile-meta').innerHTML = `<span class='badge'>${esc(levelLabel(S.profile.level))}</span><span class='badge'>${esc(S.profile.inst || 'Instituição')}</span><span class='badge'>${esc(S.profile.phase || S.sem + 'º período')}</span>`;
+  $('home-level-tip').textContent = 'Trilha ativa: ' + levelGuide(S.profile.level).summary;
+  const nx = [...S.agenda].filter((x) => !x.ok).sort((a, b) => (a.d || '').localeCompare(b.d || ''))[0];
+  $('home-next').innerHTML = nx
+    ? `<strong>${esc(nx.t)}</strong><p class='small mut'>${esc(fdt(nx.d))}</p><p class='small mut'>${esc(nx.n || 'Sem observações adicionais.')}</p>`
+    : `<strong>Nenhum compromisso pendente.</strong><p class='small mut'>Você pode registrar uma nova tarefa na agenda.</p>`;
+  const arr = DISC[S.sem] || [];
+  const done = arr.filter((d, i) => S.dstat['s' + S.sem + '-' + i] === 'concluida').length;
+  const pct = arr.length ? Math.round((done * 100) / arr.length) : 0;
+  $('home-sem').innerHTML = `<p class='small mut'><strong>${S.sem}º semestre</strong></p><p class='small mut'>${esc(goal(S.sem))}</p><div class='progress'><span style='width:${pct}%'></span></div><p class='tiny' style='margin-top:8px'>${done}/${arr.length} disciplinas marcadas como concluídas.</p>`;
+  const r = S.research;
+  $('home-research').innerHTML = r.theme || r.title
+    ? `<p class='small mut'><strong>${esc(r.theme || r.title)}</strong></p><p class='small mut'>${esc((r.problem || 'Sem problema definido ainda.').slice(0, 140))}</p>`
+    : `<p class='small mut'>Nenhum projeto salvo ainda. Use a aba Pesquisa para começar um projeto, TCC ou artigo.</p>`;
+  $('home-links').innerHTML = [...DFL.slice(0, 2), ...S.links.slice(0, 2).map((x) => [x.t, x.u, x.g || 'Link personalizado'])]
+    .map(([t, u, d]) => `<a class='link mini' href='${esc(u)}' target='_blank' rel='noopener noreferrer'><strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('');
+  const mine = S.subjects || [];
+  $('home-subjects').innerHTML = mine.length
+    ? `<div class='mini-grid'>${mine.slice(0, 4).map((s) => `<div class='mini'><strong>${esc(s.name)}</strong><div class='tiny'>${esc(s.prof || 'Professor(a) não informado')}</div><div class='tiny'>Média: ${esc(subjectAverage(s))} • Trabalhos: ${subjWorks(s).length}</div>${s.nextTask || s.nextDate ? `<div class='tiny'>Próximo: ${esc(s.nextTask || 'atividade')} ${s.nextDate ? `• ${esc(s.nextDate)}` : ''}</div>` : ''}</div>`).join('')}</div><p class='tiny' style='margin-top:10px'>Total: ${mine.length} disciplina(s) • Média atual: ${avgGrades()}</p>`
+    : `<div class='call'><p class='small mut'>Cadastre suas disciplinas reais do ${esc(S.profile.phase || S.sem + 'º período')} na aba Formação.</p></div>`;
+}
+
+function formation() {
+  $('sem-select').value = S.sem;
+  $('sem-goal').textContent = goal(S.sem);
+  const arr = DISC[S.sem] || [];
+  let done = 0, stud = 0;
+  $('disc-count').textContent = arr.length + ' disciplinas';
+  $('disc-list').innerHTML = arr.map((d, i) => {
+    const k = 's' + S.sem + '-' + i;
+    const st = S.dstat[k] || 'pendente';
+    if (st === 'concluida') done++;
+    if (st === 'estudando') stud++;
+    return `<div class='item'><div class='title'><h3>${esc(d[0])}</h3><span class='badge'>${esc(st === 'concluida' ? 'Concluída' : st === 'estudando' ? 'Estudando' : 'Pendente')}</span></div><p class='small mut'>${esc(d[1])}</p><div class='meta'>${d[2].map((x) => `<span class='badge'>${esc(x)}</span>`).join('')}</div><div class='actions' style='margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))'><button class='tag dset' data-k='${k}' data-v='pendente' type='button'>Pendente</button><button class='tag dset' data-k='${k}' data-v='estudando' type='button'>Estudando</button><button class='tag dset' data-k='${k}' data-v='concluida' type='button'>Concluída</button></div></div>`;
+  }).join('') || `<div class='item'>Sem disciplinas cadastradas.</div>`;
+  const pct = arr.length ? Math.round((done * 100) / arr.length) : 0;
+  $('sem-pct').textContent = pct + '%';
+  $('sem-bar').style.width = pct + '%';
+  $('sem-meta').textContent = `${done}/${arr.length} concluídas • ${stud} em andamento`;
+  document.querySelectorAll('.dset').forEach((b) => { b.onclick = () => { S.dstat[b.dataset.k] = b.dataset.v; persist(); formation(); home(); }; });
+  glossary();
+  renderMySubjects();
+}
+
+function glossary() {
+  const q = norm($('glossary-q').value.trim());
+  const out = q ? GLO.filter((x) => norm(x[0] + ' ' + x[1]).includes(q)) : GLO.slice(0, 8);
+  $('glossary-list').innerHTML = out.length
+    ? out.map((x) => `<div class='item'><h3>${esc(x[0])}</h3><p class='small mut'>${esc(x[1])}</p></div>`).join('')
+    : `<div class='item'>Nenhum termo encontrado.</div>`;
+}
+
+$('sem-select').onchange = (e) => { S.sem = +e.target.value; persist(); formation(); home(); };
+$('glossary-btn').onclick = glossary;
+$('glossary-q').onkeydown = (e) => { if (e.key === 'Enter') glossary(); };
+$('subj-save').onclick = () => {
+  const id = $('subj-id').value;
+  const name = $('subj-name').value.trim();
+  if (!name) return showToast('Digite o nome da disciplina.');
+  const obj = {
+    id: id || uid(), name, prof: $('subj-prof').value.trim(), email: $('subj-email').value.trim(),
+    room: $('subj-room').value.trim(), link: $('subj-link').value.trim(), schedule: $('subj-schedule').value.trim(),
+    grade: $('subj-grade').value.trim(), absences: $('subj-absences').value.trim(), av1: $('subj-av1').value.trim(),
+    av2: $('subj-av2').value.trim(), workGrade: $('subj-workgrade').value.trim(), seminar: $('subj-seminar').value.trim(),
+    nextDate: $('subj-next-date').value.trim(), nextTask: $('subj-next-task').value.trim(),
+    works: $('subj-works').value.trim(), notes: $('subj-notes').value.trim(), semester: S.sem
+  };
+  S.subjects = id ? S.subjects.map((x) => (x.id === id ? obj : x)) : [obj, ...S.subjects];
+  persist(); clearSubjectForm(); renderMySubjects(); home();
+  showToast('Disciplina salva com sucesso.');
+};
+$('subj-clear').onclick = clearSubjectForm;
+
+function agenda() {
+  $('ag-open').textContent = S.agenda.filter((x) => !x.ok).length;
+  $('ag-done').textContent = S.agenda.filter((x) => x.ok).length;
+  const arr = [...S.agenda].sort((a, b) => (a.ok - b.ok) || String(a.d || '').localeCompare(String(b.d || '')));
+  $('agenda-list').innerHTML = arr.length
+    ? arr.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(fdt(x.d))}</div></div><span class='status ${x.ok ? 'ok' : 'open'}'>${x.ok ? 'Concluído' : 'Pendente'}</span></div>${x.n ? `<p class='small mut'>${esc(x.n)}</p>` : ''}<div class='actions' style='margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))'><button class='ghost agtoggle' data-id='${x.id}' type='button'>${x.ok ? 'Reabrir' : 'Concluir'}</button><button class='danger agdel' data-id='${x.id}' type='button'>Excluir</button></div></div>`).join('')
+    : `<div class='item'>Nenhum compromisso cadastrado.</div>`;
+  document.querySelectorAll('.agtoggle').forEach((b) => { b.onclick = () => { S.agenda = S.agenda.map((x) => (x.id === b.dataset.id ? { ...x, ok: !x.ok } : x)); persist(); agenda(); home(); }; });
+  document.querySelectorAll('.agdel').forEach((b) => { b.onclick = () => { S.agenda = S.agenda.filter((x) => x.id !== b.dataset.id); persist(); agenda(); home(); }; });
+}
+$('task-save').onclick = () => {
+  const t = $('task-title').value.trim(), d = $('task-date').value, n = $('task-note').value.trim();
+  if (!t) return showToast('Digite um título para o compromisso.');
+  S.agenda.unshift({ id: uid(), t, d, n, ok: false });
+  persist(); $('task-title').value = $('task-date').value = $('task-note').value = '';
+  agenda(); home(); showToast('Compromisso salvo.');
+};
+$('task-clear').onclick = () => { $('task-title').value = $('task-date').value = $('task-note').value = ''; };
+$('ag-clear-done').onclick = () => { S.agenda = S.agenda.filter((x) => !x.ok); persist(); agenda(); home(); };
+
+function notes() {
+  $('note-count').textContent = S.notes.length + ' notas';
+  $('notes-list').innerHTML = S.notes.length
+    ? S.notes.map((x) => `<div class='item'><div class='title'><h3>${esc(x.t)}</h3><button class='danger ndel' data-id='${x.id}' type='button'>Excluir</button></div><p class='small mut' style='white-space:pre-wrap'>${esc(x.b)}</p></div>`).join('')
+    : `<div class='item'>Nenhuma nota criada.</div>`;
+  document.querySelectorAll('.ndel').forEach((b) => { b.onclick = () => { S.notes = S.notes.filter((x) => x.id !== b.dataset.id); persist(); notes(); home(); }; });
+}
+$('note-save').onclick = () => {
+  const t = $('note-title').value.trim(), b = $('note-body').value.trim();
+  if (!t) return showToast('Digite um título para a nota.');
+  S.notes.unshift({ id: uid(), t, b });
+  persist(); $('note-title').value = $('note-body').value = '';
+  notes(); home(); showToast('Nota salva.');
+};
+$('note-clear').onclick = () => { $('note-title').value = $('note-body').value = ''; };
+
+function items() {
+  $('item-count').textContent = S.items.length + ' itens';
+  $('items-list').innerHTML = S.items.length
+    ? S.items.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}</div></div><button class='danger idel' data-id='${x.id}' type='button'>Excluir</button></div>${x.d ? `<p class='small mut'>${esc(x.d)}</p>` : ''}<div class='meta'>${x.u ? `<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>` : ''}${x.c ? `<button class='cchip iopen' data-code='${esc(x.c)}' type='button'>CDD ${esc(x.c)}</button>` : ''}</div></div>`).join('')
+    : `<div class='item'>Nenhum item no acervo.</div>`;
+  document.querySelectorAll('.idel').forEach((b) => { b.onclick = () => { S.items = S.items.filter((x) => x.id !== b.dataset.id); persist(); items(); home(); }; });
+  document.querySelectorAll('.iopen').forEach((b) => { b.onclick = () => { show('cdd'); $('cdd-code').value = b.dataset.code; renderCDD(searchCDD(b.dataset.code)); }; });
+}
+$('item-save').onclick = () => {
+  const t = $('item-title').value.trim(), tp = $('item-type').value, c = $('item-cdd').value.trim(), u = $('item-url').value.trim(), d = $('item-desc').value.trim();
+  if (!t) return showToast('Digite um título para o item.');
+  S.items.unshift({ id: uid(), t, tp, c, u, d });
+  persist(); $('item-title').value = $('item-cdd').value = $('item-url').value = $('item-desc').value = ''; $('item-type').value = 'Livro';
+  items(); home(); showToast('Item adicionado ao acervo.');
+};
+$('item-clear').onclick = () => { $('item-title').value = $('item-cdd').value = $('item-url').value = $('item-desc').value = ''; $('item-type').value = 'Livro'; };
+
+function links() {
+  $('default-links').innerHTML = DFL.map((x) => `<a class='link mini' href='${esc(x[1])}' target='_blank' rel='noopener noreferrer'><strong>${esc(x[0])}</strong><span>${esc(x[2])}</span></a>`).join('');
+  $('link-count').textContent = S.links.length + ' links';
+  $('custom-links').innerHTML = S.links.length
+    ? S.links.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.g || 'Sem categoria')}</div></div><button class='danger ldel' data-id='${x.id}' type='button'>Excluir</button></div><div class='meta'><a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir</a><span class='badge'>${esc(x.u)}</span></div></div>`).join('')
+    : `<div class='item'>Nenhum link personalizado.</div>`;
+  document.querySelectorAll('.ldel').forEach((b) => { b.onclick = () => { S.links = S.links.filter((x) => x.id !== b.dataset.id); persist(); links(); home(); }; });
+}
+$('link-save').onclick = () => {
+  const t = $('link-title').value.trim(), g = $('link-tag').value.trim(), u = $('link-url').value.trim();
+  if (!t || !u) return showToast('Preencha título e URL.');
+  S.links.unshift({ id: uid(), t, g, u });
+  persist(); $('link-title').value = $('link-tag').value = $('link-url').value = '';
+  links(); home(); showToast('Link salvo.');
+};
+$('link-clear').onclick = () => { $('link-title').value = $('link-tag').value = $('link-url').value = ''; };
+
+const base3 = (v) => { const i = String(v).trim().replace(',', '.').replace(/\s+/g, '').split('.')[0].replace(/\D/g, ''); return i.length < 3 ? null : i.slice(0, 3); };
+const hier = (c) => [...new Set([c[0] + '00', c.slice(0, 2) + '0', c])].filter((x) => MAP.has(x)).map((x) => [x, MAP.get(x)]);
+function searchCDD(v) {
+  const raw = String(v || '').trim().replace(',', '.').replace(/\s+/g, '');
+  if (!raw) return { e: 'Digite um número da CDD.' };
+  if (MAP.has(raw)) return { s: raw, m: 'exact', c: raw, t: MAP.get(raw), h: hier(raw) };
+  const b = base3(raw);
+  if (!b) return { e: 'Use pelo menos 3 dígitos, como 020, 370 ou 910.' };
+  const cand = [b, b.slice(0, 2) + '0', b[0] + '00'].find((x) => MAP.has(x));
+  return cand ? { s: raw, m: raw === cand ? 'exact' : 'approx', c: cand, t: MAP.get(cand), h: hier(cand) } : { e: 'Esse número não está disponível na base simplificada.' };
+}
+function renderCDD(r) {
+  const box = $('cdd-result');
+  if (r.e) { box.innerHTML = `<div class='item'><span class='status open'>Aviso</span><p class='small mut'>${esc(r.e)}</p></div>`; return; }
+  if (!S.cRec.includes(r.c)) { S.cRec = [r.c, ...S.cRec].slice(0, 12); persist(); cddRec(); }
+  box.innerHTML = `<div class='item'><span class='badge'>${r.m === 'exact' ? 'Resultado exato' : 'Classe mais próxima'}</span><div class='title'><div><div class='num'>${esc(r.c)}</div><div class='small'>${esc(r.t)}</div></div><button id='fav-now' class='tag' type='button'>${S.cFav.includes(r.c) ? '★ Favorito' : '☆ Favoritar'}</button></div><p class='small mut'>Consulta: <strong>${esc(r.s)}</strong>${r.m === 'approx' ? '. O código foi aproximado para a classe cadastrada mais próxima.' : ''}</p><div class='list' style='margin-top:10px'>${r.h.map((x) => `<div class='mini'><strong>${esc(x[0])}</strong><div class='small mut'>${esc(x[1])}</div></div>`).join('')}</div></div>`;
+  $('fav-now').onclick = () => {
+    S.cFav = S.cFav.includes(r.c) ? S.cFav.filter((x) => x !== r.c) : [r.c, ...S.cFav].slice(0, 30);
+    persist(); cddFav(); home(); renderCDD(searchCDD(r.c));
+  };
+}
+function runCDSubject() {
+  const q = norm($('cdd-subject').value.trim());
+  const out = q ? CDD.filter((x) => norm(x[1]).includes(q)).slice(0, 12) : [];
+  $('cdd-subject-list').innerHTML = q
+    ? (out.length ? out.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x[0])}</h3><div class='tiny'>${esc(x[1])}</div></div><button class='tag suse' data-code='${x[0]}' type='button'>Usar</button></div></div>`).join('') : `<div class='item'>Nenhum assunto encontrado.</div>`)
+    : `<div class='item'>Digite um termo como biblioteca, educação, música ou religião.</div>`;
+  document.querySelectorAll('.suse').forEach((b) => { b.onclick = () => { $('cdd-code').value = b.dataset.code; renderCDD(searchCDD(b.dataset.code)); }; });
+}
+function cddMain() {
+  $('cdd-main').innerHTML = CDD.filter((x) => x[0].endsWith('00')).map((x) => `<div class='mini'><strong>${esc(x[0])}</strong><div class='small mut'>${esc(x[1])}</div></div>`).join('');
+}
+function cddFav() {
+  $('cdd-favs').innerHTML = S.cFav.length
+    ? S.cFav.map((c) => `<div class='item'><div class='title'><div><h3>${esc(c)}</h3><div class='tiny'>${esc(MAP.get(c) || '')}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(90px,max-content))'><button class='tag copen' data-code='${c}' type='button'>Abrir</button><button class='danger crem' data-code='${c}' type='button'>Remover</button></div></div></div>`).join('')
+    : `<div class='item'>Nenhum favorito salvo.</div>`;
+  document.querySelectorAll('.copen').forEach((b) => { b.onclick = () => { $('cdd-code').value = b.dataset.code; renderCDD(searchCDD(b.dataset.code)); }; });
+  document.querySelectorAll('.crem').forEach((b) => { b.onclick = () => { S.cFav = S.cFav.filter((x) => x !== b.dataset.code); persist(); cddFav(); home(); }; });
+}
+function cddRec() {
+  $('cdd-recents').innerHTML = S.cRec.length
+    ? S.cRec.map((c) => `<div class='item'><div class='title'><div><h3>${esc(c)}</h3><div class='tiny'>${esc(MAP.get(c) || '')}</div></div><button class='tag copen' data-code='${c}' type='button'>Abrir</button></div></div>`).join('')
+    : `<div class='item'>Nenhuma consulta recente.</div>`;
+  document.querySelectorAll('#cdd-recents .copen').forEach((b) => { b.onclick = () => { $('cdd-code').value = b.dataset.code; renderCDD(searchCDD(b.dataset.code)); }; });
+}
+function quiz() {
+  const c = QUIZ[Math.floor(Math.random() * QUIZ.length)];
+  const correctTitle = MAP.get(c) || '';
+  const distractors = CDD.filter((x) => x[0] !== c && x[0].endsWith('0') && x[1] && !x[1].startsWith('[') && x[1] !== 'Não mais usado')
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3)
+    .map((x) => x[1]);
+  const opts = [correctTitle, ...distractors].sort(() => Math.random() - 0.5);
+  qcur = { c, correct: correctTitle };
+  $('quiz-box').innerHTML = `<p class='small mut'><strong>Que assunto corresponde à classe ${esc(c)}?</strong></p><div class='list'>${opts.map((sub) => `<button class='ghost qopt' data-sub='${esc(sub)}' type='button' style='text-align:left;padding:8px 12px'>${esc(sub)}</button>`).join('')}</div><div id='qres' class='tiny' style='margin-top:10px'></div>`;
+  document.querySelectorAll('.qopt').forEach((b) => {
+    b.onclick = () => {
+      const ok = b.dataset.sub === qcur.correct;
+      $('qres').innerHTML = ok ? `<span class='status ok'>✓ Correto!</span>` : `<span class='status open'>Resposta correta: ${esc(qcur.correct)}</span>`;
+    };
+  });
+}
+
+$('cdd-search').onclick = () => renderCDD(searchCDD($('cdd-code').value));
+$('cdd-code').onkeydown = (e) => { if (e.key === 'Enter') renderCDD(searchCDD($('cdd-code').value)); };
+document.querySelectorAll('.cdd-sug').forEach((b) => { b.onclick = () => { $('cdd-code').value = b.dataset.code; renderCDD(searchCDD(b.dataset.code)); }; });
+$('cdd-subject-btn').onclick = runCDSubject;
+$('cdd-subject').onkeydown = (e) => { if (e.key === 'Enter') runCDSubject(); };
+$('cdd-clear-fav').onclick = () => { S.cFav = []; persist(); cddFav(); home(); };
+$('cdd-clear-rec').onclick = () => { S.cRec = []; persist(); cddRec(); };
+$('quiz-new').onclick = quiz;
+
+function research() {
+  const r = S.research;
+  $('res-theme').value = r.theme || ''; $('res-title').value = r.title || ''; $('res-problem').value = r.problem || '';
+  $('res-objective').value = r.objective || ''; $('res-method').value = r.method || ''; $('res-keywords').value = r.keywords || ''; $('res-notes').value = r.notes || '';
+  $('res-summary').innerHTML = r.theme || r.title
+    ? `<div class='call'><p class='small'><strong>${esc(r.title || r.theme)}</strong></p><p class='small mut'>Tema: ${esc(r.theme || 'Não definido')}</p><p class='small mut'>Problema: ${esc((r.problem || 'Não definido').slice(0, 220))}</p><p class='small mut'>Objetivo: ${esc((r.objective || 'Não definido').slice(0, 220))}</p><div class='meta'><span class='badge'>${esc(r.method || 'Método não definido')}</span><span class='badge'>${esc(r.keywords || 'Sem palavras-chave')}</span></div></div>`
+    : `<div class='call'><p class='small mut'>Nenhum projeto salvo ainda. Use esta área para começar TCC, artigo ou projeto de pesquisa.</p></div>`;
+  $('res-checks').innerHTML = RCC.map((x, i) => `<label class='check'><input type='checkbox' class='rck' data-i='${i}' ${S.rcheck[i] ? 'checked' : ''}><span class='small'>${esc(x)}</span></label>`).join('');
+  document.querySelectorAll('.rck').forEach((b) => { b.onchange = () => { S.rcheck[b.dataset.i] = b.checked; persist(); }; });
+  $('abnt-list').innerHTML = ABNT.map((x) => `<div class='item'><h3>${esc(x[0])}</h3><p class='small mut'>${esc(x[1])}</p><div class='mono'>${esc(x[2])}</div></div>`).join('');
+  $('abnt-checks').innerHTML = ABC.map((x, i) => `<label class='check'><input type='checkbox' class='abk' data-i='${i}' ${S.abcheck[i] ? 'checked' : ''}><span class='small'>${esc(x)}</span></label>`).join('');
+  document.querySelectorAll('.abk').forEach((b) => { b.onchange = () => { S.abcheck[b.dataset.i] = b.checked; persist(); }; });
+}
+$('res-save').onclick = () => {
+  S.research = {
+    theme: $('res-theme').value.trim(), title: $('res-title').value.trim(), problem: $('res-problem').value.trim(),
+    objective: $('res-objective').value.trim(), method: $('res-method').value.trim(), keywords: $('res-keywords').value.trim(), notes: $('res-notes').value.trim()
+  };
+  persist(); research(); home(); showToast('Projeto de pesquisa salvo.');
+};
+$('res-clear').onclick = () => { ['res-theme','res-title','res-problem','res-objective','res-method','res-keywords','res-notes'].forEach((id) => { $(id).value = ''; }); };
+
+function mural() {
+  $('mural-list').innerHTML = S.mural.length
+    ? S.mural.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x.g || 'Dica')}</h3><div class='tiny'>Mural pessoal</div></div><button class='danger mdel' data-id='${x.id}' type='button'>Excluir</button></div><p class='small mut'>${esc(x.t)}</p></div>`).join('')
+    : `<div class='item'>Nenhuma dica no mural.</div>`;
+  document.querySelectorAll('.mdel').forEach((b) => { b.onclick = () => { S.mural = S.mural.filter((x) => x.id !== b.dataset.id); persist(); mural(); }; });
+}
+
+$('pf-save').onclick = () => {
+  S.profile = { level: $('pf-level').value, phase: $('pf-phase').value.trim(), name: $('pf-name').value.trim(), inst: $('pf-inst').value.trim(), focus: $('pf-focus').value.trim() };
+  persist(); profileRender(); home(); showToast('Perfil salvo.');
+};
+$('pf-reset-fields').onclick = () => {
+  S.profile = { level: 'graduacao', phase: '3º período', name: 'Emerson Balbueno Teles', inst: 'UFPB', focus: 'Classificação, organização da informação e fortalecimento da formação acadêmica.' };
+  persist(); profileRender(); home(); showToast('Perfil restaurado ao padrão.');
+};
+$('backup-export').onclick = () => {
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '2.5', data: S };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'biblioapp-backup.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 500);
+  showToast('Backup exportado em biblioapp-backup.json.');
+};
+$('backup-import').onchange = async (e) => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const txt = await file.text();
+    const parsed = JSON.parse(txt);
+    const validApp = !parsed.appId || parsed.appId === 'biblioapp';
+    if (!parsed || typeof parsed !== 'object' || !parsed.data || !validApp) {
+      throw new Error('Formato incompatível com o BiblioAPP');
+    }
+    S = { ...S, ...parsed.data };
+    persist();
+    init();
+    showToast('Backup importado com sucesso.');
+  } catch (err) {
+    showToast('Arquivo recusado: não é um backup válido do BiblioAPP.');
+  }
+};
+$('app-reset-all').onclick = () => {
+  if (!confirm('Tem certeza? Isso apaga todos os dados salvos localmente no BiblioAPP neste navegador.')) return;
+  Object.values(K).forEach((k) => localStorage.removeItem(k));
+  location.reload();
+};
+
+$('mural-save').onclick = () => {
+  const t = $('mural-text').value.trim(), g = $('mural-tag').value.trim();
+  if (!t) return showToast('Digite a mensagem da dica.');
+  S.mural.unshift({ id: uid(), t, g });
+  persist(); $('mural-text').value = $('mural-tag').value = '';
+  mural(); showToast('Dica publicada no mural.');
+};
+$('mural-clear').onclick = () => { $('mural-text').value = $('mural-tag').value = ''; };
+$('mural-clear-all').onclick = () => { S.mural = []; persist(); mural(); };
+
+function init() {
+  applySkin(document.documentElement.getAttribute('data-skin') || 'original', false);
+  applyLayout(document.documentElement.getAttribute('data-layout') || 'hud', false);
+  home(); formation(); agenda(); notes(); items(); links();
+  cddMain(); renderCDD({ e: 'Digite um código para consultar.' }); runCDSubject();
+  cddFav(); cddRec(); quiz(); research(); profileRender(); renderQuotes(); renderMySubjects(); mural();
+}
+init();
+})();
+</script>
+
+<script id="biblioapp-pwa">
+(() => {
+  const installBtns = [document.getElementById('install-app-btn'), document.getElementById('install-top-btn')].filter(Boolean);
   const installStatus = document.getElementById('install-app-status');
   let deferredPrompt = null;
 
@@ -519,51 +2558,58 @@ function init(){home();formation();agenda();notes();items();links();cddMain();re
     if (installStatus) installStatus.textContent = message;
   }
 
-  if (installBtn) {
-    installBtn.addEventListener('click', async () => {
-      if (isStandalone()) {
-        setInstallMessage('O app já está instalado neste aparelho.');
-        return;
-      }
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        setInstallMessage(choice.outcome === 'accepted' ? 'Instalação iniciada. Veja o app na tela inicial.' : 'Instalação cancelada. Você pode tentar novamente depois.');
-        deferredPrompt = null;
-      } else {
-        setInstallMessage('Se o botão não instalar, use o menu do Chrome: ⋮ > Instalar app ou Adicionar à tela inicial.');
-      }
-    });
+  function syncInstallButtons() {
+    const installed = isStandalone();
+    const topBtn = document.getElementById('install-top-btn');
+    if (topBtn) topBtn.hidden = installed;
   }
+
+  async function triggerInstall() {
+    if (isStandalone()) {
+      setInstallMessage('O BiblioAPP já está instalado neste aparelho.');
+      return;
+    }
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      setInstallMessage(choice.outcome === 'accepted' ? 'Instalação iniciada. Veja o BiblioAPP na tela inicial.' : 'Instalação cancelada. Você pode tentar novamente depois.');
+      deferredPrompt = null;
+    } else {
+      setInstallMessage('Se o aviso não abrir automaticamente, use o menu do navegador: ⋮ > Instalar app ou Adicionar à tela inicial.');
+    }
+  }
+
+  installBtns.forEach((btn) => btn.addEventListener('click', triggerInstall));
+  syncInstallButtons();
 
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event;
-    setInstallMessage('Pronto para instalar. Toque no botão “Instalar no Android”.');
+    setInstallMessage('Pronto para instalar. Toque no botão “Instalar BiblioAPP”.');
   });
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
-    setInstallMessage('App instalado com sucesso no Android.');
+    syncInstallButtons();
+    setInstallMessage('BiblioAPP instalado com sucesso.');
   });
 
   if ('serviceWorker' in navigator) {
     if (location.protocol === 'http:' || location.protocol === 'https:') {
-      navigator.serviceWorker.register('./sw.js').then(() => {
-        if (isStandalone()) setInstallMessage('App aberto em modo instalado.');
-        else setInstallMessage('App pronto para uso offline. Para instalar, use o botão ou o menu do navegador.');
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(() => {
+        if (isStandalone()) setInstallMessage('BiblioAPP aberto em modo instalado (offline ativo).');
+        else setInstallMessage('BiblioAPP pronto para uso offline. Para instalar, use o botão ou o menu do navegador.');
       }).catch(() => {
         setInstallMessage('Não foi possível ativar o modo offline.');
       });
     } else {
-      setInstallMessage('Abrir arquivo local no celular nem sempre funciona. Publique esta pasta em um link HTTPS para instalar.');
+      setInstallMessage('Publique esta pasta em um link HTTPS para ativar a instalação PWA e o login Google.');
     }
   }
 })();
 </script>
 
-
-<script type="module">
+<script type="module" id="biblioapp-auth">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
@@ -600,8 +2646,8 @@ function setError(message = '') {
   errorBox.style.display = message ? 'block' : 'none';
 }
 
-function initials(name = 'BE') {
-  return String(name).trim().split(/\s+/).filter(Boolean).slice(0,2).map(v => v[0].toUpperCase()).join('') || 'BE';
+function initials(name = 'BA') {
+  return String(name).trim().split(/\s+/).filter(Boolean).slice(0, 2).map((v) => v[0].toUpperCase()).join('') || 'BA';
 }
 
 function isAllowed(user) {
@@ -609,8 +2655,8 @@ function isAllowed(user) {
   if (!ALLOWED_EMAILS.length && !ALLOWED_DOMAINS.length) return true;
   const email = user.email.toLowerCase();
   const domain = email.split('@')[1] || '';
-  if (ALLOWED_EMAILS.map(v => v.toLowerCase()).includes(email)) return true;
-  if (ALLOWED_DOMAINS.map(v => v.toLowerCase()).includes(domain)) return true;
+  if (ALLOWED_EMAILS.map((v) => v.toLowerCase()).includes(email)) return true;
+  if (ALLOWED_DOMAINS.map((v) => v.toLowerCase()).includes(domain)) return true;
   return false;
 }
 
@@ -619,7 +2665,7 @@ function unlockUI(user) {
   if (overlay) overlay.style.display = 'none';
   if (userWrap) userWrap.hidden = false;
   if (userText) userText.textContent = user.displayName || user.email || 'Usuário';
-  if (userAvatar) userAvatar.textContent = initials(user.displayName || user.email || 'BE');
+  if (userAvatar) userAvatar.textContent = initials(user.displayName || user.email || 'BA');
   setError('');
 }
 
@@ -630,15 +2676,9 @@ function lockUI(message = '') {
   setError(message);
 }
 
-function isAndroidLike() {
-  return /Android|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
-}
-
 async function startGoogleLogin() {
   setError('');
   try {
-    // Tenta popup primeiro também no Android.
-    // Isso evita o problema de redirecionamento que em alguns celulares volta só como página web.
     await signInWithPopup(auth, provider);
     return;
   } catch (error) {
