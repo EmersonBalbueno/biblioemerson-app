@@ -1,90 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" fill="none">
   <defs>
-    <linearGradient id="silH" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#DCEBFF" stop-opacity="0.16"/>
-      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#B0C8E2" stop-opacity="0.14"/>
+    <linearGradient id="tiSil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4E8FF" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#9EB8D8" stop-opacity="0.15"/>
     </linearGradient>
-    <linearGradient id="silCut" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
-      <stop offset="50%" stop-color="#CBDDF2" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0.26"/>
+    <linearGradient id="hullRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+      <stop offset="50%" stop-color="#BBD4EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0.40"/>
     </linearGradient>
-    <linearGradient id="goldScribble" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFF4C2"/>
-      <stop offset="50%" stop-color="#EAC04E"/>
-      <stop offset="100%" stop-color="#B88218"/>
+    <linearGradient id="mechGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5C8"/>
+      <stop offset="48%" stop-color="#EAC04A"/>
+      <stop offset="100%" stop-color="#B27C14"/>
     </linearGradient>
-    <linearGradient id="facetGlow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.085"/>
+    <linearGradient id="facetD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
-  <!-- Facetas cristalinas sutis (efeito vidro lapidado) -->
-  <polygon points="0,0 148,0 72,118 0,68" fill="url(#facetGlow)"/>
-  <polygon points="184,126 320,64 320,218 212,246" fill="url(#facetGlow)"/>
-  <polygon points="24,228 168,194 128,320 0,320" fill="url(#facetGlow)"/>
+  <!-- Facetas cristalinas de vidro lapidado -->
+  <polygon points="0,0 164,0 82,124 0,76" fill="url(#facetD)"/>
+  <polygon points="208,136 360,62 360,234 236,272" fill="url(#facetD)"/>
+  <polygon points="18,260 186,216 142,360 0,360" fill="url(#facetD)"/>
 
-  <!-- Ranhuras densas prateadas horizontais escovadas -->
-  <g stroke="url(#silH)" stroke-width="0.85">
-    <line x1="0" y1="10" x2="320" y2="10"/>
-    <line x1="0" y1="24" x2="320" y2="24" stroke-opacity="0.55"/>
-    <line x1="0" y1="38" x2="320" y2="38"/>
-    <line x1="0" y1="54" x2="320" y2="54" stroke-opacity="0.5"/>
-    <line x1="0" y1="70" x2="320" y2="70"/>
-    <line x1="0" y1="86" x2="320" y2="86" stroke-opacity="0.6"/>
-    <line x1="0" y1="102" x2="320" y2="102"/>
-    <line x1="0" y1="118" x2="320" y2="118" stroke-opacity="0.52"/>
-    <line x1="0" y1="134" x2="320" y2="134"/>
-    <line x1="0" y1="150" x2="320" y2="150" stroke-opacity="0.58"/>
-    <line x1="0" y1="168" x2="320" y2="168"/>
-    <line x1="0" y1="184" x2="320" y2="184" stroke-opacity="0.52"/>
-    <line x1="0" y1="200" x2="320" y2="200"/>
-    <line x1="0" y1="216" x2="320" y2="216" stroke-opacity="0.58"/>
-    <line x1="0" y1="234" x2="320" y2="234"/>
-    <line x1="0" y1="250" x2="320" y2="250" stroke-opacity="0.5"/>
-    <line x1="0" y1="268" x2="320" y2="268"/>
-    <line x1="0" y1="286" x2="320" y2="286" stroke-opacity="0.58"/>
-    <line x1="0" y1="304" x2="320" y2="304"/>
+  <!-- Micro-ranhuras horizontais densas de titânio-prata escovado -->
+  <g stroke="url(#tiSil)" stroke-width="0.75">
+    <line x1="0" y1="12" x2="360" y2="12"/>
+    <line x1="0" y1="26" x2="360" y2="26" stroke-opacity="0.52"/>
+    <line x1="0" y1="42" x2="360" y2="42"/>
+    <line x1="0" y1="58" x2="360" y2="58" stroke-opacity="0.48"/>
+    <line x1="0" y1="76" x2="360" y2="76"/>
+    <line x1="0" y1="92" x2="360" y2="92" stroke-opacity="0.55"/>
+    <line x1="0" y1="110" x2="360" y2="110"/>
+    <line x1="0" y1="128" x2="360" y2="128" stroke-opacity="0.5"/>
+    <line x1="0" y1="146" x2="360" y2="146"/>
+    <line x1="0" y1="164" x2="360" y2="164" stroke-opacity="0.56"/>
+    <line x1="0" y1="184" x2="360" y2="184"/>
+    <line x1="0" y1="202" x2="360" y2="202" stroke-opacity="0.5"/>
+    <line x1="0" y1="220" x2="360" y2="220"/>
+    <line x1="0" y1="240" x2="360" y2="240" stroke-opacity="0.54"/>
+    <line x1="0" y1="258" x2="360" y2="258"/>
+    <line x1="0" y1="278" x2="360" y2="278" stroke-opacity="0.48"/>
+    <line x1="0" y1="296" x2="360" y2="296"/>
+    <line x1="0" y1="316" x2="360" y2="316" stroke-opacity="0.55"/>
+    <line x1="0" y1="336" x2="360" y2="336"/>
+    <line x1="0" y1="352" x2="360" y2="352" stroke-opacity="0.48"/>
   </g>
 
-  <!-- Ranhuras prateadas diagonais lapidadas no vidro -->
-  <g stroke="url(#silCut)" stroke-width="0.95">
-    <line x1="-24" y1="142" x2="142" y2="-24"/>
-    <line x1="60" y1="344" x2="344" y2="60"/>
-    <line x1="-20" y1="312" x2="312" y2="-20" stroke-opacity="0.62"/>
-    <line x1="176" y1="344" x2="344" y2="176" stroke-opacity="0.55"/>
+  <!-- Ranhuras futuristas chanfradas (blindagem / chassi metálico com sulco profundo + friso cromado) -->
+  <g stroke="#02050B" stroke-width="2.6" stroke-opacity="0.68" stroke-linejoin="miter">
+    <path d="M0 44 H62 L84 22 H178 L200 44 H284 L306 22 H360"/>
+    <path d="M0 154 H44 L68 178 H162 L186 154 H268 L292 178 H360"/>
+    <path d="M0 282 H88 L112 258 H222 L246 282 H360"/>
+    <path d="M126 0 V68 L148 90 V154"/>
+    <path d="M294 178 V246 L272 268 V360"/>
+  </g>
+  <g stroke="url(#hullRim)" stroke-width="1.25">
+    <path d="M0 46 H63 L85 24 H177 L199 46 H285 L307 24 H360"/>
+    <path d="M0 156 H43 L67 180 H163 L187 156 H267 L291 180 H360"/>
+    <path d="M0 284 H89 L113 260 H221 L245 284 H360"/>
+    <path d="M128 0 V67 L150 89 V154" stroke-opacity="0.72"/>
+    <path d="M296 178 V247 L274 269 V360" stroke-opacity="0.72"/>
+    <!-- Micro-chanfros diagonais de precisão -->
+    <line x1="18" y1="112" x2="52" y2="78" stroke-opacity="0.42"/>
+    <line x1="224" y1="112" x2="258" y2="78" stroke-opacity="0.42"/>
+    <line x1="36" y1="334" x2="72" y2="298" stroke-opacity="0.42"/>
   </g>
 
-  <!-- Rabiscos dourados orgânicos (traços livres caligráficos / folhas de ouro kintsugi) -->
-  <g stroke="url(#goldScribble)" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <!-- Traço livre superior fluido com laço sutil -->
-    <path d="M12 52 C42 26, 78 66, 114 38 C134 22, 118 8, 106 24 C95 39, 138 64, 186 44 C226 28, 258 56, 308 32" stroke-width="1.35" stroke-opacity="0.62"/>
-    <path d="M22 57 C54 34, 84 68, 120 42 C152 20, 174 58, 214 40" stroke-width="0.7" stroke-opacity="0.40"/>
-
-    <!-- Rabisco central gestual em curvas cruzadas -->
-    <path d="M24 166 C66 138, 102 184, 146 150 C172 130, 198 112, 184 142 C172 168, 216 178, 258 148 C280 132, 298 152, 314 138" stroke-width="1.45" stroke-opacity="0.66"/>
-    <path d="M40 174 C82 152, 116 186, 162 156 C202 130, 232 174, 286 146" stroke-width="0.65" stroke-opacity="0.38"/>
-
-    <!-- Rabisco inferior caligráfico -->
-    <path d="M6 268 C48 292, 86 238, 128 264 C156 282, 146 304, 134 288 C122 272, 172 246, 224 274 C258 292, 284 252, 316 266" stroke-width="1.3" stroke-opacity="0.60"/>
-    <path d="M66 284 C104 252, 152 294, 206 264" stroke-width="0.65" stroke-opacity="0.36"/>
-
-    <!-- Pequenos rabiscos/riscos rápidos dourados e arabescos de esboço -->
-    <path d="M236 74 Q256 62 248 82 T276 78" stroke-width="1.05" stroke-opacity="0.54"/>
-    <path d="M52 104 Q72 92 66 112 T96 104" stroke-width="0.95" stroke-opacity="0.48"/>
-    <path d="M214 214 Q238 198 228 220 T262 212" stroke-width="1.05" stroke-opacity="0.52"/>
-    <path d="M148 94 C158 84, 168 102, 178 90" stroke-width="0.85" stroke-opacity="0.44"/>
-    <path d="M74 222 C86 210, 96 228, 108 214" stroke-width="0.85" stroke-opacity="0.46"/>
+  <!-- Nós hexagonais prateados nas junções futuristas -->
+  <g stroke="#E5F2FF" stroke-opacity="0.58" stroke-width="1" fill="#0A1424" fill-opacity="0.65">
+    <polygon points="84,17 89,20 89,25 84,28 79,25 79,20"/>
+    <polygon points="186,149 191,152 191,157 186,160 181,157 181,152"/>
+    <polygon points="246,277 251,280 251,285 246,288 241,285 241,280"/>
   </g>
 
-  <!-- Faiscas / pontos de ouro nos cruzamentos -->
-  <g fill="#FFF2B8" fill-opacity="0.62">
-    <circle cx="114" cy="38" r="1.6"/>
-    <circle cx="184" cy="142" r="1.8"/>
-    <circle cx="258" cy="148" r="1.5"/>
-    <circle cx="128" cy="264" r="1.6"/>
-    <circle cx="248" cy="82" r="1.3"/>
+  <!-- RABISCOS MECÂNICOS DOURADOS (rascunho de engenharia, relojoaria cybernética, cotas e engrenagens parciais) -->
+  <g stroke="url(#mechGold)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Mecanismo superior esquerdo: arco de engrenagem + esboço de haste + linhas de compasso -->
+    <path d="M20 96 A34 34 0 0 1 78 72" stroke-width="1.3" stroke-opacity="0.72"/>
+    <path d="M24 92 A28 28 0 0 1 74 72" stroke-width="0.75" stroke-dasharray="3 4" stroke-opacity="0.58"/>
+    <path d="M36 62 L32 54 M48 58 L47 49 M62 60 L65 52 M72 67 L78 61" stroke-width="1.2" stroke-opacity="0.66"/>
+    <path d="M10 104 L48 94 L56 82 L94 86 L108 66 L140 72" stroke-width="1.1" stroke-opacity="0.64"/>
+    <path d="M14 108 L52 97 L60 85 L97 89" stroke-width="0.6" stroke-opacity="0.40"/>
+
+    <!-- Rascunho mecânico central: rotor/bússola técnica + miras + traços rápidos de esquema -->
+    <circle cx="238" cy="116" r="24" stroke-width="1.15" stroke-dasharray="14 6 4 5" stroke-opacity="0.68"/>
+    <circle cx="238" cy="116" r="15" stroke-width="0.75" stroke-opacity="0.50"/>
+    <path d="M238 84 V98 M238 134 V148 M206 116 H220 M256 116 H270" stroke-width="1" stroke-opacity="0.64"/>
+    <!-- Rabisco angular de braço mecânico cruzando o rotor -->
+    <path d="M188 128 L224 114 L238 116 L266 94 L298 102 L322 80 L348 86" stroke-width="1.35" stroke-opacity="0.70"/>
+    <path d="M196 134 L232 120 L270 98 L302 106 L326 85" stroke-width="0.65" stroke-opacity="0.42"/>
+    <!-- Escala graduada (marcas de paquímetro) -->
+    <path d="M276 124 H336 M282 120 V128 M292 122 V126 M302 120 V128 M312 122 V126 M322 120 V128 M332 122 V126" stroke-width="0.85" stroke-opacity="0.54"/>
+
+    <!-- Rabisco mecânico inferior esquerdo: articulação pistão + mola/serrilhado técnico -->
+    <path d="M18 228 L46 212 L54 222 L64 206 L74 220 L84 204 L94 218 L128 202 L152 224 L196 208" stroke-width="1.3" stroke-opacity="0.68"/>
+    <path d="M24 234 L52 218 L96 222 L130 208 L156 229" stroke-width="0.65" stroke-opacity="0.40"/>
+    <path d="M114 236 A26 26 0 0 0 162 246" stroke-width="1.05" stroke-dasharray="6 4" stroke-opacity="0.58"/>
+
+    <!-- Mecanismo inferior direito: arco calibrador + rabiscos de vetores/setas técnicas -->
+    <path d="M210 318 L244 298 L264 316 L306 292 L346 314" stroke-width="1.25" stroke-opacity="0.68"/>
+    <path d="M218 324 L246 306 L268 322 L310 298" stroke-width="0.65" stroke-opacity="0.40"/>
+    <path d="M276 334 A22 22 0 0 1 316 322" stroke-width="1.1" stroke-opacity="0.60"/>
+    <path d="M286 310 L282 303 M298 308 L298 300 M310 312 L315 306" stroke-width="1.05" stroke-opacity="0.58"/>
+
+    <!-- Micro-cruzamentos e marcas de cota espalhadas -->
+    <path d="M158 34 H172 M165 27 V41" stroke-width="0.9" stroke-opacity="0.55"/>
+    <path d="M72 318 H88 M80 310 V326" stroke-width="0.9" stroke-opacity="0.55"/>
+    <path d="M18 186 H42 M26 182 V190 M34 182 V190" stroke-width="0.8" stroke-opacity="0.48"/>
+  </g>
+
+  <!-- Pinos pivô dourados nos encaixes mecânicos -->
+  <g fill="#FFF2B8" fill-opacity="0.78">
+    <circle cx="48" cy="94" r="2.2"/>
+    <circle cx="94" cy="86" r="2"/>
+    <circle cx="238" cy="116" r="2.5"/>
+    <circle cx="266" cy="94" r="1.9"/>
+    <circle cx="128" cy="202" r="2.1"/>
+    <circle cx="244" cy="298" r="2"/>
+    <circle cx="306" cy="292" r="2"/>
   </g>
 </svg>

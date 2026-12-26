@@ -74,7 +74,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v2.8';
+      var CURRENT_CACHE = 'biblioapp-pwa-v2.9';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -128,7 +128,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v2.8 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v2.9 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -615,16 +615,18 @@ body {
 }
 
 .auth-avatar {
-  width: 28px;
+  min-width: 34px;
   height: 28px;
-  border-radius: 50%;
+  padding: 0 7px;
+  border-radius: 999px;
   background: linear-gradient(135deg, var(--a), var(--b));
   color: var(--btn-txt);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 900;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
 }
 
 .btn-logout {
@@ -1390,7 +1392,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v2.8 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v2.9 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1436,7 +1438,7 @@ body {
   position: absolute;
   inset: 0;
   background-image: var(--groove-tex);
-  background-size: 320px 320px;
+  background-size: 360px 360px;
   background-repeat: repeat;
   opacity: 0.92;
 }
@@ -1826,6 +1828,163 @@ html[data-contrast="high"] .ta {
   .btn-a11y { padding: 0 7px; }
 }
 
+
+/* =====================================================================
+   v2.9 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   ===================================================================== */
+.btn-hud-tool {
+  appearance: none;
+  min-height: 38px;
+  padding: 0 10px 0 7px;
+  border-radius: 12px;
+  border: 1.25px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.btn-hud-tool:hover {
+  border-color: var(--gold-line);
+  transform: translateY(-1px);
+}
+.btn-hud-tool.is-running {
+  border-color: var(--gold-line);
+  box-shadow: 0 0 12px rgba(234, 192, 78, 0.34);
+}
+.kbd-hint {
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  color: var(--mut);
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.gsearch-results {
+  display: grid;
+  gap: 8px;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.gsearch-hit {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+.gsearch-hit:hover {
+  border-color: var(--gold-line);
+  transform: translateX(2px);
+}
+.gsearch-hit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+.gsearch-hit-cat {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+}
+.gsearch-hit-sub {
+  font-size: 0.78rem;
+  color: var(--mut);
+  line-height: 1.4;
+}
+
+.pomo-clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 2.75rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  padding: 10px 0 4px;
+}
+.pomo-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.abnt-preview {
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1.25px solid var(--gold-line);
+  background: var(--input-bg);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--txt);
+  user-select: all;
+}
+
+.alert-strip {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--gold-line);
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--txt);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.alert-strip strong { color: var(--gold); }
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+html[data-contrast="high"] .btn-hud-tool,
+html[data-contrast="high"] .gsearch-hit,
+html[data-contrast="high"] .abnt-preview,
+html[data-contrast="high"] .alert-strip {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+@media (max-width: 960px) {
+  .kbd-hint, .hud-tool-label { display: none; }
+  .btn-hud-tool { padding: 0 7px; }
+}
+
+@media print {
+  .crystal-backdrop, .topbar, .drawer-backdrop, .modal-backdrop, .toast, .tabs, .install-row, .btn, .ghost, .danger, .tag, .app-footer { display: none !important; }
+  body { background: #ffffff !important; color: #111111 !important; }
+  .panel { display: block !important; border: 1px solid #cccccc !important; box-shadow: none !important; page-break-inside: avoid; }
+  .box, .item, .mini, .call { background: #ffffff !important; color: #111111 !important; border: 1px solid #cccccc !important; box-shadow: none !important; }
+  .mut, .tiny { color: #444444 !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1860,6 +2019,8 @@ html[data-contrast="high"] .ta {
   <symbol id="ic-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
   <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><polyline points="9 12 11 14 15.5 9.5"/></symbol>
   <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+  <symbol id="ic-printer" viewBox="0 0 24 24"><polyline points="6 9 6 3 18 3 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
 </svg>
 
 <div id="auth-overlay" class="auth-overlay">
@@ -1900,6 +2061,17 @@ html[data-contrast="high"] .ta {
     </div>
 
     <div class="topbar-right">
+      <button id="btn-gsearch-topo" class="btn-hud-tool" type="button" aria-haspopup="dialog" aria-controls="modal-gsearch" aria-label="Busca global no BiblioAPP (Ctrl+K)" title="Busca Global (Ctrl+K)">
+        <span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-search"></use></svg></span>
+        <span class="hud-tool-label">Buscar</span>
+        <span class="kbd-hint">Ctrl+K</span>
+      </button>
+
+      <button id="btn-pomo-topo" class="btn-hud-tool" type="button" aria-haspopup="dialog" aria-controls="modal-pomo" aria-label="Abrir cronômetro Pomodoro de foco" title="Cronômetro de Foco (Pomodoro)">
+        <span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-clock"></use></svg></span>
+        <span id="pomo-topo-time">25:00</span>
+      </button>
+
       <button id="btn-pix-topo" class="btn-pix" type="button" aria-label="Apoiar o BiblioAPP via Pix" title="Apoiar (Pix)">
         <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg>
         <span class="pix-label-full">Apoiar (Pix)</span>
@@ -1917,7 +2089,7 @@ html[data-contrast="high"] .ta {
       </button>
 
       <div id="auth-user" class="auth-user" hidden>
-        <span class="auth-chip"><span id="auth-avatar" class="auth-avatar">BA</span><span id="auth-user-text" class="auth-name-text">Usuário</span></span>
+        <span class="auth-chip"><span id="auth-avatar" class="auth-avatar">EBT</span><span id="auth-user-text" class="auth-name-text">Usuário</span></span>
         <button id="google-logout-btn" class="btn-logout" type="button">Sair</button>
       </div>
     </div>
@@ -2006,7 +2178,7 @@ html[data-contrast="high"] .ta {
         <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg>
         <span>Apoiar o projeto (Pix)</span>
       </button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v2.8 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v2.9 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -2015,7 +2187,7 @@ html[data-contrast="high"] .ta {
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v2.8 · Vidro Cristalino</div>
+        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v2.9 · Vidro Cristalino</div>
         <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
         <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
       </div>
@@ -2051,7 +2223,7 @@ html[data-contrast="high"] .ta {
       <div class="box">
         <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Meu perfil acadêmico</h2><span id="home-level" class="badge">Graduação</span></div>
         <div class="profile-wrap">
-          <div id="home-avatar" class="avatar">EB</div>
+          <div id="home-avatar" class="avatar">EBT</div>
           <div>
             <h3 id="home-name" style="margin:0 0 6px;font-size:1.1rem">Emerson Balbueno Teles</h3>
             <div id="home-course-line" class="small mut">Biblioteconomia • UFPB • 3º período</div>
@@ -2063,6 +2235,7 @@ html[data-contrast="high"] .ta {
       <div class="box">
         <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-calendar"></use></svg></span>Próximo passo</h2><span class="tiny">Agenda</span></div>
         <div id="home-next" class="call"></div>
+        <div id="home-deadlines" class="alert-strip" hidden></div>
         <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))">
           <button class="tag" data-go="agenda" type="button">Abrir agenda</button>
           <button class="tag" data-go="formacao" type="button">Ver semestre</button>
@@ -2175,6 +2348,7 @@ html[data-contrast="high"] .ta {
     <div class="grid2">
       <div class="box">
         <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-calendar"></use></svg></span>Novo compromisso</h2><span class="tiny">Agenda</span></div>
+        <input id="task-id" type="hidden" />
         <label for="task-title">Título</label><input id="task-title" class="field" placeholder="Ex.: Revisar leituras de Organização da Informação" />
         <div class="grid2" style="margin-top:12px">
           <div><label for="task-date">Data e hora</label><input id="task-date" class="field" type="datetime-local" /></div>
@@ -2193,16 +2367,19 @@ html[data-contrast="high"] .ta {
   <section class="panel" data-s="notas">
     <div class="box">
       <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-note"></use></svg></span>Nova nota</h2><span class="tiny">Fichamentos, conceitos e resumos</span></div>
+      <input id="note-id" type="hidden" />
       <label for="note-title">Título</label><input id="note-title" class="field" placeholder="Ex.: Representação temática" />
       <label for="note-body" style="margin-top:12px">Conteúdo</label><textarea id="note-body" class="ta" placeholder="Registre ideias, dúvidas, resumos e referências."></textarea>
       <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="note-save" class="btn" type="button">Salvar</button><button id="note-clear" class="ghost" type="button">Limpar</button></div>
     </div>
-    <div class="box" style="margin-top:16px"><div class="title"><h2>Notas guardadas</h2><span id="note-count" class="tiny">0 notas</span></div><div id="notes-list" class="list"></div></div>
+    <div class="box" style="margin-top:16px"><div class="title"><h2>Notas guardadas</h2><span id="note-count" class="tiny">0 notas</span></div><div class="filter-bar"><input id="note-filter" class="field" placeholder="Filtrar notas por título ou conteúdo..." /><button id="note-filter-clear" class="ghost" type="button">Limpar</button></div>
+      <div id="notes-list" class="list"></div></div>
   </section>
 
   <section class="panel" data-s="acervo">
     <div class="box">
       <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Novo item no acervo</h2><span class="tiny">Livros, artigos, links e arquivos</span></div>
+      <input id="item-id" type="hidden" />
       <div class="grid3">
         <div><label for="item-title">Título</label><input id="item-title" class="field" placeholder="Ex.: Introdução à Biblioteconomia" /></div>
         <div><label for="item-type">Tipo</label><select id="item-type" class="sel"><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select></div>
@@ -2211,7 +2388,8 @@ html[data-contrast="high"] .ta {
       <div class="grid2" style="margin-top:12px"><div><label for="item-url">URL</label><input id="item-url" class="field" placeholder="https://..." /></div><div><label for="item-desc">Descrição</label><input id="item-desc" class="field" placeholder="Resumo, autor, utilidade..." /></div></div>
       <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="item-save" class="btn" type="button">Salvar</button><button id="item-clear" class="ghost" type="button">Limpar</button></div>
     </div>
-    <div class="box" style="margin-top:16px"><div class="title"><h2>Itens catalogados</h2><span id="item-count" class="tiny">0 itens</span></div><div id="items-list" class="list"></div></div>
+    <div class="box" style="margin-top:16px"><div class="title"><h2>Itens catalogados</h2><span id="item-count" class="tiny">0 itens</span></div><div class="filter-bar"><input id="item-filter" class="field" placeholder="Filtrar acervo por título, CDD ou descrição..." /><select id="item-filter-type" class="sel" aria-label="Filtrar por tipo de material" style="width:auto"><option value="">Todos os tipos</option><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select></div>
+      <div id="items-list" class="list"></div></div>
   </section>
 
   <section class="panel" data-s="links">
@@ -2270,8 +2448,47 @@ html[data-contrast="high"] .ta {
         <div class="box" style="margin-top:12px;padding:12px"><div class="title"><h3>Checklist inicial</h3><span class="tiny">Projeto ou TCC</span></div><div id="res-checks" class="checks"></div></div>
       </div>
     </div>
+    <div class="box" style="margin-top:16px">
+      <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Gerador Rápido de Referências (ABNT NBR 6023)</h2><span class="tiny">Formatação automática + envio ao Acervo</span></div>
+      <div class="grid3">
+        <div>
+          <label for="abnt-tipo">Tipo de documento</label>
+          <select id="abnt-tipo" class="sel">
+            <option value="livro">Livro</option>
+            <option value="artigo">Artigo de periódico</option>
+            <option value="site">Site / documento eletrônico</option>
+            <option value="tcc">TCC / Dissertação / Tese</option>
+          </select>
+        </div>
+        <div><label for="abnt-autor">Autor(es) ou Entidade</label><input id="abnt-autor" class="field" placeholder="Ex.: João Silva (ou IBICT)" /></div>
+        <div><label for="abnt-ano">Ano</label><input id="abnt-ano" class="field" placeholder="Ex.: 2026" /></div>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <div><label for="abnt-titulo">Título</label><input id="abnt-titulo" class="field" placeholder="Ex.: Organização da informação" /></div>
+        <div><label for="abnt-subtitulo">Subtítulo (opcional)</label><input id="abnt-subtitulo" class="field" placeholder="Ex.: fundamentos e práticas" /></div>
+      </div>
+      <div class="grid3" style="margin-top:10px">
+        <div><label for="abnt-local">Local (Cidade)</label><input id="abnt-local" class="field" placeholder="Ex.: João Pessoa" /></div>
+        <div><label for="abnt-editora">Editora / Periódico / Instituição</label><input id="abnt-editora" class="field" placeholder="Ex.: Editora UFPB / Perspectivas em CI" /></div>
+        <div><label for="abnt-extra">Edição / Vol., n., p. / Grau</label><input id="abnt-extra" class="field" placeholder="Ex.: 2. ed. ou v. 12, n. 1, p. 15-30" /></div>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <div><label for="abnt-url">URL (opcional)</label><input id="abnt-url" class="field" placeholder="https://..." /></div>
+        <div><label for="abnt-acesso">Data de acesso (opcional)</label><input id="abnt-acesso" class="field" type="date" /></div>
+      </div>
+      <div style="margin-top:12px">
+        <label>Prévia formatada (ABNT NBR 6023)</label>
+        <div id="abnt-preview" class="abnt-preview">Preencha ao menos Autor e Título acima para gerar a referência formatada automaticamente.</div>
+      </div>
+      <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(150px,max-content))">
+        <button id="btn-abnt-copy" class="btn" type="button">Copiar referência</button>
+        <button id="btn-abnt-to-acervo" class="ghost" type="button">Salvar no Acervo</button>
+        <button id="btn-abnt-clear" class="ghost" type="button">Limpar campos</button>
+      </div>
+    </div>
+
     <div class="grid2" style="margin-top:16px">
-      <div class="box"><div class="title"><h2>ABNT básica</h2><span class="tiny">Guia rápido</span></div><div id="abnt-list" class="list"></div></div>
+      <div class="box"><div class="title"><h2>ABNT básica</h2><span class="tiny">Guia rápido com cópia</span></div><div id="abnt-list" class="list"></div></div>
       <div class="box"><div class="title"><h2>Checklist ABNT</h2><span class="tiny">Conferência</span></div><div id="abnt-checks" class="checks"></div></div>
     </div>
   </section>
@@ -2347,6 +2564,7 @@ html[data-contrast="high"] .ta {
         <p class="small mut">Baixe um arquivo JSON com todos os dados do BiblioAPP: agenda, notas, acervo, links, CDD, pesquisa, mural e perfil.</p>
         <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(160px,max-content))">
           <button id="backup-export" class="btn" type="button">Exportar backup</button>
+          <button id="btn-print-summary" class="ghost" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-printer"></use></svg>Imprimir resumo</button>
           <label class="tag" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:40px;padding:0 16px">
             Importar backup
             <input id="backup-import" type="file" accept="application/json" style="display:none" />
@@ -2371,7 +2589,7 @@ html[data-contrast="high"] .ta {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v2.8 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v2.9 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
     <button id="btn-autor-footer" class="footer-link" type="button">Sobre Emerson Balbueno Teles</button>
@@ -2517,6 +2735,49 @@ html[data-contrast="high"] .ta {
   </div>
 </div>
 
+<!-- MODAL BUSCA GLOBAL (Ctrl+K) -->
+<div id="modal-gsearch" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gsearch-title" hidden>
+  <div class="modal-card" style="width:min(100%, 600px)">
+    <div class="modal-head">
+      <div>
+        <p class="modal-eyebrow">Busca Unificada · Ctrl+K</p>
+        <h2 id="gsearch-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-search"></use></svg></span>Busca Global no BiblioAPP</h2>
+      </div>
+      <button id="btn-close-gsearch" class="modal-close" type="button" aria-label="Fechar busca global">Fechar</button>
+    </div>
+    <input id="gsearch-input" class="field" placeholder="Busque em Notas, Acervo, Disciplinas, Agenda, Links, CDD, Glossário e Mural..." autocomplete="off" />
+    <div id="gsearch-meta" class="tiny">Digite 2 ou mais caracteres para pesquisar em todo o aplicativo.</div>
+    <div id="gsearch-results" class="gsearch-results"></div>
+  </div>
+</div>
+
+<!-- MODAL CRONÔMETRO POMODORO DE FOCO -->
+<div id="modal-pomo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pomo-title" hidden>
+  <div class="modal-card" style="width:min(100%, 440px)">
+    <div class="modal-head">
+      <div>
+        <p class="modal-eyebrow">Gestão de Foco · Estudo Ativo</p>
+        <h2 id="pomo-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-clock"></use></svg></span>Cronômetro Pomodoro</h2>
+      </div>
+      <button id="btn-close-pomo" class="modal-close" type="button" aria-label="Fechar cronômetro">Fechar</button>
+    </div>
+    <div class="pomo-modes" role="group" aria-label="Modo do cronômetro">
+      <button class="choice-pill pomo-mode-btn active" data-pomo-min="25" type="button" aria-pressed="true">25m Foco</button>
+      <button class="choice-pill pomo-mode-btn" data-pomo-min="50" type="button" aria-pressed="false">50m Imersão</button>
+      <button class="choice-pill pomo-mode-btn" data-pomo-min="5" type="button" aria-pressed="false">5m Pausa</button>
+    </div>
+    <div id="pomo-display" class="pomo-clock">25:00</div>
+    <p id="pomo-status" class="tiny" style="text-align:center;margin:0">Pronto para iniciar um bloco de foco.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button id="pomo-start-btn" class="btn" type="button" style="min-width:130px">Iniciar</button>
+      <button id="pomo-reset-btn" class="ghost" type="button">Reiniciar</button>
+    </div>
+    <div class="modal-box" style="text-align:center">
+      <p id="pomo-sessions" class="tiny" style="margin:0;font-weight:800;color:var(--gold)">Sessões concluídas hoje: 0</p>
+    </div>
+  </div>
+</div>
+
 <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -2549,7 +2810,7 @@ const DISC = {
   7:[['Planejamento de TCC','Tema, método e cronograma.',['TCC','cronograma','escopo']],['Gestão de Projetos','Planejamento e indicadores.',['projeto','metas','indicadores']],['Tópicos Avançados','Integração técnica.',['interoperabilidade','padrões','integração']]],
   8:[['TCC','Escrita e apresentação final.',['escrita científica','banca','resultados']],['Estágio Supervisionado','Teoria e prática profissional.',['rotina profissional','relatório','observação técnica']],['Carreira e Pós-graduação','Currículo e projeto futuro.',['currículo','Lattes','projeto futuro']]]
 };
-const GLO = [['CDD','Classificação Decimal de Dewey, sistema de organização temática por números.'],['CDU','Classificação Decimal Universal, sistema analítico-sintético de organização do conhecimento.'],['Catalogação','Descrição e representação formal de recursos informacionais.'],['Indexação','Análise temática e atribuição de termos.'],['Classificação','Atribuição de classes para situar um documento em uma estrutura temática.'],['Descritor','Termo controlado que representa assunto.'],['Vocabulário controlado','Conjunto padronizado de termos.'],['Tesauro','Linguagem documentária com relações entre termos.'],['Metadado','Dado que descreve, identifica ou gerencia um recurso.'],['Dublin Core','Padrão simples de metadados muito usado em repositórios.'],['MARC21','Formato legível por máquina para registros bibliográficos.'],['RDA','Padrão de descrição e acesso de recursos informacionais.'],['AACR2','Conjunto anterior de regras de catalogação.'],['OAI-PMH','Protocolo de coleta de metadados.'],['Competência em informação','Capacidade de buscar, avaliar e usar informação adequadamente.'],['Mediação da informação','Ação de aproximar usuários e informação.'],['Lattes','Plataforma brasileira de currículos acadêmicos.'],['ORCID','Identificador digital persistente para pesquisadores.']];
+const GLO = [['CDD','Classificação Decimal de Dewey, sistema de organização temática por números.'],['CDU','Classificação Decimal Universal, sistema analítico-sintético de organização do conhecimento.'],['Catalogação','Descrição e representação formal de recursos informacionais.'],['Indexação','Análise temática e atribuição de termos.'],['Classificação','Atribuição de classes para situar um documento em uma estrutura temática.'],['Descritor','Termo controlado que representa assunto.'],['Vocabulário controlado','Conjunto padronizado de termos.'],['Tesauro','Linguagem documentária com relações entre termos.'],['Metadado','Dado que descreve, identifica ou gerencia um recurso.'],['Dublin Core','Padrão simples de metadados muito usado em repositórios.'],['MARC21','Formato legível por máquina para registros bibliográficos.'],['RDA','Padrão de descrição e acesso de recursos informacionais.'],['AACR2','Conjunto anterior de regras de catalogação.'],['OAI-PMH','Protocolo de coleta de metadados.'],['Competência em informação','Capacidade de buscar, avaliar e usar informação adequadamente.'],['Mediação da informação','Ação de aproximar usuários e informação.'],['Lattes','Plataforma brasileira de currículos acadêmicos.'],['ORCID','Identificador digital persistente para pesquisadores.'],['IFLA LRM','Library Reference Model: modelo conceitual que consolidou FRBR, FRAD e FRSAD em torno das tarefas do usuário (Encontrar, Identificar, Selecionar, Obter e Explorar).'],['FRBR','Requisitos Funcionais para Registros Bibliográficos: estrutura Obra, Expressão, Manifestação e Item.'],['ISBD','Descrição Bibliográfica Internacional Normalizada, padrão de pontuação e áreas de descrição catalográfica.'],['ISBN','International Standard Book Number: identificador numérico internacional de livros e edições (13 dígitos).'],['ISSN','International Standard Serial Number: identificador internacional de publicações seriadas e periódicos (8 dígitos).'],['Tabela Cutter-Sanborn','Tabela alfanumérica usada para compor a notação de autor no número de chamada nas estantes.'],['Número de chamada','Código de localização relativa do item na estante (classificação + notação de autor + edição/exemplar).'],['OAIS','Modelo de referência para preservação digital de longo prazo baseado nos pacotes SIP, AIP e DIP.'],['Preservação digital','Conjunto de estratégias (como migração e emulação) para garantir acesso contínuo a objetos digitais.'],['Repositório institucional','Base digital de acesso aberto destinada a reunir, preservar e disseminar a produção científica de uma instituição.'],['Política de coleções','Documento que define critérios formais de seleção, aquisição, avaliação, desbastamento e descarte do acervo.'],['Estudo de usuários','Investigação das necessidades, comportamentos e barreiras informacionais de uma comunidade.'],['Serviço de referência','Atendimento direto de mediação e orientação bibliográfica prestado pelo bibliotecário ao usuário.'],['Ontologia','Representação formal de conceitos, atributos e relações de um domínio para interoperabilidade semântica.']];
 const ABNT = [['Citação direta curta','Até 3 linhas, no corpo do texto, entre aspas, com autor, ano e página.','Segundo Silva (2020, p. 15), “a organização da informação é central para a mediação do conhecimento”.'],['Citação direta longa','Mais de 3 linhas em bloco destacado, sem aspas.','SILVA, 2020, p. 15. Use bloco recuado, espaçamento simples e destaque visual.'],['Citação indireta','Ideia reescrita por você, com autoria e ano.','A organização da informação é base da mediação do conhecimento (SILVA, 2020).'],['Referência de livro','AUTOR. Título: subtítulo. Edição. Local: Editora, ano.','SILVA, João. Introdução à Biblioteconomia. 2. ed. João Pessoa: Exemplo, 2020.'],['Referência de artigo','AUTOR. Título do artigo. Título do periódico, local, volume, número, páginas, ano.','SILVA, João. Mediação da informação em bibliotecas. Revista Exemplo, João Pessoa, v. 10, n. 2, p. 20-35, 2020.'],['Referência de site','AUTOR/ENTIDADE. Título. Disponível em: URL. Acesso em: dia mês ano.','IBICT. Biblioteca Digital Brasileira de Teses e Dissertações. Disponível em: https://bdtd.ibict.br/. Acesso em: 11 maio 2026.']];
 const ABC = ['Conferi autoria em todas as referências.','Padronizei títulos, subtítulos e uso de destaque.','Revisei ano, local e editora quando necessário.','Conferi URLs e data de acesso.','Verifiquei paginação nas citações diretas.','Mantive padrão único de pontuação e maiúsculas.'];
 const RCC = ['Defini o tema de pesquisa.','Escrevi uma pergunta clara.','Redigi o objetivo geral.','Escolhi palavras-chave iniciais.','Listei autores e conceitos-base.','Esbocei método ou abordagem.'];
@@ -2768,6 +3029,8 @@ document.addEventListener('keydown', (ev) => {
     closeAutorModal();
     if (window.biblioCloseA11y) window.biblioCloseA11y();
     if (window.biblioCloseInstall) window.biblioCloseInstall();
+    if (window.biblioCloseGSearch) window.biblioCloseGSearch();
+    if (window.biblioClosePomo) window.biblioClosePomo();
     closeDrawer();
   }
 });
@@ -2787,7 +3050,7 @@ const QUOTES = [
   { text:'“The time is when the library is a school and the librarian in the highest sense a teacher.”', author:'Melvil Dewey' },
   { text:'“The true essence of librarianship is the maximization of the effective use of graphic records.”', author:'Jesse Hauk Shera' }
 ];
-const initials = (n) => String(n || 'BA').split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join('') || 'BA';
+const initials = (n) => { const stop = new Set(['da','de','do','das','dos','e']); const parts = String(n || 'EBT').trim().split(/\s+/).filter((w) => w && !stop.has(w.toLowerCase())); return (parts.length ? parts : ['E','B','T']).slice(0, 3).map((x) => x[0].toUpperCase()).join('') || 'EBT'; };
 const qhtml = (q) => `<div class='quote-box'><em>${esc(q.text)}</em><span>${esc(q.author)}</span></div>`;
 
 function renderQuotes() {
@@ -2907,6 +3170,22 @@ function home() {
   $('home-next').innerHTML = nx
     ? `<strong>${esc(nx.t)}</strong><p class='small mut'>${esc(fdt(nx.d))}</p><p class='small mut'>${esc(nx.n || 'Sem observações adicionais.')}</p>`
     : `<strong>Nenhum compromisso pendente.</strong><p class='small mut'>Você pode registrar uma nova tarefa na agenda.</p>`;
+  const dlBox = $('home-deadlines');
+  if (dlBox) {
+    const nowMs = Date.now();
+    const soonMs = nowMs + 3 * 24 * 60 * 60 * 1000;
+    const atrasados = S.agenda.filter((x) => !x.ok && x.d && !isNaN(new Date(x.d)) && new Date(x.d).getTime() < nowMs);
+    const proximos = S.agenda.filter((x) => !x.ok && x.d && !isNaN(new Date(x.d)) && new Date(x.d).getTime() >= nowMs && new Date(x.d).getTime() <= soonMs);
+    if (atrasados.length || proximos.length) {
+      const msgs = [];
+      if (atrasados.length) msgs.push(`${atrasados.length} compromisso(s) com prazo vencido`);
+      if (proximos.length) msgs.push(`${proximos.length} compromisso(s) nos próximos 3 dias`);
+      dlBox.innerHTML = `<strong>Alerta de prazos:</strong> ${esc(msgs.join(' • '))}.`;
+      dlBox.hidden = false;
+    } else {
+      dlBox.hidden = true;
+    }
+  }
   const arr = DISC[S.sem] || [];
   const done = arr.filter((d, i) => S.dstat['s' + S.sem + '-' + i] === 'concluida').length;
   const pct = arr.length ? Math.round((done * 100) / arr.length) : 0;
@@ -2979,53 +3258,103 @@ function agenda() {
   $('ag-done').textContent = S.agenda.filter((x) => x.ok).length;
   const arr = [...S.agenda].sort((a, b) => (a.ok - b.ok) || String(a.d || '').localeCompare(String(b.d || '')));
   $('agenda-list').innerHTML = arr.length
-    ? arr.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(fdt(x.d))}</div></div><span class='status ${x.ok ? 'ok' : 'open'}'>${x.ok ? 'Concluído' : 'Pendente'}</span></div>${x.n ? `<p class='small mut'>${esc(x.n)}</p>` : ''}<div class='actions' style='margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))'><button class='ghost agtoggle' data-id='${x.id}' type='button'>${x.ok ? 'Reabrir' : 'Concluir'}</button><button class='danger agdel' data-id='${x.id}' type='button'>Excluir</button></div></div>`).join('')
+    ? arr.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(fdt(x.d))}</div></div><span class='status ${x.ok ? 'ok' : 'open'}'>${x.ok ? 'Concluído' : 'Pendente'}</span></div>${x.n ? `<p class='small mut'>${esc(x.n)}</p>` : ''}<div class='actions' style='margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(100px,max-content))'><button class='ghost agtoggle' data-id='${x.id}' type='button'>${x.ok ? 'Reabrir' : 'Concluir'}</button><button class='tag agedit' data-id='${x.id}' type='button'>Editar</button><button class='danger agdel' data-id='${x.id}' type='button'>Excluir</button></div></div>`).join('')
     : `<div class='item'>Nenhum compromisso cadastrado.</div>`;
   document.querySelectorAll('.agtoggle').forEach((b) => { b.onclick = () => { S.agenda = S.agenda.map((x) => (x.id === b.dataset.id ? { ...x, ok: !x.ok } : x)); persist(); agenda(); home(); }; });
+  document.querySelectorAll('.agedit').forEach((b) => {
+    b.onclick = () => {
+      const it = S.agenda.find((x) => x.id === b.dataset.id);
+      if (!it) return;
+      $('task-id').value = it.id; $('task-title').value = it.t || ''; $('task-date').value = it.d || ''; $('task-note').value = it.n || '';
+      $('task-title').focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
   document.querySelectorAll('.agdel').forEach((b) => { b.onclick = () => { S.agenda = S.agenda.filter((x) => x.id !== b.dataset.id); persist(); agenda(); home(); }; });
 }
 $('task-save').onclick = () => {
-  const t = $('task-title').value.trim(), d = $('task-date').value, n = $('task-note').value.trim();
+  const id = $('task-id').value, t = $('task-title').value.trim(), d = $('task-date').value, n = $('task-note').value.trim();
   if (!t) return showToast('Digite um título para o compromisso.');
-  S.agenda.unshift({ id: uid(), t, d, n, ok: false });
-  persist(); $('task-title').value = $('task-date').value = $('task-note').value = '';
-  agenda(); home(); showToast('Compromisso salvo.');
+  if (id) {
+    S.agenda = S.agenda.map((x) => (x.id === id ? { ...x, t, d, n } : x));
+  } else {
+    S.agenda.unshift({ id: uid(), t, d, n, ok: false });
+  }
+  persist(); $('task-id').value = $('task-title').value = $('task-date').value = $('task-note').value = '';
+  agenda(); home(); showToast(id ? 'Compromisso atualizado.' : 'Compromisso salvo.');
 };
-$('task-clear').onclick = () => { $('task-title').value = $('task-date').value = $('task-note').value = ''; };
+$('task-clear').onclick = () => { $('task-id').value = $('task-title').value = $('task-date').value = $('task-note').value = ''; };
 $('ag-clear-done').onclick = () => { S.agenda = S.agenda.filter((x) => !x.ok); persist(); agenda(); home(); };
 
 function notes() {
-  $('note-count').textContent = S.notes.length + ' notas';
-  $('notes-list').innerHTML = S.notes.length
-    ? S.notes.map((x) => `<div class='item'><div class='title'><h3>${esc(x.t)}</h3><button class='danger ndel' data-id='${x.id}' type='button'>Excluir</button></div><p class='small mut' style='white-space:pre-wrap'>${esc(x.b)}</p></div>`).join('')
-    : `<div class='item'>Nenhuma nota criada.</div>`;
+  const q = norm(($('note-filter') && $('note-filter').value) || '');
+  const list = q ? S.notes.filter((x) => norm(x.t + ' ' + x.b).includes(q)) : S.notes;
+  $('note-count').textContent = q ? `${list.length} de ${S.notes.length} notas` : `${S.notes.length} notas`;
+  $('notes-list').innerHTML = list.length
+    ? list.map((x) => `<div class='item'><div class='title'><h3>${esc(x.t)}</h3><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(84px,max-content))'><button class='tag nedit' data-id='${x.id}' type='button'>Editar</button><button class='danger ndel' data-id='${x.id}' type='button'>Excluir</button></div></div><p class='small mut' style='white-space:pre-wrap'>${esc(x.b)}</p></div>`).join('')
+    : `<div class='item'>${q ? 'Nenhuma nota corresponde à busca.' : 'Nenhuma nota criada.'}</div>`;
+  document.querySelectorAll('.nedit').forEach((b) => {
+    b.onclick = () => {
+      const it = S.notes.find((x) => x.id === b.dataset.id);
+      if (!it) return;
+      $('note-id').value = it.id; $('note-title').value = it.t || ''; $('note-body').value = it.b || '';
+      $('note-title').focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
   document.querySelectorAll('.ndel').forEach((b) => { b.onclick = () => { S.notes = S.notes.filter((x) => x.id !== b.dataset.id); persist(); notes(); home(); }; });
 }
+$('note-filter')?.addEventListener('input', notes);
+$('note-filter-clear')?.addEventListener('click', () => { if ($('note-filter')) $('note-filter').value = ''; notes(); });
 $('note-save').onclick = () => {
-  const t = $('note-title').value.trim(), b = $('note-body').value.trim();
+  const id = $('note-id').value, t = $('note-title').value.trim(), b = $('note-body').value.trim();
   if (!t) return showToast('Digite um título para a nota.');
-  S.notes.unshift({ id: uid(), t, b });
-  persist(); $('note-title').value = $('note-body').value = '';
-  notes(); home(); showToast('Nota salva.');
+  if (id) {
+    S.notes = S.notes.map((x) => (x.id === id ? { ...x, t, b } : x));
+  } else {
+    S.notes.unshift({ id: uid(), t, b });
+  }
+  persist(); $('note-id').value = $('note-title').value = $('note-body').value = '';
+  notes(); home(); showToast(id ? 'Nota atualizada.' : 'Nota salva.');
 };
-$('note-clear').onclick = () => { $('note-title').value = $('note-body').value = ''; };
+$('note-clear').onclick = () => { $('note-id').value = $('note-title').value = $('note-body').value = ''; };
 
 function items() {
-  $('item-count').textContent = S.items.length + ' itens';
-  $('items-list').innerHTML = S.items.length
-    ? S.items.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}</div></div><button class='danger idel' data-id='${x.id}' type='button'>Excluir</button></div>${x.d ? `<p class='small mut'>${esc(x.d)}</p>` : ''}<div class='meta'>${x.u ? `<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>` : ''}${x.c ? `<button class='cchip iopen' data-code='${esc(x.c)}' type='button'>CDD ${esc(x.c)}</button>` : ''}</div></div>`).join('')
-    : `<div class='item'>Nenhum item no acervo.</div>`;
+  const q = norm(($('item-filter') && $('item-filter').value) || '');
+  const tf = ($('item-filter-type') && $('item-filter-type').value) || '';
+  const list = S.items.filter((x) => {
+    if (tf && x.tp !== tf) return false;
+    if (q && !norm(`${x.t} ${x.tp} ${x.c || ''} ${x.d || ''} ${x.u || ''}`).includes(q)) return false;
+    return true;
+  });
+  $('item-count').textContent = (q || tf) ? `${list.length} de ${S.items.length} itens` : `${S.items.length} itens`;
+  $('items-list').innerHTML = list.length
+    ? list.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(84px,max-content))'><button class='tag iedit' data-id='${x.id}' type='button'>Editar</button><button class='danger idel' data-id='${x.id}' type='button'>Excluir</button></div></div>${x.d ? `<p class='small mut'>${esc(x.d)}</p>` : ''}<div class='meta'>${x.u ? `<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>` : ''}${x.c ? `<button class='cchip iopen' data-code='${esc(x.c)}' type='button'>CDD ${esc(x.c)}</button>` : ''}</div></div>`).join('')
+    : `<div class='item'>${(q || tf) ? 'Nenhum item corresponde ao filtro.' : 'Nenhum item no acervo.'}</div>`;
+  document.querySelectorAll('.iedit').forEach((b) => {
+    b.onclick = () => {
+      const it = S.items.find((x) => x.id === b.dataset.id);
+      if (!it) return;
+      $('item-id').value = it.id; $('item-title').value = it.t || ''; $('item-type').value = it.tp || 'Livro';
+      $('item-cdd').value = it.c || ''; $('item-url').value = it.u || ''; $('item-desc').value = it.d || '';
+      $('item-title').focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
   document.querySelectorAll('.idel').forEach((b) => { b.onclick = () => { S.items = S.items.filter((x) => x.id !== b.dataset.id); persist(); items(); home(); }; });
   document.querySelectorAll('.iopen').forEach((b) => { b.onclick = () => { show('cdd'); $('cdd-code').value = b.dataset.code; renderCDD(searchCDD(b.dataset.code)); }; });
 }
+$('item-filter')?.addEventListener('input', items);
+$('item-filter-type')?.addEventListener('change', items);
 $('item-save').onclick = () => {
-  const t = $('item-title').value.trim(), tp = $('item-type').value, c = $('item-cdd').value.trim(), u = $('item-url').value.trim(), d = $('item-desc').value.trim();
+  const id = $('item-id').value, t = $('item-title').value.trim(), tp = $('item-type').value, c = $('item-cdd').value.trim(), u = $('item-url').value.trim(), d = $('item-desc').value.trim();
   if (!t) return showToast('Digite um título para o item.');
-  S.items.unshift({ id: uid(), t, tp, c, u, d });
-  persist(); $('item-title').value = $('item-cdd').value = $('item-url').value = $('item-desc').value = ''; $('item-type').value = 'Livro';
-  items(); home(); showToast('Item adicionado ao acervo.');
+  if (id) {
+    S.items = S.items.map((x) => (x.id === id ? { ...x, t, tp, c, u, d } : x));
+  } else {
+    S.items.unshift({ id: uid(), t, tp, c, u, d });
+  }
+  persist(); $('item-id').value = $('item-title').value = $('item-cdd').value = $('item-url').value = $('item-desc').value = ''; $('item-type').value = 'Livro';
+  items(); home(); showToast(id ? 'Item do acervo atualizado.' : 'Item adicionado ao acervo.');
 };
-$('item-clear').onclick = () => { $('item-title').value = $('item-cdd').value = $('item-url').value = $('item-desc').value = ''; $('item-type').value = 'Livro'; };
+$('item-clear').onclick = () => { $('item-id').value = $('item-title').value = $('item-cdd').value = $('item-url').value = $('item-desc').value = ''; $('item-type').value = 'Livro'; };
 
 function links() {
   $('default-links').innerHTML = DFL.map((x) => `<a class='link mini' href='${esc(x[1])}' target='_blank' rel='noopener noreferrer'><strong>${esc(x[0])}</strong><span>${esc(x[2])}</span></a>`).join('');
@@ -3125,7 +3454,14 @@ function research() {
     : `<div class='call'><p class='small mut'>Nenhum projeto salvo ainda. Use esta área para começar TCC, artigo ou projeto de pesquisa.</p></div>`;
   $('res-checks').innerHTML = RCC.map((x, i) => `<label class='check'><input type='checkbox' class='rck' data-i='${i}' ${S.rcheck[i] ? 'checked' : ''}><span class='small'>${esc(x)}</span></label>`).join('');
   document.querySelectorAll('.rck').forEach((b) => { b.onchange = () => { S.rcheck[b.dataset.i] = b.checked; persist(); }; });
-  $('abnt-list').innerHTML = ABNT.map((x) => `<div class='item'><h3>${esc(x[0])}</h3><p class='small mut'>${esc(x[1])}</p><div class='mono'>${esc(x[2])}</div></div>`).join('');
+  $('abnt-list').innerHTML = ABNT.map((x, idx) => `<div class='item'><div class='title'><h3>${esc(x[0])}</h3><button class='tag abnt-ex-copy' data-idx='${idx}' type='button'>Copiar</button></div><p class='small mut'>${esc(x[1])}</p><div class='mono'>${esc(x[2])}</div></div>`).join('');
+  document.querySelectorAll('.abnt-ex-copy').forEach((b) => {
+    b.onclick = () => {
+      const ex = ABNT[Number(b.dataset.idx)];
+      if (!ex) return;
+      copyText(ex[2], 'Exemplo ABNT copiado!');
+    };
+  });
   $('abnt-checks').innerHTML = ABC.map((x, i) => `<label class='check'><input type='checkbox' class='abk' data-i='${i}' ${S.abcheck[i] ? 'checked' : ''}><span class='small'>${esc(x)}</span></label>`).join('');
   document.querySelectorAll('.abk').forEach((b) => { b.onchange = () => { S.abcheck[b.dataset.i] = b.checked; persist(); }; });
 }
@@ -3147,14 +3483,14 @@ function mural() {
 
 $('pf-save').onclick = () => {
   S.profile = { level: $('pf-level').value, phase: $('pf-phase').value.trim(), name: $('pf-name').value.trim(), inst: $('pf-inst').value.trim(), focus: $('pf-focus').value.trim() };
-  persist(); profileRender(); home(); showToast('Perfil salvo.');
+  persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil salvo.');
 };
 $('pf-reset-fields').onclick = () => {
   S.profile = { level: 'graduacao', phase: '3º período', name: 'Emerson Balbueno Teles', inst: 'UFPB', focus: 'Classificação, organização da informação e fortalecimento da formação acadêmica.' };
-  persist(); profileRender(); home(); showToast('Perfil restaurado ao padrão.');
+  persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '2.8', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '2.9', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -3199,6 +3535,357 @@ $('mural-save').onclick = () => {
 };
 $('mural-clear').onclick = () => { $('mural-text').value = $('mural-tag').value = ''; };
 $('mural-clear-all').onclick = () => { S.mural = []; persist(); mural(); };
+
+
+/* --- CÓPIA SEGURA DE TEXTO --- */
+async function copyText(str, okMsg) {
+  if (!str) return;
+  try {
+    await navigator.clipboard.writeText(str);
+    showToast(okMsg || 'Copiado!');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(okMsg || 'Copiado!'); } catch { showToast('Selecione e copie o texto manualmente.'); }
+    ta.remove();
+  }
+}
+
+/* --- GERADOR INTERATIVO ABNT NBR 6023 --- */
+const MESES_ABNT = ['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'];
+function formatAutorABNT(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (s.includes(',') || s.includes(';') || s === s.toUpperCase()) return s;
+  const parts = s.split(/\s+/).filter(Boolean);
+  if (parts.length === 1) return parts[0].toUpperCase();
+  const agnomes = new Set(['JUNIOR', 'JÚNIOR', 'FILHO', 'NETO', 'SOBRINHO']);
+  let last = parts.pop();
+  if (agnomes.has(last.toUpperCase()) && parts.length > 1) {
+    last = parts.pop() + ' ' + last;
+  }
+  return `${last.toUpperCase()}, ${parts.join(' ')}`;
+}
+function formatDataAcessoABNT(iso) {
+  if (!iso) return '';
+  const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return iso;
+  const dia = parseInt(m[3], 10);
+  const mes = MESES_ABNT[parseInt(m[2], 10) - 1] || m[2];
+  return `${dia} ${mes} ${m[1]}`;
+}
+function buildABNTReference() {
+  const tipo = ($('abnt-tipo') && $('abnt-tipo').value) || 'livro';
+  const autor = formatAutorABNT($('abnt-autor')?.value);
+  const ano = String($('abnt-ano')?.value || '').trim();
+  const titulo = String($('abnt-titulo')?.value || '').trim();
+  const sub = String($('abnt-subtitulo')?.value || '').trim();
+  const local = String($('abnt-local')?.value || '').trim();
+  const editora = String($('abnt-editora')?.value || '').trim();
+  const extra = String($('abnt-extra')?.value || '').trim();
+  const url = String($('abnt-url')?.value || '').trim();
+  const acesso = formatDataAcessoABNT($('abnt-acesso')?.value);
+
+  if (!autor && !titulo) return '';
+  const titFull = sub ? `${titulo}: ${sub}` : titulo;
+  let out = '';
+
+  if (tipo === 'livro') {
+    const parts = [];
+    if (autor) parts.push(autor + '.');
+    if (titFull) parts.push(titFull + '.');
+    if (extra) parts.push(extra.endsWith('.') ? extra : extra + '.');
+    const pub = [local, editora].filter(Boolean).join(': ');
+    if (pub && ano) parts.push(`${pub}, ${ano}.`);
+    else if (pub) parts.push(pub + '.');
+    else if (ano) parts.push(ano + '.');
+    out = parts.join(' ');
+  } else if (tipo === 'artigo') {
+    const parts = [];
+    if (autor) parts.push(autor + '.');
+    if (titFull) parts.push(titFull + '.');
+    const pub = [editora, local, extra, ano].filter(Boolean).join(', ');
+    if (pub) parts.push(pub + '.');
+    out = parts.join(' ');
+  } else if (tipo === 'site') {
+    const parts = [];
+    if (autor) parts.push(autor + '.');
+    if (titFull) parts.push(titFull + '.');
+    const pub = [local, editora, ano].filter(Boolean).join(', ');
+    if (pub) parts.push(pub + '.');
+    out = parts.join(' ');
+  } else {
+    const parts = [];
+    if (autor) parts.push(autor + '.');
+    if (titFull) parts.push(titFull + '.');
+    if (ano) parts.push(ano + '.');
+    const grau = [extra || 'Trabalho de Conclusão de Curso (Graduação em Biblioteconomia)', editora, local, ano].filter(Boolean).join(' — ');
+    if (grau) parts.push(grau + '.');
+    out = parts.join(' ');
+  }
+
+  if (url) {
+    out += ` Disponível em: ${url}.`;
+    if (acesso) out += ` Acesso em: ${acesso}.`;
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+function updateABNTPreview() {
+  const prev = $('abnt-preview');
+  if (!prev) return;
+  const ref = buildABNTReference();
+  prev.textContent = ref || 'Preencha ao menos Autor e Título acima para gerar a referência formatada automaticamente.';
+}
+['abnt-tipo','abnt-autor','abnt-ano','abnt-titulo','abnt-subtitulo','abnt-local','abnt-editora','abnt-extra','abnt-url','abnt-acesso'].forEach((id) => {
+  const el = $(id);
+  if (el) {
+    el.addEventListener('input', updateABNTPreview);
+    el.addEventListener('change', updateABNTPreview);
+  }
+});
+$('btn-abnt-copy')?.addEventListener('click', () => {
+  const ref = buildABNTReference();
+  if (!ref) return showToast('Preencha Autor e Título antes de copiar.');
+  copyText(ref, 'Referência ABNT copiada!');
+});
+$('btn-abnt-to-acervo')?.addEventListener('click', () => {
+  const ref = buildABNTReference();
+  const tit = String($('abnt-titulo')?.value || '').trim();
+  if (!ref || !tit) return showToast('Preencha ao menos Autor e Título para enviar ao Acervo.');
+  const mapTp = { livro: 'Livro', artigo: 'Artigo', site: 'Link', tcc: 'Arquivo' };
+  const tp = mapTp[$('abnt-tipo')?.value] || 'Livro';
+  S.items.unshift({ id: uid(), t: tit, tp, c: '', u: String($('abnt-url')?.value || '').trim(), d: ref });
+  persist(); items(); home();
+  showToast('Referência salva automaticamente no seu Acervo!');
+});
+$('btn-abnt-clear')?.addEventListener('click', () => {
+  ['abnt-autor','abnt-ano','abnt-titulo','abnt-subtitulo','abnt-local','abnt-editora','abnt-extra','abnt-url','abnt-acesso'].forEach((id) => { if ($(id)) $(id).value = ''; });
+  updateABNTPreview();
+});
+
+/* --- IMPRESSÃO LIMPA DO RESUMO ACADÊMICO --- */
+$('btn-print-summary')?.addEventListener('click', () => {
+  showToast('Abrindo visualização de impressão / salvar em PDF...');
+  setTimeout(() => window.print(), 180);
+});
+
+/* --- BUSCA GLOBAL (Ctrl+K) --- */
+let gsearchOpener = null;
+function openGSearch(opener) {
+  closeDrawer();
+  gsearchOpener = opener || document.activeElement;
+  $('modal-gsearch').hidden = false;
+  const inp = $('gsearch-input');
+  inp.focus();
+  inp.select();
+  runGlobalSearch();
+}
+function closeGSearch() {
+  if ($('modal-gsearch').hidden) return;
+  $('modal-gsearch').hidden = true;
+  if (gsearchOpener && typeof gsearchOpener.focus === 'function') gsearchOpener.focus();
+}
+window.biblioCloseGSearch = closeGSearch;
+
+function runGlobalSearch() {
+  const q = norm(($('gsearch-input')?.value || '').trim());
+  const box = $('gsearch-results');
+  const meta = $('gsearch-meta');
+  box.replaceChildren();
+  if (q.length < 2) {
+    meta.textContent = 'Digite 2 ou mais caracteres para pesquisar em todo o BiblioAPP.';
+    return;
+  }
+  const hits = [];
+  (S.notes || []).forEach((x) => {
+    if (norm(x.t + ' ' + x.b).includes(q)) hits.push({ cat: 'Nota', tab: 'notas', title: x.t, sub: (x.b || '').slice(0, 110) });
+  });
+  (S.items || []).forEach((x) => {
+    if (norm(`${x.t} ${x.tp} ${x.c || ''} ${x.d || ''}`).includes(q)) hits.push({ cat: 'Acervo', tab: 'acervo', title: x.t, sub: `${x.tp}${x.c ? ' • CDD ' + x.c : ''}${x.d ? ' — ' + x.d.slice(0, 80) : ''}` });
+  });
+  (S.subjects || []).forEach((x) => {
+    if (norm(`${x.name} ${x.prof || ''} ${x.notes || ''} ${x.works || ''}`).includes(q)) hits.push({ cat: 'Disciplina', tab: 'formacao', title: x.name, sub: `${x.prof || 'Sem professor'} • Média ${subjectAverage(x)}` });
+  });
+  (S.agenda || []).forEach((x) => {
+    if (norm(x.t + ' ' + (x.n || '')).includes(q)) hits.push({ cat: 'Agenda', tab: 'agenda', title: x.t, sub: `${fdt(x.d)} • ${x.ok ? 'Concluído' : 'Pendente'}` });
+  });
+  [...DFL.map(([t, u, d]) => ({ t, u, g: d })), ...(S.links || [])].forEach((x) => {
+    if (norm(`${x.t} ${x.g || ''} ${x.u || ''}`).includes(q)) hits.push({ cat: 'Link', tab: 'links', title: x.t, sub: x.g || x.u });
+  });
+  GLO.forEach(([term, def]) => {
+    if (norm(term + ' ' + def).includes(q)) hits.push({ cat: 'Glossário', tab: 'formacao', title: term, sub: def, action: () => { $('glossary-q').value = term; glossary(); } });
+  });
+  CDD.forEach(([code, desc]) => {
+    if (norm(code + ' ' + desc).includes(q)) hits.push({ cat: 'CDD', tab: 'cdd', title: `CDD ${code}`, sub: desc, action: () => { $('cdd-code').value = code; renderCDD(searchCDD(code)); } });
+  });
+  (S.mural || []).forEach((x) => {
+    if (norm((x.g || '') + ' ' + x.t).includes(q)) hits.push({ cat: 'Mural', tab: 'mural', title: x.g || 'Dica', sub: x.t.slice(0, 110) });
+  });
+
+  meta.textContent = hits.length ? `${hits.length} resultado(s) encontrado(s) em todo o aplicativo.` : 'Nenhum resultado encontrado para este termo.';
+  hits.slice(0, 24).forEach((h) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gsearch-hit';
+    const head = document.createElement('div');
+    head.className = 'gsearch-hit-head';
+    const spT = document.createElement('span');
+    spT.textContent = h.title;
+    const spC = document.createElement('span');
+    spC.className = 'gsearch-hit-cat';
+    spC.textContent = h.cat;
+    head.appendChild(spT);
+    head.appendChild(spC);
+    const sub = document.createElement('div');
+    sub.className = 'gsearch-hit-sub';
+    sub.textContent = h.sub || '';
+    btn.appendChild(head);
+    btn.appendChild(sub);
+    btn.addEventListener('click', () => {
+      closeGSearch();
+      show(h.tab);
+      if (typeof h.action === 'function') h.action();
+    });
+    box.appendChild(btn);
+  });
+}
+
+$('btn-gsearch-topo')?.addEventListener('click', (e) => openGSearch(e.currentTarget));
+$('btn-close-gsearch')?.addEventListener('click', closeGSearch);
+$('modal-gsearch')?.addEventListener('click', (e) => { if (e.target === $('modal-gsearch')) closeGSearch(); });
+$('gsearch-input')?.addEventListener('input', runGlobalSearch);
+
+document.addEventListener('keydown', (ev) => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+    ev.preventDefault();
+    if ($('modal-gsearch').hidden) openGSearch(document.activeElement);
+    else closeGSearch();
+  }
+});
+
+/* --- CRONÔMETRO POMODORO DE FOCO --- */
+const POMO_KEY = 'biblioapp-pomo';
+let pomoTotal = 25 * 60;
+let pomoRem = 25 * 60;
+let pomoRunning = false;
+let pomoInterval = null;
+let pomoOpener = null;
+
+function readPomoStats() {
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    const o = JSON.parse(localStorage.getItem(POMO_KEY));
+    if (o && o.date === today) return Number(o.count) || 0;
+  } catch {}
+  return 0;
+}
+function incPomoStats() {
+  const today = new Date().toISOString().slice(0, 10);
+  const next = readPomoStats() + 1;
+  try { localStorage.setItem(POMO_KEY, JSON.stringify({ date: today, count: next })); } catch {}
+  return next;
+}
+function fmtClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+function playGentleChime() {
+  if (document.documentElement.getAttribute('data-low-sensory') === 'true') return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.68);
+  } catch {}
+}
+function renderPomoUI() {
+  const t = fmtClock(pomoRem);
+  if ($('pomo-display')) $('pomo-display').textContent = t;
+  if ($('pomo-topo-time')) $('pomo-topo-time').textContent = t;
+  if ($('btn-pomo-topo')) $('btn-pomo-topo').classList.toggle('is-running', pomoRunning);
+  if ($('pomo-start-btn')) $('pomo-start-btn').textContent = pomoRunning ? 'Pausar' : 'Iniciar';
+  if ($('pomo-sessions')) $('pomo-sessions').textContent = 'Sessões concluídas hoje: ' + readPomoStats();
+}
+function togglePomo() {
+  if (pomoRunning) {
+    clearInterval(pomoInterval);
+    pomoRunning = false;
+    if ($('pomo-status')) $('pomo-status').textContent = 'Cronômetro pausado.';
+    renderPomoUI();
+    return;
+  }
+  if (pomoRem <= 0) pomoRem = pomoTotal;
+  pomoRunning = true;
+  if ($('pomo-status')) $('pomo-status').textContent = 'Bloco de foco em andamento...';
+  pomoInterval = setInterval(() => {
+    pomoRem -= 1;
+    if (pomoRem <= 0) {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      pomoRem = 0;
+      playGentleChime();
+      if (pomoTotal >= 25 * 60) incPomoStats();
+      if ($('pomo-status')) $('pomo-status').textContent = 'Ciclo concluído! Faça uma breve pausa.';
+      showToast('Ciclo Pomodoro concluído!');
+    }
+    renderPomoUI();
+  }, 1000);
+  renderPomoUI();
+}
+function openPomo(opener) {
+  closeDrawer();
+  pomoOpener = opener || document.activeElement;
+  renderPomoUI();
+  $('modal-pomo').hidden = false;
+  $('btn-close-pomo').focus();
+}
+function closePomo() {
+  if ($('modal-pomo').hidden) return;
+  $('modal-pomo').hidden = true;
+  if (pomoOpener && typeof pomoOpener.focus === 'function') pomoOpener.focus();
+}
+window.biblioClosePomo = closePomo;
+
+$('btn-pomo-topo')?.addEventListener('click', (e) => openPomo(e.currentTarget));
+$('btn-close-pomo')?.addEventListener('click', closePomo);
+$('modal-pomo')?.addEventListener('click', (e) => { if (e.target === $('modal-pomo')) closePomo(); });
+$('pomo-start-btn')?.addEventListener('click', togglePomo);
+$('pomo-reset-btn')?.addEventListener('click', () => {
+  clearInterval(pomoInterval);
+  pomoRunning = false;
+  pomoRem = pomoTotal;
+  if ($('pomo-status')) $('pomo-status').textContent = 'Cronômetro reiniciado.';
+  renderPomoUI();
+});
+document.querySelectorAll('.pomo-mode-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    clearInterval(pomoInterval);
+    pomoRunning = false;
+    const mins = Number(btn.dataset.pomoMin) || 25;
+    pomoTotal = mins * 60;
+    pomoRem = pomoTotal;
+    document.querySelectorAll('.pomo-mode-btn').forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if ($('pomo-status')) $('pomo-status').textContent = `Modo ${mins} min selecionado.`;
+    renderPomoUI();
+  });
+});
+renderPomoUI();
 
 function init() {
   applySkin(document.documentElement.getAttribute('data-skin') || 'original', false);
@@ -3467,7 +4154,7 @@ init();
       instDiagList.replaceChildren();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
-        ['Service Worker offline (v2.8)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Service Worker offline (v2.9)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
         ['Prompt nativo de 1 toque', installed ? 'Já instalado' : (hasNative ? 'Disponível agora' : 'Use o menu do navegador'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -3665,8 +4352,29 @@ function setError(message = '') {
   errorBox.style.display = message ? 'block' : 'none';
 }
 
-function initials(name = 'BA') {
-  return String(name).trim().split(/\s+/).filter(Boolean).slice(0, 2).map((v) => v[0].toUpperCase()).join('') || 'BA';
+function initials(name = 'EBT') {
+  const stop = new Set(['da','de','do','das','dos','e']);
+  const parts = String(name).trim().split(/\s+/).filter((v) => v && !stop.has(v.toLowerCase()));
+  return (parts.length ? parts : ['E','B','T']).slice(0, 3).map((v) => v[0].toUpperCase()).join('') || 'EBT';
+}
+
+function resolveFullName(user) {
+  let profileName = '';
+  try {
+    const pf = JSON.parse(localStorage.getItem('bef-pf') || 'null');
+    if (pf && typeof pf.name === 'string') profileName = pf.name.trim();
+  } catch {}
+  const googleName = String(user?.displayName || '').trim();
+  if (profileName) {
+    if (!googleName) return profileName;
+    const pFirst = profileName.split(/\s+/)[0].toLowerCase();
+    const gFirst = googleName.split(/\s+/)[0].toLowerCase();
+    if (pFirst === gFirst && profileName.split(/\s+/).length >= googleName.split(/\s+/).length) {
+      return profileName;
+    }
+  }
+  if (/^emerson\s+balbueno$/i.test(googleName)) return 'Emerson Balbueno Teles';
+  return googleName || profileName || user?.email || 'Emerson Balbueno Teles';
 }
 
 function isAllowed(user) {
@@ -3679,12 +4387,22 @@ function isAllowed(user) {
   return false;
 }
 
+let currentAuthUser = null;
+function syncAuthBadge(user) {
+  const u = user || currentAuthUser;
+  if (!u) return;
+  const full = resolveFullName(u);
+  if (userText) userText.textContent = full;
+  if (userAvatar) userAvatar.textContent = initials(full);
+}
+window.biblioSyncAuthBadge = () => syncAuthBadge(currentAuthUser);
+
 function unlockUI(user) {
+  currentAuthUser = user;
   document.body.classList.remove('auth-locked');
   if (overlay) overlay.style.display = 'none';
   if (userWrap) userWrap.hidden = false;
-  if (userText) userText.textContent = user.displayName || user.email || 'Usuário';
-  if (userAvatar) userAvatar.textContent = initials(user.displayName || user.email || 'BA');
+  syncAuthBadge(user);
   setError('');
 }
 
