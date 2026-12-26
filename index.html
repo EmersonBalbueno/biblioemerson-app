@@ -25,7 +25,11 @@
   try {
     var root = document.documentElement;
     var skin = window.localStorage.getItem('biblioapp-skin') || 'original';
-    if (skin !== 'original' && skin !== 'petroleo' && skin !== 'lilas' && skin !== 'acervo' && skin !== 'claro') {
+    if (skin === 'petroleo') skin = 'opala';
+    else if (skin === 'lilas') skin = 'ametista';
+    else if (skin === 'acervo') skin = 'rubi';
+    else if (skin === 'claro') skin = 'diamante';
+    if (skin !== 'original' && skin !== 'rubi' && skin !== 'diamante' && skin !== 'ametista' && skin !== 'opala') {
       skin = 'original';
     }
     var layout = window.localStorage.getItem('biblioapp-layout') || 'hud';
@@ -64,13 +68,13 @@
       window.__biblioInstalled = true;
       window.dispatchEvent(new CustomEvent('biblioapp:installed'));
     });
-    var tcMap = { original: '#0b1423', petroleo: '#081a24', lilas: '#151024', acervo: '#081c16', claro: '#e4edf3' };
+    var tcMap = { original: '#0b1324', rubi: '#1a0710', diamante: '#dce8f2', ametista: '#140926', opala: '#081a22' };
     var tc = document.querySelector('meta[name="theme-color"]');
     if (tc) tc.setAttribute('content', tcMap[skin] || '#0b1423');
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v2.6';
+      var CURRENT_CACHE = 'biblioapp-pwa-v2.7';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -124,177 +128,234 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v2.5 — 5 PALETAS DE LAYOUT + 4 MODOS DE INTERFACE FUTURISTA
+   BIBLIOAPP v2.7 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
-  --bg: #0b1423;
-  --bg2: #060d18;
-  --surface: rgba(16, 29, 49, 0.90);
-  --surface-solid: #101d31;
-  --surface-2: rgba(21, 38, 62, 0.78);
-  --input-bg: #08111e;
-  --line: rgba(122, 180, 232, 0.18);
-  --line-strong: rgba(89, 200, 255, 0.42);
-  --txt: #eaf2ff;
-  --mut: #9fb4d1;
-  --a: #59c8ff;
-  --b: #39d98a;
-  --c: #8b5cf6;
-  --w: #fbbf24;
-  --d: #fb7185;
-  --ok: #9bf3c7;
-  --btn-txt: #051926;
-  --gold: #f3d98b;
-  --gold-line: rgba(228, 172, 52, 0.52);
-  --glow-a: rgba(89, 200, 255, 0.16);
-  --glow-b: rgba(57, 217, 138, 0.11);
-  --grid-line: rgba(89, 200, 255, 0.045);
-  --topbar-bg: rgba(7, 14, 26, 0.92);
-  --drawer-bg: linear-gradient(175deg, #0f1d33 0%, #091323 55%, #060d18 100%);
-  --modal-bg: linear-gradient(165deg, #12223a 0%, #0b1627 58%, #070f1c 100%);
-  --quote-bg: rgba(139, 92, 246, 0.12);
-  --quote-line: rgba(139, 92, 246, 0.30);
-  --quote-txt: #efe6ff;
-  --danger-bg: rgba(251, 113, 133, 0.14);
-  --danger-txt: #ffc1cb;
-  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
-}
-
-html[data-skin="petroleo"] {
-  --bg: #081a24;
-  --bg2: #041118;
-  --surface: rgba(14, 38, 52, 0.90);
-  --surface-solid: #0e2634;
-  --surface-2: rgba(20, 50, 68, 0.78);
-  --input-bg: #07151e;
-  --line: rgba(124, 198, 224, 0.20);
-  --line-strong: rgba(56, 189, 248, 0.48);
-  --txt: #e8f5fa;
-  --mut: #9abbc9;
-  --a: #38bdf8;
-  --b: #2dd4bf;
-  --c: #60a5fa;
-  --w: #f5c34b;
-  --d: #fb7185;
-  --ok: #99f6e4;
-  --btn-txt: #041621;
-  --gold: #f3d98b;
-  --gold-line: rgba(228, 172, 52, 0.56);
-  --glow-a: rgba(56, 189, 248, 0.16);
-  --glow-b: rgba(228, 172, 52, 0.10);
-  --grid-line: rgba(56, 189, 248, 0.05);
-  --topbar-bg: rgba(5, 19, 27, 0.93);
-  --drawer-bg: linear-gradient(175deg, #102d3d 0%, #091d28 55%, #05121a 100%);
-  --modal-bg: linear-gradient(165deg, #123143 0%, #0b202d 58%, #06141d 100%);
-  --quote-bg: rgba(56, 189, 248, 0.10);
-  --quote-line: rgba(56, 189, 248, 0.28);
-  --quote-txt: #e0f5ff;
-  --danger-bg: rgba(251, 113, 133, 0.15);
-  --danger-txt: #ffc7d0;
-  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.68);
-}
-
-html[data-skin="lilas"] {
-  --bg: #151024;
-  --bg2: #0d0919;
-  --surface: rgba(31, 24, 54, 0.90);
-  --surface-solid: #1f1836;
-  --surface-2: rgba(42, 33, 72, 0.78);
-  --input-bg: #110c20;
-  --line: rgba(183, 148, 244, 0.22);
-  --line-strong: rgba(183, 148, 244, 0.52);
-  --txt: #f2edff;
-  --mut: #b9add6;
-  --a: #b794f4;
-  --b: #63d8c4;
-  --c: #e6c770;
-  --w: #f5c34b;
-  --d: #fb7185;
-  --ok: #a7f3d0;
-  --btn-txt: #160d29;
-  --gold: #f3d98b;
-  --gold-line: rgba(230, 199, 112, 0.56);
-  --glow-a: rgba(183, 148, 244, 0.16);
-  --glow-b: rgba(230, 199, 112, 0.10);
-  --grid-line: rgba(183, 148, 244, 0.05);
-  --topbar-bg: rgba(16, 11, 29, 0.93);
-  --drawer-bg: linear-gradient(175deg, #271d45 0%, #19122e 55%, #0f0a1e 100%);
-  --modal-bg: linear-gradient(165deg, #291f47 0%, #1b1432 58%, #110c21 100%);
-  --quote-bg: rgba(183, 148, 244, 0.12);
-  --quote-line: rgba(230, 199, 112, 0.30);
-  --quote-txt: #f5efff;
-  --danger-bg: rgba(251, 113, 133, 0.16);
-  --danger-txt: #ffd1d9;
-  --shadow-card: 0 18px 40px -18px rgba(4, 2, 12, 0.72);
-}
-
-html[data-skin="acervo"] {
-  --bg: #081c16;
-  --bg2: #04120e;
-  --surface: rgba(15, 42, 34, 0.90);
-  --surface-solid: #0f2a22;
-  --surface-2: rgba(21, 56, 45, 0.78);
-  --input-bg: #071712;
-  --line: rgba(110, 212, 174, 0.20);
-  --line-strong: rgba(52, 211, 153, 0.48);
-  --txt: #e8f8f2;
-  --mut: #99c2b4;
-  --a: #34d399;
+  --bg: #0a1122;
+  --bg2: #060b17;
+  /* Refração prismática das 4 gemas (Rubi + Diamante + Ametista + Opala) */
+  --gem-backdrop:
+    radial-gradient(ellipse 60% 48% at 14% 16%, rgba(225, 29, 72, 0.34), transparent 64%),
+    radial-gradient(ellipse 56% 46% at 86% 18%, rgba(224, 244, 255, 0.25), transparent 60%),
+    radial-gradient(ellipse 58% 52% at 22% 84%, rgba(147, 51, 234, 0.38), transparent 64%),
+    radial-gradient(ellipse 62% 50% at 84% 80%, rgba(45, 212, 191, 0.32), transparent 62%),
+    conic-gradient(from 215deg at 52% 48%, rgba(225, 29, 72, 0.14), rgba(240, 249, 255, 0.12), rgba(168, 85, 247, 0.16), rgba(45, 212, 191, 0.14), rgba(225, 29, 72, 0.14)),
+    linear-gradient(155deg, #0b1326 0%, #11122a 48%, #071922 100%);
+  --surface: rgba(12, 20, 36, 0.56);
+  --surface-solid: #101b30;
+  --surface-2: rgba(16, 26, 46, 0.48);
+  --input-bg: rgba(7, 13, 25, 0.70);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 56%, rgba(190, 232, 255, 0.08) 100%);
+  --glass-rim: rgba(232, 244, 255, 0.28);
+  --glass-rim-top: rgba(255, 255, 255, 0.44);
+  --glass-inner-glow: rgba(168, 85, 247, 0.12);
+  --line: rgba(214, 232, 252, 0.22);
+  --line-strong: rgba(125, 211, 252, 0.48);
+  --txt: #f2f7ff;
+  --mut: #c2d3ea;
+  --a: #7dd3fc;
   --b: #5eead4;
-  --c: #f3d98b;
-  --w: #f5c34b;
-  --d: #fb7185;
-  --ok: #a7f3d0;
-  --btn-txt: #051a13;
-  --gold: #f3d98b;
-  --gold-line: rgba(228, 172, 52, 0.56);
-  --glow-a: rgba(52, 211, 153, 0.16);
-  --glow-b: rgba(228, 172, 52, 0.10);
-  --grid-line: rgba(52, 211, 153, 0.05);
-  --topbar-bg: rgba(5, 20, 15, 0.93);
-  --drawer-bg: linear-gradient(175deg, #123328 0%, #0a2119 55%, #05140f 100%);
-  --modal-bg: linear-gradient(165deg, #13362a 0%, #0b231b 58%, #061611 100%);
-  --quote-bg: rgba(52, 211, 153, 0.10);
-  --quote-line: rgba(228, 172, 52, 0.30);
-  --quote-txt: #e6fff6;
-  --danger-bg: rgba(251, 113, 133, 0.16);
-  --danger-txt: #ffd1d9;
-  --shadow-card: 0 18px 40px -18px rgba(0, 8, 5, 0.72);
+  --c: #c4b5fd;
+  --w: #fcd34d;
+  --d: #fda4af;
+  --ok: #99f6e4;
+  --btn-txt: #051926;
+  --gold: #ffe494;
+  --gold-line: rgba(234, 192, 78, 0.56);
+  --glow-a: rgba(125, 211, 252, 0.18);
+  --glow-b: rgba(168, 85, 247, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --topbar-bg: rgba(9, 15, 29, 0.68);
+  --drawer-bg: linear-gradient(175deg, rgba(16, 24, 46, 0.88) 0%, rgba(11, 16, 34, 0.92) 55%, rgba(7, 13, 24, 0.94) 100%);
+  --modal-bg: linear-gradient(165deg, rgba(17, 26, 48, 0.90) 0%, rgba(10, 17, 34, 0.94) 100%);
+  --quote-bg: rgba(168, 85, 247, 0.16);
+  --quote-line: rgba(234, 192, 78, 0.36);
+  --quote-txt: #f6f0ff;
+  --danger-bg: rgba(244, 63, 94, 0.18);
+  --danger-txt: #ffd2da;
+  --shadow-card: 0 20px 44px -18px rgba(0, 0, 0, 0.68);
 }
 
-html[data-skin="claro"] {
-  --bg: #e4edf3;
-  --bg2: #dae6ee;
-  --surface: rgba(248, 251, 253, 0.95);
-  --surface-solid: #f7fafc;
-  --surface-2: rgba(232, 241, 247, 0.92);
-  --input-bg: #ffffff;
-  --line: rgba(15, 76, 117, 0.18);
-  --line-strong: rgba(15, 76, 117, 0.48);
-  --txt: #102030;
-  --mut: #3d5568;
-  --a: #0f4c75;
-  --b: #0f766e;
+html[data-skin="rubi"] {
+  --bg: #17060d;
+  --bg2: #0f0308;
+  --gem-backdrop:
+    radial-gradient(ellipse 64% 52% at 16% 18%, rgba(244, 63, 94, 0.42), transparent 62%),
+    radial-gradient(ellipse 54% 46% at 84% 22%, rgba(255, 205, 218, 0.22), transparent 58%),
+    radial-gradient(ellipse 60% 54% at 78% 82%, rgba(190, 18, 60, 0.46), transparent 64%),
+    radial-gradient(ellipse 52% 44% at 18% 84%, rgba(159, 18, 57, 0.34), transparent 60%),
+    conic-gradient(from 195deg at 50% 45%, rgba(244, 63, 94, 0.16), rgba(255, 224, 232, 0.10), rgba(159, 18, 57, 0.20), rgba(234, 192, 78, 0.10), rgba(244, 63, 94, 0.16)),
+    linear-gradient(155deg, #210712 0%, #14040b 52%, #290916 100%);
+  --surface: rgba(28, 7, 16, 0.60);
+  --surface-solid: #230914;
+  --surface-2: rgba(40, 11, 23, 0.50);
+  --input-bg: rgba(18, 4, 10, 0.72);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 220, 230, 0.18) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 56%, rgba(244, 63, 94, 0.12) 100%);
+  --glass-rim: rgba(255, 206, 218, 0.30);
+  --glass-rim-top: rgba(255, 236, 242, 0.48);
+  --glass-inner-glow: rgba(244, 63, 94, 0.14);
+  --line: rgba(253, 186, 204, 0.24);
+  --line-strong: rgba(253, 164, 175, 0.52);
+  --txt: #fff3f6;
+  --mut: #e8bfc9;
+  --a: #fda4af;
+  --b: #f9c779;
+  --c: #f472b6;
+  --w: #fde047;
+  --d: #fda4af;
+  --ok: #a7f3d0;
+  --btn-txt: #24060e;
+  --gold: #ffe494;
+  --gold-line: rgba(240, 198, 86, 0.60);
+  --glow-a: rgba(244, 63, 94, 0.20);
+  --glow-b: rgba(234, 192, 78, 0.14);
+  --grid-line: rgba(255, 220, 230, 0.04);
+  --topbar-bg: rgba(24, 6, 14, 0.72);
+  --drawer-bg: linear-gradient(175deg, rgba(38, 10, 22, 0.90) 0%, rgba(22, 5, 13, 0.94) 100%);
+  --modal-bg: linear-gradient(165deg, rgba(42, 11, 24, 0.92) 0%, rgba(22, 6, 13, 0.95) 100%);
+  --quote-bg: rgba(244, 63, 94, 0.16);
+  --quote-line: rgba(240, 198, 86, 0.38);
+  --quote-txt: #fff3f6;
+  --danger-bg: rgba(251, 113, 133, 0.22);
+  --danger-txt: #ffe4e9;
+  --shadow-card: 0 20px 44px -18px rgba(10, 0, 5, 0.74);
+}
+
+html[data-skin="diamante"] {
+  --bg: #d9e6f2;
+  --bg2: #e7f0f8;
+  --gem-backdrop:
+    radial-gradient(ellipse 62% 50% at 16% 14%, rgba(255, 255, 255, 0.92), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 86% 20%, rgba(147, 197, 253, 0.44), transparent 60%),
+    radial-gradient(ellipse 60% 52% at 22% 84%, rgba(196, 181, 253, 0.28), transparent 62%),
+    radial-gradient(ellipse 62% 50% at 82% 82%, rgba(165, 243, 252, 0.42), transparent 62%),
+    conic-gradient(from 210deg at 50% 48%, rgba(255, 255, 255, 0.48), rgba(186, 230, 253, 0.24), rgba(255, 255, 255, 0.50), rgba(224, 231, 255, 0.24), rgba(255, 255, 255, 0.48)),
+    linear-gradient(155deg, #edf4fa 0%, #d5e4f1 50%, #e4eef7 100%);
+  --surface: rgba(255, 255, 255, 0.60);
+  --surface-solid: #f4f8fc;
+  --surface-2: rgba(244, 249, 254, 0.56);
+  --input-bg: rgba(255, 255, 255, 0.84);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.14) 36%, transparent 56%, rgba(186, 230, 253, 0.24) 100%);
+  --glass-rim: rgba(102, 134, 166, 0.36);
+  --glass-rim-top: rgba(255, 255, 255, 0.96);
+  --glass-inner-glow: rgba(255, 255, 255, 0.42);
+  --line: rgba(15, 76, 117, 0.20);
+  --line-strong: rgba(11, 79, 124, 0.48);
+  --txt: #0b192b;
+  --mut: #2b4258;
+  --a: #0b4f7c;
+  --b: #0e7490;
   --c: #6d28d9;
   --w: #92400e;
   --d: #9f1239;
   --ok: #065f46;
   --btn-txt: #ffffff;
-  --gold: #7d4f0a;
-  --gold-line: rgba(180, 128, 28, 0.56);
-  --glow-a: rgba(15, 76, 117, 0.08);
-  --glow-b: rgba(15, 118, 110, 0.07);
-  --grid-line: rgba(15, 76, 117, 0.055);
-  --topbar-bg: rgba(244, 248, 252, 0.96);
-  --drawer-bg: linear-gradient(175deg, #f8fbfd 0%, #ebf2f7 60%, #e1ebf2 100%);
-  --modal-bg: linear-gradient(165deg, #ffffff 0%, #f1f6fa 100%);
-  --quote-bg: rgba(15, 76, 117, 0.07);
-  --quote-line: rgba(15, 76, 117, 0.24);
-  --quote-txt: #102030;
+  --gold: #6f4406;
+  --gold-line: rgba(176, 122, 20, 0.62);
+  --glow-a: rgba(14, 116, 144, 0.10);
+  --glow-b: rgba(11, 79, 124, 0.09);
+  --grid-line: rgba(15, 76, 117, 0.045);
+  --topbar-bg: rgba(245, 250, 255, 0.74);
+  --drawer-bg: linear-gradient(175deg, rgba(250, 253, 255, 0.90) 0%, rgba(232, 242, 250, 0.94) 100%);
+  --modal-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 246, 252, 0.95) 100%);
+  --quote-bg: rgba(11, 79, 124, 0.08);
+  --quote-line: rgba(176, 122, 20, 0.36);
+  --quote-txt: #0b192b;
   --danger-bg: rgba(159, 18, 57, 0.10);
   --danger-txt: #881337;
-  --shadow-card: 0 14px 30px -16px rgba(15, 42, 66, 0.22);
+  --shadow-card: 0 16px 34px -16px rgba(15, 42, 68, 0.24);
+}
+
+html[data-skin="ametista"] {
+  --bg: #130824;
+  --bg2: #0c0418;
+  --gem-backdrop:
+    radial-gradient(ellipse 64% 52% at 16% 18%, rgba(168, 85, 247, 0.42), transparent 64%),
+    radial-gradient(ellipse 56% 48% at 86% 20%, rgba(233, 213, 255, 0.22), transparent 58%),
+    radial-gradient(ellipse 62% 54% at 80% 82%, rgba(126, 34, 206, 0.44), transparent 64%),
+    radial-gradient(ellipse 52% 46% at 18% 84%, rgba(217, 70, 239, 0.24), transparent 60%),
+    conic-gradient(from 225deg at 52% 46%, rgba(168, 85, 247, 0.16), rgba(243, 232, 255, 0.11), rgba(107, 33, 168, 0.20), rgba(234, 192, 78, 0.10), rgba(168, 85, 247, 0.16)),
+    linear-gradient(155deg, #1a0b33 0%, #100620 50%, #200d3d 100%);
+  --surface: rgba(22, 10, 42, 0.59);
+  --surface-solid: #1b0d33;
+  --surface-2: rgba(34, 17, 62, 0.49);
+  --input-bg: rgba(13, 6, 26, 0.72);
+  --glass-sheen: linear-gradient(135deg, rgba(243, 232, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 56%, rgba(192, 132, 252, 0.12) 100%);
+  --glass-rim: rgba(224, 202, 255, 0.30);
+  --glass-rim-top: rgba(248, 240, 255, 0.46);
+  --glass-inner-glow: rgba(168, 85, 247, 0.15);
+  --line: rgba(216, 180, 254, 0.24);
+  --line-strong: rgba(216, 180, 254, 0.52);
+  --txt: #f7f2ff;
+  --mut: #d4c2f0;
+  --a: #d8b4fe;
+  --b: #7dd3fc;
+  --c: #f3d98b;
+  --w: #fde047;
+  --d: #fda4af;
+  --ok: #a7f3d0;
+  --btn-txt: #1b0b33;
+  --gold: #ffe494;
+  --gold-line: rgba(238, 196, 84, 0.58);
+  --glow-a: rgba(192, 132, 252, 0.20);
+  --glow-b: rgba(234, 192, 78, 0.14);
+  --grid-line: rgba(233, 213, 255, 0.04);
+  --topbar-bg: rgba(18, 8, 35, 0.72);
+  --drawer-bg: linear-gradient(175deg, rgba(31, 15, 58, 0.90) 0%, rgba(17, 8, 33, 0.94) 100%);
+  --modal-bg: linear-gradient(165deg, rgba(34, 16, 63, 0.92) 0%, rgba(18, 9, 34, 0.95) 100%);
+  --quote-bg: rgba(168, 85, 247, 0.18);
+  --quote-line: rgba(238, 196, 84, 0.38);
+  --quote-txt: #f7f2ff;
+  --danger-bg: rgba(251, 113, 133, 0.20);
+  --danger-txt: #ffd6de;
+  --shadow-card: 0 20px 44px -18px rgba(6, 2, 16, 0.74);
+}
+
+html[data-skin="opala"] {
+  --bg: #081a21;
+  --bg2: #051117;
+  /* Iridescência furta-cor de Opala (turquesa + pérola + lavanda + quartzo-rosé) */
+  --gem-backdrop:
+    radial-gradient(ellipse 62% 52% at 15% 18%, rgba(45, 212, 191, 0.40), transparent 64%),
+    radial-gradient(ellipse 56% 48% at 86% 18%, rgba(196, 181, 253, 0.34), transparent 60%),
+    radial-gradient(ellipse 58% 52% at 80% 84%, rgba(251, 113, 133, 0.26), transparent 62%),
+    radial-gradient(ellipse 58% 48% at 20% 82%, rgba(103, 232, 249, 0.34), transparent 62%),
+    conic-gradient(from 165deg at 50% 50%, rgba(45, 212, 191, 0.16), rgba(240, 249, 255, 0.14), rgba(196, 181, 253, 0.16), rgba(253, 164, 175, 0.12), rgba(45, 212, 191, 0.16)),
+    linear-gradient(155deg, #0a2029 0%, #0d1d2b 48%, #071b22 100%);
+  --surface: rgba(10, 26, 34, 0.58);
+  --surface-solid: #0d232e;
+  --surface-2: rgba(15, 38, 48, 0.48);
+  --input-bg: rgba(6, 17, 23, 0.72);
+  --glass-sheen: linear-gradient(135deg, rgba(236, 254, 255, 0.20) 0%, rgba(196, 181, 253, 0.06) 36%, transparent 56%, rgba(94, 234, 212, 0.12) 100%);
+  --glass-rim: rgba(186, 244, 244, 0.30);
+  --glass-rim-top: rgba(240, 253, 255, 0.48);
+  --glass-inner-glow: rgba(45, 212, 191, 0.14);
+  --line: rgba(165, 243, 252, 0.24);
+  --line-strong: rgba(103, 232, 249, 0.52);
+  --txt: #eefbff;
+  --mut: #bce0e8;
+  --a: #67e8f9;
+  --b: #5eead4;
+  --c: #c4b5fd;
+  --w: #fde047;
+  --d: #fda4af;
+  --ok: #99f6e4;
+  --btn-txt: #051d24;
+  --gold: #ffe494;
+  --gold-line: rgba(238, 196, 84, 0.58);
+  --glow-a: rgba(94, 234, 212, 0.20);
+  --glow-b: rgba(196, 181, 253, 0.16);
+  --grid-line: rgba(224, 252, 255, 0.04);
+  --topbar-bg: rgba(8, 22, 29, 0.72);
+  --drawer-bg: linear-gradient(175deg, rgba(13, 35, 45, 0.90) 0%, rgba(8, 22, 29, 0.94) 100%);
+  --modal-bg: linear-gradient(165deg, rgba(14, 38, 49, 0.92) 0%, rgba(8, 23, 30, 0.95) 100%);
+  --quote-bg: rgba(45, 212, 191, 0.14);
+  --quote-line: rgba(238, 196, 84, 0.38);
+  --quote-txt: #eefbff;
+  --danger-bg: rgba(251, 113, 133, 0.20);
+  --danger-txt: #ffd6de;
+  --shadow-card: 0 20px 44px -18px rgba(0, 10, 14, 0.74);
 }
 
 * { box-sizing: border-box; }
@@ -761,11 +822,11 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.72);
   flex-shrink: 0;
 }
-.skin-dot-original { background: linear-gradient(135deg, #59c8ff, #0b1423); }
-.skin-dot-petroleo { background: linear-gradient(135deg, #38bdf8, #081a24); }
-.skin-dot-lilas    { background: linear-gradient(135deg, #b794f4, #151024); }
-.skin-dot-acervo   { background: linear-gradient(135deg, #34d399, #081c16); }
-.skin-dot-claro    { background: linear-gradient(135deg, #ffffff, #9ec2d8); border-color: #0f4c75; }
+.skin-dot-original { background: conic-gradient(from 45deg, #f43f5e, #e0f2fe, #a855f7, #2dd4bf, #f43f5e); }
+.skin-dot-rubi     { background: linear-gradient(135deg, #fb7185, #881337); }
+.skin-dot-diamante { background: linear-gradient(135deg, #ffffff, #93c5fd); border-color: #0b4f7c; }
+.skin-dot-ametista { background: linear-gradient(135deg, #d8b4fe, #4c1d95); }
+.skin-dot-opala    { background: linear-gradient(135deg, #5eead4, #c4b5fd 52%, #fda4af); }
 
 .drawer-foot {
   padding: 12px 14px 14px;
@@ -1329,76 +1390,125 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v2.6 — RANHURAS DENSAS PRATEADAS, ÍCONES DOURADOS DESTACADOS & WCAG AAA
+   v2.7 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+          + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
 html[data-skin="original"],
-html[data-skin="petroleo"],
-html[data-skin="lilas"],
-html[data-skin="acervo"] {
+html[data-skin="rubi"],
+html[data-skin="ametista"],
+html[data-skin="opala"] {
   --groove-tex: url("./ranhuras-prata-dark.svg");
-  --silver-rim: rgba(214, 229, 245, 0.34);
-  --silver-rim-bright: rgba(240, 248, 255, 0.52);
-  --gold-chip-bg: linear-gradient(145deg, #253042 0%, #0d1420 56%, #1c2637 100%);
-  --gold-chip-border: #e5b443;
+  --silver-rim: rgba(226, 239, 255, 0.34);
+  --silver-rim-bright: rgba(255, 255, 255, 0.56);
+  --gold-chip-bg: linear-gradient(145deg, rgba(37, 48, 66, 0.92) 0%, rgba(13, 20, 32, 0.96) 56%, rgba(28, 38, 55, 0.92) 100%);
+  --gold-chip-border: #e8b944;
   --gold-ic: #ffe899;
 }
 
-html[data-skin="claro"] {
+html[data-skin="diamante"] {
   --groove-tex: url("./ranhuras-prata-light.svg");
-  --silver-rim: rgba(114, 138, 162, 0.42);
-  --silver-rim-bright: rgba(255, 255, 255, 0.90);
+  --silver-rim: rgba(114, 146, 178, 0.44);
+  --silver-rim-bright: rgba(255, 255, 255, 0.96);
   --gold-chip-bg: linear-gradient(145deg, #273447 0%, #111824 58%, #1e2a3b 100%);
-  --gold-chip-border: #cf9620;
+  --gold-chip-border: #c9921e;
   --gold-ic: #ffe899;
 }
 
-/* Fundo e superfícies revestidos com ranhuras densas prateadas */
+/* Fundo fixo em 2 camadas: refração de vidro lapidado + ranhuras prateadas e rabiscos dourados */
 body {
-  background-image:
-    var(--groove-tex),
-    radial-gradient(circle at 12% 8%, var(--glow-a), transparent 40%),
-    radial-gradient(circle at 88% 82%, var(--glow-b), transparent 42%),
-    linear-gradient(180deg, var(--bg2), var(--bg));
-  background-size: 220px 220px, auto, auto, auto;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-color: var(--bg);
+  background-image: none;
 }
 
-.topbar {
+.crystal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image: var(--gem-backdrop);
+  overflow: hidden;
+}
+
+.crystal-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image: var(--groove-tex);
-  background-size: 220px 220px;
-  border-bottom: 1.5px solid var(--silver-rim);
+  background-size: 320px 320px;
+  background-repeat: repeat;
+  opacity: 0.92;
+}
+
+/* Brilho diagonal especular de chapa de vidro translúcido */
+.crystal-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(122deg, rgba(255, 255, 255, 0.14) 0%, transparent 24%, rgba(255, 255, 255, 0.06) 44%, transparent 62%, rgba(255, 255, 255, 0.10) 100%);
+  opacity: 0.78;
+}
+
+/* Painéis e cartões com efeito autêntico de vidro translúcido (glassmorphism cristalino) */
+.topbar {
+  background-color: var(--topbar-bg);
+  background-image: var(--glass-sheen);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border-bottom: 1.25px solid var(--glass-rim);
 }
 
 .hero,
 .panel,
 .box,
 .app-footer {
-  background-image: var(--groove-tex);
-  background-size: 220px 220px;
-  border-color: var(--silver-rim);
+  background-color: var(--surface);
+  background-image: var(--glass-sheen), var(--groove-tex);
+  background-size: 100% 100%, 320px 320px;
+  background-blend-mode: normal;
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  border: 1.25px solid var(--glass-rim);
   box-shadow:
-    inset 0 1px 0 var(--silver-rim-bright),
-    inset 0 0 0 1px rgba(210, 226, 244, 0.08),
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 0 22px var(--glass-inner-glow),
     var(--shadow-card);
 }
 
 .hero {
   border: 1.5px solid var(--gold-line);
   box-shadow:
-    inset 0 0 0 1.5px var(--silver-rim),
-    inset 0 1px 0 var(--silver-rim-bright),
+    inset 0 0 0 1px var(--glass-rim),
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 0 28px var(--glass-inner-glow),
     var(--shadow-card);
 }
 
-.drawer-panel,
-.modal-card {
-  background-image: var(--groove-tex), var(--drawer-bg);
-  background-size: 220px 220px, auto;
+.mini,
+.item,
+.call {
+  background-color: var(--surface-2);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.drawer-panel {
+  background: var(--drawer-bg);
+  background-image: var(--glass-sheen), var(--groove-tex), var(--drawer-bg);
+  background-size: 100% 100%, 320px 320px, 100% 100%;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
 }
 
 .modal-card {
-  background-image: var(--groove-tex), var(--modal-bg);
+  background: var(--modal-bg);
+  background-image: var(--glass-sheen), var(--groove-tex), var(--modal-bg);
+  background-size: 100% 100%, 320px 320px, 100% 100%;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
 }
 
 /* Sprite SVG oculto */
@@ -1608,6 +1718,11 @@ html[data-easy-read="true"] .tiny {
   max-width: 70ch;
 }
 
+html[data-low-sensory="true"] .crystal-backdrop,
+html[data-contrast="high"] .crystal-backdrop {
+  display: none !important;
+}
+
 html[data-low-sensory="true"] body,
 html[data-low-sensory="true"] .topbar,
 html[data-low-sensory="true"] .hero,
@@ -1723,6 +1838,9 @@ html[data-contrast="high"] .ta {
 </style>
 </head>
 <body>
+
+<!-- CAMADA FIXA DE VIDRO CRISTALINO TRANSLÚCIDO (RUBI · DIAMANTE · AMETISTA · OPALA) + RANHURAS & RABISCOS DOURADOS -->
+<div class="crystal-backdrop" aria-hidden="true"></div>
 
 <!-- SPRITE DE ÍCONES VETORIAIS DOURADOS (ZERO DEPENDÊNCIA EXTERNA) -->
 <svg class="svg-sprite" aria-hidden="true">
@@ -1853,13 +1971,13 @@ html[data-contrast="high"] .ta {
       </div>
 
       <div class="drawer-box">
-        <p class="drawer-group-label" style="margin:0">Paleta de Cores (5 opções)</p>
+        <p class="drawer-group-label" style="margin:0">Vidro Translúcido (5 gemas)</p>
         <div class="skin-grid" role="group" aria-label="Escolher cor do layout">
-          <button class="choice-pill skin-choice" data-skin-choice="original" type="button" aria-pressed="true"><span class="skin-dot skin-dot-original"></span>Original</button>
-          <button class="choice-pill skin-choice" data-skin-choice="petroleo" type="button" aria-pressed="false"><span class="skin-dot skin-dot-petroleo"></span>Petróleo</button>
-          <button class="choice-pill skin-choice" data-skin-choice="lilas" type="button" aria-pressed="false"><span class="skin-dot skin-dot-lilas"></span>Lilás</button>
-          <button class="choice-pill skin-choice" data-skin-choice="acervo" type="button" aria-pressed="false"><span class="skin-dot skin-dot-acervo"></span>Acervo</button>
-          <button class="choice-pill skin-choice" data-skin-choice="claro" type="button" aria-pressed="false" style="grid-column:1 / -1"><span class="skin-dot skin-dot-claro"></span>Claro Editorial</button>
+          <button class="choice-pill skin-choice" data-skin-choice="original" type="button" aria-pressed="true" style="grid-column:1 / -1"><span class="skin-dot skin-dot-original"></span>Prisma (4 Gemas)</button>
+          <button class="choice-pill skin-choice" data-skin-choice="rubi" type="button" aria-pressed="false"><span class="skin-dot skin-dot-rubi"></span>Vidro Rubi</button>
+          <button class="choice-pill skin-choice" data-skin-choice="diamante" type="button" aria-pressed="false"><span class="skin-dot skin-dot-diamante"></span>Vidro Diamante</button>
+          <button class="choice-pill skin-choice" data-skin-choice="ametista" type="button" aria-pressed="false"><span class="skin-dot skin-dot-ametista"></span>Vidro Ametista</button>
+          <button class="choice-pill skin-choice" data-skin-choice="opala" type="button" aria-pressed="false"><span class="skin-dot skin-dot-opala"></span>Vidro Opala</button>
         </div>
       </div>
 
@@ -1891,7 +2009,7 @@ html[data-contrast="high"] .ta {
         <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg>
         <span>Apoiar o projeto (Pix)</span>
       </button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v2.6 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v2.7 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -1900,7 +2018,7 @@ html[data-contrast="high"] .ta {
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v2.6 · HUD Metálico</div>
+        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v2.7 · Vidro Cristalino</div>
         <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
         <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
       </div>
@@ -2199,14 +2317,14 @@ html[data-contrast="high"] .ta {
       </div>
       <div class="box">
         <div class="title"><h2>Aparência &amp; Opções de Layout</h2><span class="tiny">Salvo automaticamente</span></div>
-        <p class="small mut" style="margin-top:0">Escolha entre 5 paletas de cores (Original + 4 estilos) e 4 modos de organização da tela.</p>
+        <p class="small mut" style="margin-top:0">Escolha entre 5 estilos de vidro translúcido (Prisma 4 Gemas, Rubi, Diamante, Ametista e Opala) e 4 modos de layout.</p>
         <label>Paleta de cores</label>
         <div class="skin-grid" style="margin-bottom:14px">
-          <button class="choice-pill skin-choice" data-skin-choice="original" type="button" aria-pressed="true"><span class="skin-dot skin-dot-original"></span>Original</button>
-          <button class="choice-pill skin-choice" data-skin-choice="petroleo" type="button" aria-pressed="false"><span class="skin-dot skin-dot-petroleo"></span>Petróleo</button>
-          <button class="choice-pill skin-choice" data-skin-choice="lilas" type="button" aria-pressed="false"><span class="skin-dot skin-dot-lilas"></span>Lilás</button>
-          <button class="choice-pill skin-choice" data-skin-choice="acervo" type="button" aria-pressed="false"><span class="skin-dot skin-dot-acervo"></span>Acervo</button>
-          <button class="choice-pill skin-choice" data-skin-choice="claro" type="button" aria-pressed="false" style="grid-column:1 / -1"><span class="skin-dot skin-dot-claro"></span>Claro Editorial</button>
+          <button class="choice-pill skin-choice" data-skin-choice="original" type="button" aria-pressed="true" style="grid-column:1 / -1"><span class="skin-dot skin-dot-original"></span>Prisma (4 Gemas)</button>
+          <button class="choice-pill skin-choice" data-skin-choice="rubi" type="button" aria-pressed="false"><span class="skin-dot skin-dot-rubi"></span>Vidro Rubi</button>
+          <button class="choice-pill skin-choice" data-skin-choice="diamante" type="button" aria-pressed="false"><span class="skin-dot skin-dot-diamante"></span>Vidro Diamante</button>
+          <button class="choice-pill skin-choice" data-skin-choice="ametista" type="button" aria-pressed="false"><span class="skin-dot skin-dot-ametista"></span>Vidro Ametista</button>
+          <button class="choice-pill skin-choice" data-skin-choice="opala" type="button" aria-pressed="false"><span class="skin-dot skin-dot-opala"></span>Vidro Opala</button>
         </div>
         <label>Modo de layout</label>
         <div class="layout-grid">
@@ -2256,7 +2374,7 @@ html[data-contrast="high"] .ta {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v2.6 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v2.7 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
     <button id="btn-autor-footer" class="footer-link" type="button">Sobre Emerson Balbueno Teles</button>
@@ -2409,11 +2527,11 @@ html[data-contrast="high"] .ta {
 const K = { ag:'bef-ag', nt:'bef-nt', it:'bef-it', lk:'bef-lk', mu:'bef-mu', cf:'bef-cf', cr:'bef-cr', sm:'bef-sm', ds:'bef-ds', rs:'bef-rs', rc:'bef-rc', ab:'bef-ab', pf:'bef-pf', sb:'bef-sb' };
 const SECTION_LABELS = { inicio:'Início', formacao:'Formação', agenda:'Agenda', notas:'Notas', acervo:'Acervo', links:'Links', cdd:'CDD', pesquisa:'Pesquisa', perfil:'Perfil', mural:'Mural' };
 const SKIN_META = {
-  original: { label:'Original', tc:'#0b1423' },
-  petroleo: { label:'Petróleo', tc:'#081a24' },
-  lilas:    { label:'Lilás', tc:'#151024' },
-  acervo:   { label:'Acervo', tc:'#081c16' },
-  claro:    { label:'Claro Editorial', tc:'#e4edf3' }
+  original: { label:'Prisma (4 Gemas)', tc:'#0b1324' },
+  rubi:     { label:'Vidro Rubi', tc:'#1a0710' },
+  diamante: { label:'Vidro Diamante', tc:'#dce8f2' },
+  ametista: { label:'Vidro Ametista', tc:'#140926' },
+  opala:    { label:'Vidro Opala', tc:'#081a22' }
 };
 const LAYOUT_META = {
   hud: 'Dashboard HUD',
@@ -3039,7 +3157,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '2.6', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '2.7', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -3352,7 +3470,7 @@ init();
       instDiagList.replaceChildren();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
-        ['Service Worker offline (v2.6)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Service Worker offline (v2.7)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
         ['Prompt nativo de 1 toque', installed ? 'Já instalado' : (hasNative ? 'Disponível agora' : 'Use o menu do navegador'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {

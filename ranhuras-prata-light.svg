@@ -1,57 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" fill="none">
   <defs>
-    <linearGradient id="agL" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="silHL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#8FA6BD" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#F6FAFF" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="silCutL" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
-      <stop offset="50%" stop-color="#96ACC2" stop-opacity="0.58"/>
-      <stop offset="100%" stop-color="#F4F9FE" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#6F89A3" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.82"/>
     </linearGradient>
-    <linearGradient id="grL" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#4A6075" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#27394B" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#4A6075" stop-opacity="0.24"/>
+    <linearGradient id="goldScribbleL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8B93C"/>
+      <stop offset="50%" stop-color="#C28918"/>
+      <stop offset="100%" stop-color="#8A5B09"/>
     </linearGradient>
-    <linearGradient id="goldL" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F6D574"/>
-      <stop offset="55%" stop-color="#C8911E"/>
-      <stop offset="100%" stop-color="#8C5F0B"/>
+    <linearGradient id="facetLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <!-- Ranhuras horizontais densas em prata escovada clara -->
-  <g stroke="url(#agL)" stroke-width="1.2">
-    <line x1="0" y1="8" x2="220" y2="8"/>
-    <line x1="0" y1="20" x2="220" y2="20" stroke-opacity="0.72"/>
-    <line x1="0" y1="34" x2="220" y2="34"/>
-    <line x1="0" y1="48" x2="220" y2="48" stroke-opacity="0.68"/>
-    <line x1="0" y1="64" x2="220" y2="64"/>
-    <line x1="0" y1="78" x2="220" y2="78" stroke-opacity="0.75"/>
-    <line x1="0" y1="94" x2="220" y2="94"/>
-    <line x1="0" y1="110" x2="220" y2="110" stroke-opacity="0.7"/>
-    <line x1="0" y1="126" x2="220" y2="126"/>
-    <line x1="0" y1="142" x2="220" y2="142" stroke-opacity="0.75"/>
-    <line x1="0" y1="158" x2="220" y2="158"/>
-    <line x1="0" y1="174" x2="220" y2="174" stroke-opacity="0.72"/>
-    <line x1="0" y1="190" x2="220" y2="190"/>
-    <line x1="0" y1="206" x2="220" y2="206" stroke-opacity="0.7"/>
+
+  <!-- Facetas prismáticas de diamante -->
+  <polygon points="0,0 148,0 72,118 0,68" fill="url(#facetLight)"/>
+  <polygon points="184,126 320,64 320,218 212,246" fill="url(#facetLight)"/>
+  <polygon points="24,228 168,194 128,320 0,320" fill="url(#facetLight)"/>
+
+  <!-- Ranhuras densas prateadas claras -->
+  <g stroke="url(#silHL)" stroke-width="1.05">
+    <line x1="0" y1="10" x2="320" y2="10"/>
+    <line x1="0" y1="24" x2="320" y2="24" stroke-opacity="0.62"/>
+    <line x1="0" y1="38" x2="320" y2="38"/>
+    <line x1="0" y1="54" x2="320" y2="54" stroke-opacity="0.58"/>
+    <line x1="0" y1="70" x2="320" y2="70"/>
+    <line x1="0" y1="86" x2="320" y2="86" stroke-opacity="0.65"/>
+    <line x1="0" y1="102" x2="320" y2="102"/>
+    <line x1="0" y1="118" x2="320" y2="118" stroke-opacity="0.58"/>
+    <line x1="0" y1="134" x2="320" y2="134"/>
+    <line x1="0" y1="150" x2="320" y2="150" stroke-opacity="0.65"/>
+    <line x1="0" y1="168" x2="320" y2="168"/>
+    <line x1="0" y1="184" x2="320" y2="184" stroke-opacity="0.58"/>
+    <line x1="0" y1="200" x2="320" y2="200"/>
+    <line x1="0" y1="216" x2="320" y2="216" stroke-opacity="0.65"/>
+    <line x1="0" y1="234" x2="320" y2="234"/>
+    <line x1="0" y1="250" x2="320" y2="250" stroke-opacity="0.55"/>
+    <line x1="0" y1="268" x2="320" y2="268"/>
+    <line x1="0" y1="286" x2="320" y2="286" stroke-opacity="0.64"/>
+    <line x1="0" y1="304" x2="320" y2="304"/>
   </g>
-  <!-- Micro-ranhuras diagonais prateadas -->
-  <g stroke="#7D95AD" stroke-width="0.9" stroke-opacity="0.28">
-    <line x1="-20" y1="110" x2="110" y2="-20"/>
-    <line x1="-20" y1="220" x2="220" y2="-20"/>
-    <line x1="90" y1="240" x2="240" y2="90"/>
+
+  <!-- Cortes diagonais de cristal prateado -->
+  <g stroke="url(#silCutL)" stroke-width="1.1">
+    <line x1="-24" y1="142" x2="142" y2="-24"/>
+    <line x1="60" y1="344" x2="344" y2="60"/>
+    <line x1="-20" y1="312" x2="312" y2="-20" stroke-opacity="0.68"/>
+    <line x1="176" y1="344" x2="344" y2="176" stroke-opacity="0.62"/>
   </g>
-  <!-- Sulcos metálicos chanfrados em grafite-prata -->
-  <g stroke="url(#grL)" stroke-width="1.9" fill="none">
-    <path d="M0 36 H56 L74 18 H148 L166 36 H220"/>
-    <path d="M0 108 H38 L56 126 H134 L152 108 H220"/>
-    <path d="M0 178 H68 L86 160 H164 L182 178 H220"/>
+
+  <!-- Rabiscos dourados orgânicos (ouro fosco/metálico sobre diamante) -->
+  <g stroke="url(#goldScribbleL)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M12 52 C42 26, 78 66, 114 38 C134 22, 118 8, 106 24 C95 39, 138 64, 186 44 C226 28, 258 56, 308 32" stroke-width="1.4" stroke-opacity="0.68"/>
+    <path d="M22 57 C54 34, 84 68, 120 42 C152 20, 174 58, 214 40" stroke-width="0.72" stroke-opacity="0.44"/>
+
+    <path d="M24 166 C66 138, 102 184, 146 150 C172 130, 198 112, 184 142 C172 168, 216 178, 258 148 C280 132, 298 152, 314 138" stroke-width="1.5" stroke-opacity="0.72"/>
+    <path d="M40 174 C82 152, 116 186, 162 156 C202 130, 232 174, 286 146" stroke-width="0.7" stroke-opacity="0.42"/>
+
+    <path d="M6 268 C48 292, 86 238, 128 264 C156 282, 146 304, 134 288 C122 272, 172 246, 224 274 C258 292, 284 252, 316 266" stroke-width="1.35" stroke-opacity="0.66"/>
+    <path d="M66 284 C104 252, 152 294, 206 264" stroke-width="0.7" stroke-opacity="0.40"/>
+
+    <path d="M236 74 Q256 62 248 82 T276 78" stroke-width="1.1" stroke-opacity="0.58"/>
+    <path d="M52 104 Q72 92 66 112 T96 104" stroke-width="1.0" stroke-opacity="0.52"/>
+    <path d="M214 214 Q238 198 228 220 T262 212" stroke-width="1.1" stroke-opacity="0.56"/>
+    <path d="M148 94 C158 84, 168 102, 178 90" stroke-width="0.9" stroke-opacity="0.48"/>
+    <path d="M74 222 C86 210, 96 228, 108 214" stroke-width="0.9" stroke-opacity="0.50"/>
   </g>
-  <g stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.82" fill="none">
-    <path d="M0 38 H58 L76 20 H146 L164 38 H220"/>
-    <path d="M0 110 H36 L54 128 H136 L154 110 H220"/>
-    <path d="M0 180 H70 L88 162 H162 L180 180 H220"/>
+
+  <g fill="#B88014" fill-opacity="0.66">
+    <circle cx="114" cy="38" r="1.7"/>
+    <circle cx="184" cy="142" r="1.9"/>
+    <circle cx="258" cy="148" r="1.6"/>
+    <circle cx="128" cy="264" r="1.7"/>
+    <circle cx="248" cy="82" r="1.4"/>
   </g>
-  <!-- Nós dourados -->
-  <polygon points="74,18 78.5,22.5 74,27 69.5,22.5" fill="url(#goldL)" fill-opacity="0.78"/>
-  <polygon points="152,108 156.5,112.5 152,117 147.5,112.5" fill="url(#goldL)" fill-opacity="0.78"/>
-  <polygon points="86,160 90.5,164.5 86,169 81.5,164.5" fill="url(#goldL)" fill-opacity="0.72"/>
 </svg>
