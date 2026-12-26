@@ -74,7 +74,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v3.3';
+      var CURRENT_CACHE = 'biblioapp-pwa-v3.4';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -128,7 +128,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v3.3 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v3.4 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1392,7 +1392,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v3.3 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v3.4 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1830,7 +1830,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v3.3 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v3.4 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1987,7 +1987,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v3.3 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v3.4 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2195,7 +2195,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v3.3 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v3.4 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2312,7 +2312,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v3.3 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v3.4 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2346,6 +2346,85 @@ html[data-contrast="high"] .drawer-guide-btn {
 }
 html[data-contrast="high"] .auth-chip-btn,
 html[data-contrast="high"] .profile-author-trigger {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+
+/* =====================================================================
+   v3.4 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   ===================================================================== */
+.inst-device-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.inst-qr-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.25px solid var(--gold-line);
+  background: var(--surface-2);
+}
+
+.inst-qr-frame {
+  padding: 6px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid var(--gold-line);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.inst-qr-info {
+  flex: 1;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inst-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inst-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--input-bg);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+.inst-action-link:hover {
+  border-color: var(--gold-line);
+  transform: translateY(-1px);
+}
+.inst-action-link.is-wa {
+  border-color: rgba(52, 211, 153, 0.55);
+  color: var(--ok);
+}
+
+html[data-contrast="high"] .inst-qr-card,
+html[data-contrast="high"] .inst-action-link {
   background: #000000 !important;
   color: #ffffff !important;
   border: 2px solid #ffe600 !important;
@@ -2554,7 +2633,7 @@ html[data-contrast="high"] .profile-author-trigger {
         <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg>
         <span>Apoiar o projeto (Pix)</span>
       </button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.3 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.4 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -2563,7 +2642,7 @@ html[data-contrast="high"] .profile-author-trigger {
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.3 · Vidro Cristalino</div>
+        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.4 · Vidro Cristalino</div>
         <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
         <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
       </div>
@@ -3120,7 +3199,7 @@ html[data-contrast="high"] .profile-author-trigger {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.3 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.4 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -3240,12 +3319,12 @@ html[data-contrast="high"] .profile-author-trigger {
   </div>
 </div>
 
-<!-- MODAL INSTALAR BIBLIOAPP (DIAGNÓSTICO PWA + INSTALAÇÃO NATIVA + GUIA POR APARELHO) -->
+<!-- MODAL INSTALAR BIBLIOAPP (CELULAR ANDROID / IPHONE / PC + QR CODE + 1 TOQUE) -->
 <div id="modal-instalar" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inst-modal-title" hidden>
-  <div class="modal-card">
+  <div class="modal-card" style="width:min(100%, 580px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Aplicativo Instalável · PWA Offline-First</p>
+        <p class="modal-eyebrow">Aplicativo Instalável · Celular &amp; PC</p>
         <h2 id="inst-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-download"></use></svg></span>Instalar BiblioAPP</h2>
       </div>
       <button id="btn-close-instalar" class="modal-close" type="button" aria-label="Fechar janela de instalação">Fechar</button>
@@ -3253,15 +3332,36 @@ html[data-contrast="high"] .profile-author-trigger {
 
     <p id="inst-modal-lead" class="small" style="margin:0"></p>
 
-    <ul id="inst-diag-list" class="diag-list"></ul>
+    <div class="inst-action-row">
+      <button id="btn-inst-native-now" class="btn" type="button" style="display:inline-flex;align-items:center;gap:6px"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"></use></svg><span id="btn-inst-native-label">Instalar agora neste aparelho</span></button>
+      <a id="btn-inst-whatsapp" class="inst-action-link is-wa" href="https://wa.me/?text=BiblioAPP%20(instalar%20no%20celular)%3A%20https%3A%2F%2Femersonbalbueno.github.io%2Fbiblioemerson-app%2F" target="_blank" rel="noopener noreferrer">Enviar link p/ WhatsApp</a>
+      <button id="btn-inst-copy-url" class="inst-action-link" type="button"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"></use></svg>Copiar link</button>
+      <button id="btn-inst-share" class="inst-action-link" type="button" hidden>Compartilhar</button>
+    </div>
+
+    <div class="inst-device-tabs" role="tablist" aria-label="Escolher aparelho para instalar">
+      <button class="choice-pill inst-tab-btn active" data-inst-tab="android" type="button" role="tab" aria-selected="true">Celular Android</button>
+      <button class="choice-pill inst-tab-btn" data-inst-tab="ios" type="button" role="tab" aria-selected="false">iPhone / iPad</button>
+      <button class="choice-pill inst-tab-btn" data-inst-tab="pc" type="button" role="tab" aria-selected="false">Computador (PC)</button>
+    </div>
+
+    <div id="inst-qr-section" class="inst-qr-card">
+      <div class="inst-qr-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" width="136" height="136" role="img" aria-label="QR Code para abrir o BiblioAPP no celular"><rect width="39" height="39" rx="2" fill="#FFFFFF"/><path d="M3 3h7v1h-7zM14 3h3v1h-3zM19 3h6v1h-6zM26 3h1v1h-1zM29 3h7v1h-7zM3 4h1v1h-1zM9 4h1v1h-1zM12 4h3v1h-3zM16 4h5v1h-5zM23 4h1v1h-1zM29 4h1v1h-1zM35 4h1v1h-1zM3 5h1v1h-1zM5 5h3v1h-3zM9 5h1v1h-1zM11 5h1v1h-1zM15 5h2v1h-2zM18 5h4v1h-4zM23 5h5v1h-5zM29 5h1v1h-1zM31 5h3v1h-3zM35 5h1v1h-1zM3 6h1v1h-1zM5 6h3v1h-3zM9 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h3v1h-3zM25 6h1v1h-1zM29 6h1v1h-1zM31 6h3v1h-3zM35 6h1v1h-1zM3 7h1v1h-1zM5 7h3v1h-3zM9 7h1v1h-1zM11 7h4v1h-4zM18 7h1v1h-1zM20 7h2v1h-2zM26 7h1v1h-1zM29 7h1v1h-1zM31 7h3v1h-3zM35 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM11 8h2v1h-2zM16 8h1v1h-1zM18 8h3v1h-3zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM29 8h1v1h-1zM35 8h1v1h-1zM3 9h7v1h-7zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM29 9h7v1h-7zM11 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM21 10h7v1h-7zM3 11h1v1h-1zM5 11h5v1h-5zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h3v1h-3zM22 11h1v1h-1zM25 11h1v1h-1zM29 11h5v1h-5zM4 12h1v1h-1zM6 12h2v1h-2zM11 12h2v1h-2zM14 12h1v1h-1zM19 12h1v1h-1zM21 12h3v1h-3zM26 12h1v1h-1zM29 12h2v1h-2zM32 12h2v1h-2zM35 12h1v1h-1zM3 13h2v1h-2zM9 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM3 14h2v1h-2zM6 14h3v1h-3zM12 14h4v1h-4zM17 14h2v1h-2zM23 14h6v1h-6zM31 14h5v1h-5zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h4v1h-4zM13 15h2v1h-2zM21 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM30 15h3v1h-3zM34 15h2v1h-2zM4 16h3v1h-3zM10 16h2v1h-2zM14 16h1v1h-1zM17 16h4v1h-4zM22 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM34 16h2v1h-2zM3 17h4v1h-4zM9 17h4v1h-4zM17 17h1v1h-1zM20 17h1v1h-1zM25 17h1v1h-1zM28 17h3v1h-3zM32 17h1v1h-1zM34 17h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM10 18h2v1h-2zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM24 18h1v1h-1zM28 18h2v1h-2zM31 18h3v1h-3zM4 19h1v1h-1zM7 19h5v1h-5zM13 19h5v1h-5zM20 19h2v1h-2zM23 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM30 19h2v1h-2zM35 19h1v1h-1zM4 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM19 20h5v1h-5zM26 20h1v1h-1zM29 20h2v1h-2zM32 20h2v1h-2zM35 20h1v1h-1zM5 21h6v1h-6zM14 21h3v1h-3zM18 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM28 21h4v1h-4zM33 21h2v1h-2zM5 22h1v1h-1zM8 22h1v1h-1zM13 22h4v1h-4zM18 22h5v1h-5zM24 22h1v1h-1zM28 22h7v1h-7zM3 23h2v1h-2zM6 23h1v1h-1zM8 23h3v1h-3zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM23 23h1v1h-1zM27 23h2v1h-2zM30 23h3v1h-3zM35 23h1v1h-1zM3 24h3v1h-3zM7 24h1v1h-1zM11 24h1v1h-1zM13 24h6v1h-6zM20 24h5v1h-5zM26 24h1v1h-1zM29 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM3 25h1v1h-1zM5 25h2v1h-2zM9 25h2v1h-2zM12 25h1v1h-1zM15 25h2v1h-2zM18 25h3v1h-3zM28 25h1v1h-1zM30 25h2v1h-2zM34 25h1v1h-1zM3 26h1v1h-1zM5 26h2v1h-2zM11 26h1v1h-1zM17 26h2v1h-2zM21 26h1v1h-1zM24 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM32 26h2v1h-2zM3 27h1v1h-1zM5 27h1v1h-1zM9 27h2v1h-2zM12 27h1v1h-1zM18 27h3v1h-3zM25 27h7v1h-7zM34 27h1v1h-1zM11 28h1v1h-1zM14 28h2v1h-2zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h3v1h-3zM27 28h1v1h-1zM31 28h1v1h-1zM33 28h1v1h-1zM35 28h1v1h-1zM3 29h7v1h-7zM15 29h1v1h-1zM17 29h3v1h-3zM21 29h1v1h-1zM24 29h4v1h-4zM29 29h1v1h-1zM31 29h1v1h-1zM33 29h2v1h-2zM3 30h1v1h-1zM9 30h1v1h-1zM11 30h2v1h-2zM15 30h2v1h-2zM18 30h1v1h-1zM23 30h5v1h-5zM31 30h3v1h-3zM35 30h1v1h-1zM3 31h1v1h-1zM5 31h3v1h-3zM9 31h1v1h-1zM11 31h6v1h-6zM21 31h3v1h-3zM25 31h1v1h-1zM27 31h6v1h-6zM34 31h2v1h-2zM3 32h1v1h-1zM5 32h3v1h-3zM9 32h1v1h-1zM11 32h2v1h-2zM14 32h2v1h-2zM17 32h3v1h-3zM22 32h3v1h-3zM26 32h3v1h-3zM31 32h1v1h-1zM34 32h2v1h-2zM3 33h1v1h-1zM5 33h3v1h-3zM9 33h1v1h-1zM11 33h4v1h-4zM16 33h1v1h-1zM20 33h1v1h-1zM23 33h2v1h-2zM26 33h1v1h-1zM29 33h2v1h-2zM32 33h2v1h-2zM3 34h1v1h-1zM9 34h1v1h-1zM12 34h2v1h-2zM17 34h1v1h-1zM19 34h1v1h-1zM24 34h2v1h-2zM28 34h1v1h-1zM31 34h3v1h-3zM3 35h7v1h-7zM11 35h2v1h-2zM14 35h1v1h-1zM20 35h1v1h-1zM25 35h4v1h-4zM30 35h1v1h-1zM34 35h1v1h-1z" fill="#0B1423"/></svg></div>
+      <div class="inst-qr-info">
+        <strong style="font-size:0.9rem">Abrir direto no celular (QR Code)</strong>
+        <p class="tiny" style="margin:0">Aponte a câmera do celular para este QR Code ou clique em <strong>Enviar link p/ WhatsApp</strong> acima para abrir no <strong>Google Chrome</strong> do celular e instalar como aplicativo.</p>
+        <code id="inst-url-code" class="pix-key-code" style="font-size:0.74rem;padding:6px 8px">https://emersonbalbueno.github.io/biblioemerson-app/</code>
+      </div>
+    </div>
 
     <div id="inst-steps-box" class="modal-box">
-      <p id="inst-steps-title" class="modal-eyebrow" style="margin:0">Como instalar neste aparelho</p>
+      <p id="inst-steps-title" class="modal-eyebrow" style="margin:0">Como instalar</p>
       <ol id="inst-steps-list" class="install-steps"></ol>
     </div>
 
-    <div style="display:flex;flex-wrap:wrap;gap:8px">
-      <button id="btn-inst-native-now" class="btn" type="button" hidden style="display:inline-flex;align-items:center;gap:6px"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"></use></svg>Instalar agora</button>
+    <ul id="inst-diag-list" class="diag-list"></ul>
+
+    <div class="inst-action-row">
       <button id="btn-inst-refresh-sw" class="ghost" type="button">Atualizar cache offline</button>
     </div>
   </div>
@@ -3315,7 +3415,7 @@ html[data-contrast="high"] .profile-author-trigger {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.3</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.4</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -4395,7 +4495,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.3', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.4', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -5226,7 +5326,7 @@ init();
   applyA11y(false);
 
   /* =====================================================================
-     2. MOTOR DE INSTALAÇÃO PWA ROBUSTO (1 TOQUE NATIVO + MODAL INTELIGENTE)
+     2. MOTOR DE INSTALAÇÃO PWA ROBUSTO (ANDROID / IPHONE / PC + QR + WHATSAPP)
      ===================================================================== */
   const installBtns = [
     document.getElementById('install-app-btn'),
@@ -5239,8 +5339,18 @@ init();
   const instDiagList = document.getElementById('inst-diag-list');
   const instStepsTitle = document.getElementById('inst-steps-title');
   const instStepsList = document.getElementById('inst-steps-list');
+  const instQrSection = document.getElementById('inst-qr-section');
+  const instUrlCode = document.getElementById('inst-url-code');
   const btnInstNativeNow = document.getElementById('btn-inst-native-now');
+  const btnInstNativeLabel = document.getElementById('btn-inst-native-label');
+  const btnInstWhatsapp = document.getElementById('btn-inst-whatsapp');
+  const btnInstCopyUrl = document.getElementById('btn-inst-copy-url');
+  const btnInstShare = document.getElementById('btn-inst-share');
   let instOpener = null;
+  let activeInstTab = 'android';
+
+  const PUBLISHED_URL = 'https://emersonbalbueno.github.io/biblioemerson-app/';
+  const getShareUrl = () => (location.protocol === 'https:' ? location.origin + location.pathname : PUBLISHED_URL);
 
   const isStandalone = () =>
     Boolean(window.__biblioInstalled) ||
@@ -5271,19 +5381,86 @@ init();
     const hasNative = Boolean(window.__biblioInstallPrompt);
     const topBtn = document.getElementById('install-top-btn');
     if (topBtn) topBtn.hidden = installed;
-    if (btnInstNativeNow) {
-      btnInstNativeNow.hidden = installed || !hasNative;
-      btnInstNativeNow.style.display = (installed || !hasNative) ? 'none' : 'inline-flex';
+    if (btnInstNativeNow && btnInstNativeLabel) {
+      if (installed) {
+        btnInstNativeLabel.textContent = 'Já instalado neste aparelho';
+      } else if (hasNative) {
+        btnInstNativeLabel.textContent = 'Instalar agora (1 toque)';
+      } else {
+        btnInstNativeLabel.textContent = 'Como instalar neste aparelho';
+      }
     }
+    if (btnInstShare) btnInstShare.hidden = typeof navigator.share !== 'function';
+
+    const shareUrl = getShareUrl();
+    if (instUrlCode) instUrlCode.textContent = shareUrl;
+    if (btnInstWhatsapp) {
+      btnInstWhatsapp.href = 'https://wa.me/?text=' + encodeURIComponent('Abrir e instalar o BiblioAPP no celular (use o Google Chrome): ' + shareUrl);
+    }
+
     if (installed) {
       setInstallMessage('BiblioAPP já está instalado e rodando em modo aplicativo (offline ativo).');
     } else if (hasNative) {
       setInstallMessage('Instalação direta pronta! Toque em “Instalar BiblioAPP” para instalar em 1 toque.');
     } else if (!isHttpsOrLocal()) {
-      setInstallMessage('Abra o BiblioAPP pelo link HTTPS publicado (GitHub Pages) para habilitar a instalação.');
+      setInstallMessage('Abra o BiblioAPP pelo link HTTPS publicado para habilitar a instalação no celular ou PC.');
     } else {
-      setInstallMessage('Pronto para instalar e usar offline. Toque em “Instalar BiblioAPP” para iniciar.');
+      setInstallMessage('Pronto para instalar no celular (Android/iPhone) ou PC. Clique em “Instalar BiblioAPP”.');
     }
+  }
+
+  function renderInstallStepsForTab(tab) {
+    activeInstTab = tab;
+    document.querySelectorAll('.inst-tab-btn').forEach((b) => {
+      const on = b.dataset.instTab === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    const plat = detectPlatform();
+    const hasNative = Boolean(window.__biblioInstallPrompt);
+    const installed = isStandalone();
+    if (instQrSection) {
+      instQrSection.hidden = (tab === 'pc') || (plat.isAndroid && tab === 'android') || (plat.isIOS && tab === 'ios');
+    }
+
+    if (instStepsList) instStepsList.replaceChildren();
+    const steps = [];
+
+    if (tab === 'android') {
+      if (instStepsTitle) instStepsTitle.textContent = 'Instalar no Celular Android (Google Chrome)';
+      if (plat.isInApp) {
+        steps.push('Você abriu o link dentro do WhatsApp/Instagram. Toque no menu ⋮ no topo e escolha “Abrir no Chrome”.');
+      } else if (!plat.isAndroid) {
+        steps.push('Escaneie o QR Code acima com a câmera do celular ou clique em “Enviar link p/ WhatsApp” para abrir no celular.');
+      }
+      steps.push('Abra o link no Google Chrome do Android (se ainda tiver o antigo BiblioEmerson instalado, desinstale o atalho antigo antes).');
+      steps.push(hasNative && plat.isAndroid
+        ? 'Toque no botão “Instalar agora (1 toque)” acima e confirme em “Instalar”.'
+        : 'Toque em “Instalar” dentro do BiblioAPP ou abra os três pontinhos (⋮) do Chrome → “Instalar aplicativo” (ou “Adicionar à tela inicial”) → “Instalar”.');
+    } else if (tab === 'ios') {
+      if (instStepsTitle) instStepsTitle.textContent = 'Instalar no iPhone / iPad (Safari)';
+      if (!plat.isIOS) {
+        steps.push('Escaneie o QR Code acima ou envie o link para o iPhone e abra no navegador Safari.');
+      }
+      steps.push('Toque no botão Compartilhar (quadrado com seta para cima) na barra inferior do Safari.');
+      steps.push('Role as opções, toque em “Adicionar à Tela de Início” e confirme em “Adicionar”.');
+    } else {
+      if (instStepsTitle) instStepsTitle.textContent = plat.isFirefox ? 'Computador (use Chrome ou Edge)' : 'Instalar no Computador (Chrome / Edge)';
+      if (installed) {
+        steps.push('O BiblioAPP já está instalado neste computador.');
+      } else if (plat.isFirefox) {
+        steps.push('O Firefox para computador não instala PWAs nativamente. Abra o link do BiblioAPP no Google Chrome ou Microsoft Edge.');
+      } else {
+        steps.push('Se você já tinha a versão antiga BiblioEmerson instalada neste PC, o Chrome pode não mostrar o ícone de novo — abra o menu ⋮ → “Transmitir, salvar e compartilhar” → “Instalar página como app” (ou desinstale o atalho antigo primeiro).');
+        steps.push('Quando disponível, o ícone de instalação também aparece no canto direito da barra de endereço do Chrome/Edge.');
+      }
+    }
+
+    steps.forEach((txt) => {
+      const li = document.createElement('li');
+      li.textContent = txt;
+      instStepsList.appendChild(li);
+    });
   }
 
   async function renderInstallModal(opener) {
@@ -5294,11 +5471,36 @@ init();
     const secure = isHttpsOrLocal();
     const plat = detectPlatform();
 
+    if (instLead) {
+      if (installed) {
+        instLead.textContent = 'O BiblioAPP já está instalado neste aparelho. Use o QR Code ou WhatsApp abaixo se quiser instalar também no seu celular.';
+      } else if (hasNative) {
+        instLead.textContent = 'Instalação direta liberada! Clique em “Instalar agora (1 toque)” ou use as opções abaixo para levar ao celular.';
+      } else if (plat.isAndroid || plat.isIOS) {
+        instLead.textContent = 'Siga os 2 passos rápidos abaixo para fixar o BiblioAPP na tela inicial do seu celular com ícone e modo offline.';
+      } else {
+        instLead.textContent = 'Para instalar no celular, escaneie o QR Code ou envie o link para o WhatsApp com os botões abaixo. Para instalar no PC, selecione a aba “Computador (PC)”.';
+      }
+    }
+
+    const defaultTab = plat.isIOS ? 'ios' : 'android';
+    renderInstallStepsForTab(defaultTab);
+
     let swActive = false;
-    if ('serviceWorker' in navigator && secure) {
+    let manifestOk = false;
+    if (secure) {
+      if ('serviceWorker' in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration('./');
+          swActive = Boolean(reg && (reg.active || reg.waiting || reg.installing));
+        } catch {}
+      }
       try {
-        const reg = await navigator.serviceWorker.getRegistration('./');
-        swActive = Boolean(reg && (reg.active || reg.waiting || reg.installing));
+        const res = await fetch('./manifest.webmanifest', { cache: 'no-cache' });
+        if (res && res.ok) {
+          const mj = await res.json();
+          manifestOk = Boolean(mj && mj.name && Array.isArray(mj.icons) && mj.icons.length > 0);
+        }
       } catch {}
     }
 
@@ -5306,8 +5508,9 @@ init();
       instDiagList.replaceChildren();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
-        ['Service Worker offline (v3.3)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
-        ['Prompt nativo de 1 toque', installed ? 'Já instalado' : (hasNative ? 'Disponível agora' : 'Use o menu do navegador'), installed || hasNative]
+        ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Verifique upload' : 'Inativo'), manifestOk],
+        ['Service Worker offline (v3.4)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
         const li = document.createElement('li');
@@ -5322,56 +5525,6 @@ init();
         instDiagList.appendChild(li);
       });
     }
-
-    if (instStepsList) instStepsList.replaceChildren();
-    const steps = [];
-    if (installed) {
-      if (instLead) instLead.textContent = 'O BiblioAPP já está instalado neste aparelho e funcionando em modo aplicativo independente.';
-      if (instStepsTitle) instStepsTitle.textContent = 'Status do aplicativo';
-      steps.push('Abra o BiblioAPP diretamente pelo ícone na tela inicial do celular ou área de trabalho.');
-      steps.push('Para buscar uma nova versão publicada, use o botão “Atualizar cache offline” abaixo.');
-    } else if (!secure) {
-      if (instLead) instLead.textContent = 'Arquivos abertos diretamente da pasta local (file://) não permitem instalação PWA pelos navegadores.';
-      if (instStepsTitle) instStepsTitle.textContent = 'Como habilitar a instalação';
-      steps.push('Publique os arquivos no GitHub Pages (https://emersonbalbueno.github.io/biblioemerson-app/).');
-      steps.push('Abra o link HTTPS no Chrome ou Edge e toque em “Instalar BiblioAPP”.');
-    } else if (plat.isInApp) {
-      if (instLead) instLead.textContent = 'Você está usando um navegador interno (ex.: WhatsApp/Instagram), que bloqueia a instalação de aplicativos PWA.';
-      if (instStepsTitle) instStepsTitle.textContent = 'Como instalar em 2 passos';
-      steps.push('Toque no menu ⋮ (ou ícone de compartilhar) e escolha “Abrir no Chrome” ou “Abrir no Safari”.');
-      steps.push('No navegador principal, toque no botão “Instalar BiblioAPP”.');
-    } else if (plat.isIOS) {
-      if (instLead) instLead.textContent = 'No iPhone e iPad (Safari), a instalação do BiblioAPP é feita pelo botão Compartilhar:';
-      if (instStepsTitle) instStepsTitle.textContent = 'Instalar no iPhone / iPad (Safari)';
-      steps.push('Toque no ícone de Compartilhar (quadrado com seta para cima) na barra inferior do Safari.');
-      steps.push('Role as opções e toque em “Adicionar à Tela de Início”.');
-      steps.push('Confirme em “Adicionar” no canto superior direito.');
-    } else if (plat.isAndroid) {
-      if (instLead) instLead.textContent = hasNative
-        ? 'O seu navegador liberou a instalação direta em 1 toque! Clique em “Instalar agora” abaixo.'
-        : 'O navegador ainda não exibiu o aviso automático (isso ocorre se você já fechou o aviso antes ou se o app já estiver instalado). Instale manualmente em 2 toques:';
-      if (instStepsTitle) instStepsTitle.textContent = 'Instalar no Android (Chrome / Edge)';
-      steps.push('Toque nos três pontinhos (⋮) no canto superior direito do Chrome.');
-      steps.push('Toque em “Instalar aplicativo” ou “Adicionar à tela inicial” e confirme em “Instalar”.');
-    } else {
-      if (instLead) instLead.textContent = hasNative
-        ? 'Instalação direta liberada! Clique em “Instalar agora” abaixo para fixar o BiblioAPP no computador.'
-        : 'No computador (Chrome ou Edge), você pode instalar o BiblioAPP direto pela barra de endereço:';
-      if (instStepsTitle) instStepsTitle.textContent = plat.isFirefox ? 'Firefox (Computador)' : 'Instalar no PC (Chrome / Edge)';
-      if (plat.isFirefox) {
-        steps.push('O Firefox para computador não oferece instalação PWA nativa por padrão.');
-        steps.push('Para instalar como aplicativo independente com janela própria, abra o link do BiblioAPP no Google Chrome ou Microsoft Edge.');
-      } else {
-        steps.push('Olhe no canto direito da barra de endereço e clique no ícone de monitor com seta para baixo (Instalar BiblioAPP).');
-        steps.push('Ou abra o menu ⋮ do navegador → “Transmitir, salvar e compartilhar” → “Instalar BiblioAPP”.');
-      }
-    }
-
-    steps.forEach((txt) => {
-      const li = document.createElement('li');
-      li.textContent = txt;
-      instStepsList.appendChild(li);
-    });
 
     syncInstallButtons();
     if (instModal) instModal.hidden = false;
@@ -5410,12 +5563,7 @@ init();
   }
 
   async function handleInstallClick(ev) {
-    if (isStandalone()) {
-      toast('O BiblioAPP já está instalado neste aparelho.');
-      renderInstallModal(ev.currentTarget);
-      return;
-    }
-    if (window.__biblioInstallPrompt) {
+    if (!isStandalone() && window.__biblioInstallPrompt) {
       const ok = await runNativeInstall();
       if (ok) return;
     }
@@ -5423,7 +5571,51 @@ init();
   }
 
   installBtns.forEach((btn) => btn.addEventListener('click', handleInstallClick));
-  btnInstNativeNow?.addEventListener('click', runNativeInstall);
+
+  btnInstNativeNow?.addEventListener('click', async () => {
+    if (isStandalone()) {
+      toast('O BiblioAPP já está instalado neste aparelho!');
+      return;
+    }
+    if (window.__biblioInstallPrompt) {
+      const ok = await runNativeInstall();
+      if (ok) return;
+    }
+    const plat = detectPlatform();
+    renderInstallStepsForTab(plat.isIOS ? 'ios' : (plat.isAndroid ? 'android' : 'pc'));
+    toast('Neste navegador, use o menu ⋮ → Instalar aplicativo (veja o passo a passo abaixo).');
+  });
+
+  btnInstCopyUrl?.addEventListener('click', async () => {
+    const url = getShareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('Link do BiblioAPP copiado! Cole no Chrome do celular para instalar.');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('Link do BiblioAPP copiado!'); } catch { toast('Copie o link exibido na caixa.'); }
+      ta.remove();
+    }
+  });
+
+  btnInstShare?.addEventListener('click', async () => {
+    if (typeof navigator.share !== 'function') return;
+    try {
+      await navigator.share({
+        title: 'BiblioAPP — Biblioteconomia, Estudo e Pesquisa',
+        text: 'Abra no navegador e instale o BiblioAPP no celular:',
+        url: getShareUrl()
+      });
+    } catch {}
+  });
+
+  document.querySelectorAll('.inst-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => renderInstallStepsForTab(btn.dataset.instTab));
+  });
+
   document.getElementById('btn-close-instalar')?.addEventListener('click', closeInstallModal);
   instModal?.addEventListener('click', (e) => { if (e.target === instModal) closeInstallModal(); });
 
@@ -5436,8 +5628,13 @@ init();
       const reg = await navigator.serviceWorker.getRegistration('./');
       if (reg) {
         await reg.update();
-        if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-        toast('Verificação de atualização concluída! Recarregue se houver nova versão.');
+        if (reg.waiting) {
+          reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          toast('Nova versão pronta! Recarregando...');
+          setTimeout(() => location.reload(), 600);
+          return;
+        }
+        toast('Cache offline atualizado e validado!');
       } else {
         await navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' });
         toast('Service Worker offline registrado!');
@@ -5605,7 +5802,7 @@ async function pushToCloud(manual) {
     const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
     await setDoc(ref, {
       appId: 'biblioapp',
-      version: '3.3',
+      version: '3.4',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
