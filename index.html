@@ -74,7 +74,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v3.5';
+      var CURRENT_CACHE = 'biblioapp-pwa-v3.6';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -128,7 +128,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v3.5 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v3.6 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1392,7 +1392,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v3.5 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v3.6 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1830,7 +1830,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v3.5 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v3.6 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1987,7 +1987,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v3.5 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v3.6 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2195,7 +2195,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v3.5 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v3.6 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2312,7 +2312,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v3.5 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v3.6 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2353,7 +2353,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v3.5 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v3.6 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2432,7 +2432,7 @@ html[data-contrast="high"] .inst-action-link {
 
 
 /* =====================================================================
-   v3.5 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   v3.6 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
    ===================================================================== */
 html, body {
   width: 100%;
@@ -2614,7 +2614,8 @@ body.overlay-open {
     flex-shrink: 0;
   }
 
-  /* Move Pomodoro, Instalar e Sair para dentro do ☰ Menu no mobile para a faixa superior caber sem sobra */
+  /* Move Busca Global, Pomodoro, Instalar e Sair para dentro do ☰ Menu no mobile para ZERO sobreposição */
+  #btn-gsearch-topo,
   #btn-pomo-topo,
   #install-top-btn,
   #google-logout-btn {
@@ -2716,6 +2717,79 @@ body.overlay-open {
 @media (max-width: 360px) {
   .brand-logo {
     display: none;
+  }
+}
+
+
+/* =====================================================================
+   v3.6 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
+   ===================================================================== */
+html, body {
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
+
+html.overlay-open,
+body.overlay-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.topbar {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.hamburger-btn {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.drawer-backdrop,
+.modal-backdrop {
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.drawer-scroll,
+.modal-card,
+.gsearch-results {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timetable-wrap {
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+@media (max-width: 760px) {
+  .topbar-inner {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .brand-logo {
+    display: none;
+  }
+  .modal-backdrop {
+    padding: 10px;
+    align-items: center;
+  }
+  .modal-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 88dvh;
+    padding: 16px 14px;
+    border-radius: 18px;
+  }
+  .drawer-panel {
+    width: min(86vw, 330px);
+    max-height: 100dvh;
   }
 }
 
@@ -2931,7 +3005,7 @@ body.overlay-open {
         <span>Apoiar o projeto (Pix)</span>
       </button>
       <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.5 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.6 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -2940,7 +3014,7 @@ body.overlay-open {
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.5 · Vidro Cristalino</div>
+        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.6 · Vidro Cristalino</div>
         <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
         <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
       </div>
@@ -3497,7 +3571,7 @@ body.overlay-open {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.5 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.6 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -3713,7 +3787,7 @@ body.overlay-open {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.5</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.6</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -4793,7 +4867,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.5', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.6', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -5443,6 +5517,7 @@ document.querySelectorAll('[data-guide-go]').forEach((b) => {
 function syncOverlayLock() {
   const anyOpen = ['drawer-backdrop','modal-pix','modal-autor','modal-a11y','modal-instalar','modal-gsearch','modal-pomo','modal-guia']
     .some((id) => { const el = document.getElementById(id); return el && !el.hidden; });
+  document.documentElement.classList.toggle('overlay-open', anyOpen);
   document.body.classList.toggle('overlay-open', anyOpen);
 }
 new MutationObserver(syncOverlayLock).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
@@ -5819,7 +5894,7 @@ init();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
         ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Verifique upload' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v3.5)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Service Worker offline (v3.6)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
         ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -5962,8 +6037,26 @@ init();
   });
 
   if ('serviceWorker' in navigator && isHttpsOrLocal()) {
+    let swReloaded = false;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !swReloaded) {
+        swReloaded = true;
+        location.reload();
+      }
+    });
     navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then((reg) => {
+      reg.update().catch(() => {});
       if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            nw.postMessage({ type: 'SKIP_WAITING' });
+          }
+        });
+      });
       syncInstallButtons();
     }).catch(() => {
       setInstallMessage('Não foi possível ativar o modo offline neste navegador.');
@@ -6116,7 +6209,7 @@ async function pushToCloud(manual) {
     const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
     await setDoc(ref, {
       appId: 'biblioapp',
-      version: '3.5',
+      version: '3.6',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
