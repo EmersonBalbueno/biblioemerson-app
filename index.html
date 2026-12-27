@@ -74,7 +74,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v4.1';
+      var CURRENT_CACHE = 'biblioapp-pwa-v4.2';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -128,7 +128,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v4.1 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v4.2 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -953,7 +953,7 @@ body {
   font-weight: 700;
 }
 
-/* Barra rápida de abas (oculta no Minimalista e no celular onde o ☰ Menu comanda) */
+/* Barra rápida de abas (no PC aparece em todos os 4 modelos; no celular a barra inferior e o ☰ Menu comandam) */
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1157,7 +1157,6 @@ html[data-layout="compacto"] .list { gap: 8px; }
 html[data-layout="compacto"] .num { font-size: 1.4rem; }
 
 html[data-layout="minimalista"] .app { max-width: 980px; }
-html[data-layout="minimalista"] .hero { display: none; }
 html[data-layout="minimalista"] .panel { margin-top: 8px; border-radius: 16px; box-shadow: none; }
 html[data-layout="minimalista"] .box { box-shadow: none; }
 html[data-layout="minimalista"] .grid2,
@@ -1392,7 +1391,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v4.1 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v4.2 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1830,7 +1829,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v4.1 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v4.2 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1987,7 +1986,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v4.1 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v4.2 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2195,7 +2194,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v4.1 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v4.2 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2312,7 +2311,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v4.1 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v4.2 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2353,7 +2352,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v4.1 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v4.2 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2432,7 +2431,7 @@ html[data-contrast="high"] .inst-action-link {
 
 
 /* =====================================================================
-   v4.1 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   v4.2 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
    ===================================================================== */
 html, body {
   width: 100%;
@@ -2738,7 +2737,7 @@ html[data-layout="minimalista"] .app {
 
 
 /* =====================================================================
-   v4.1 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
+   v4.2 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
    ===================================================================== */
 html, body {
   overflow-x: hidden;
@@ -2811,7 +2810,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.1 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
+   v4.2 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
    ===================================================================== */
 /* Telas médias de notebook/tablet (761px a 1140px): evita aperto na barra superior */
 @media (min-width: 761px) and (max-width: 1140px) {
@@ -2907,7 +2906,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.1 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
+   v4.2 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
    ===================================================================== */
 .grid2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3167,7 +3166,7 @@ html[data-contrast="high"] .mbn-btn.active {
 
 
 /* =====================================================================
-   v4.1 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
+   v4.2 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
    ===================================================================== */
 .hero-postcard {
   display: grid;
@@ -3491,9 +3490,7 @@ html[data-layout="compacto"] .hero-postcard {
 html[data-layout="compacto"] .astro-svg {
   width: min(100%, 190px);
 }
-html[data-layout="compacto"] .info-cycle-bar {
-  display: none;
-}
+
 
 /* Adaptação Mobile (zero overflow lateral) */
 @media (max-width: 860px) {
@@ -3543,6 +3540,281 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-bg {
 }
 html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
   fill: #000000 !important;
+}
+
+
+/* =====================================================================
+   v4.2 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
+   ===================================================================== */
+
+/* 1. Equilíbrio da barra superior no PC: "Autoria: Emerson Balbueno Teles" 100% legível */
+@media (min-width: 761px) {
+  .topbar-inner {
+    max-width: min(1280px, 100%);
+    padding: 9px 14px;
+    gap: 8px;
+  }
+  .topbar-left {
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 290px;
+  }
+  .hamburger-btn {
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+  .brand-mark {
+    gap: 8px;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+  .author-strip {
+    font-size: 0.73rem;
+  }
+  .topbar-right {
+    gap: 6px;
+  }
+  .btn-hud-tool,
+  .btn-a11y {
+    padding: 0 9px 0 6px;
+    gap: 5px;
+    font-size: 0.75rem;
+  }
+  .btn-pix,
+  .btn-install-silver {
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 0.76rem;
+  }
+  .auth-user {
+    gap: 6px;
+  }
+  .auth-chip {
+    padding: 3px 9px 3px 4px;
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+  .btn-logout {
+    padding: 0 9px;
+    font-size: 0.76rem;
+  }
+}
+
+/* Compressão progressiva em notebooks intermediários sem jamais cortar a Autoria */
+@media (min-width: 761px) and (max-width: 1240px) {
+  .kbd-hint,
+  .active-section-pill {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .auth-name-text {
+    display: none;
+  }
+  .auth-chip {
+    padding: 3px 5px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  .a11y-label-full,
+  .hud-tool-label {
+    display: none;
+  }
+  .btn-a11y,
+  .btn-hud-tool {
+    padding: 0 7px;
+  }
+}
+@media (min-width: 761px) and (max-width: 880px) {
+  .pix-label-full,
+  .install-label-full {
+    display: none;
+  }
+  .btn-pix,
+  .btn-install-silver {
+    padding: 0 8px;
+  }
+}
+
+/* 2. Toque futurista transversal em TODOS os 4 modelos de layout e nas 5 gemas */
+@keyframes hudPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.84); }
+}
+
+.hud-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 8px var(--a), 0 0 14px var(--gold);
+  flex-shrink: 0;
+  animation: hudPulse 2.4s ease-in-out infinite;
+}
+
+/* Retículos ópticos de precisão nos cantos do Cartão Postal e dos painéis principais */
+.panel {
+  position: relative;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--a), var(--gold), var(--b), transparent);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.hero::after,
+.postcard-art-stage::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  border-radius: 14px;
+  background:
+    linear-gradient(var(--gold), var(--gold)) left top / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left top / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right top / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right top / 1.5px 14px no-repeat,
+    linear-gradient(var(--a), var(--a)) left bottom / 14px 1.5px no-repeat,
+    linear-gradient(var(--a), var(--a)) left bottom / 1.5px 14px no-repeat,
+    linear-gradient(var(--a), var(--a)) right bottom / 14px 1.5px no-repeat,
+    linear-gradient(var(--a), var(--a)) right bottom / 1.5px 14px no-repeat;
+  opacity: 0.52;
+}
+
+/* Filete luminoso prismático sutil nos cartões internos em todos os modos */
+.box {
+  position: relative;
+}
+.box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+/* 3. Personalização harmônica do toque futurista em cada um dos 4 modelos */
+
+/* MODULAR GRID: moldura prismática acentuada em cada módulo */
+html[data-layout="modular"] .box {
+  border-top: 2px solid transparent;
+  background-image:
+    linear-gradient(90deg, var(--a), var(--gold), var(--b)),
+    var(--glass-sheen);
+  background-size: 100% 2px, 100% 100%;
+  background-position: top left, center;
+  background-repeat: no-repeat;
+}
+html[data-layout="modular"] .box::after {
+  display: none;
+}
+html[data-layout="modular"] .astro-svg {
+  width: min(100%, 258px);
+}
+
+/* COMPACTO: cockpit futurista de alta densidade mantendo o Astrolábio e o Ciclo da Informação */
+html[data-layout="compacto"] .hero {
+  padding: 13px 16px;
+}
+html[data-layout="compacto"] .hero-postcard {
+  grid-template-columns: minmax(0, 1.32fr) minmax(205px, 0.68fr);
+  gap: 14px;
+}
+html[data-layout="compacto"] .postcard-copy {
+  gap: 8px;
+}
+html[data-layout="compacto"] .postcard-title {
+  font-size: clamp(1.36rem, 2.5vw, 1.85rem) !important;
+}
+html[data-layout="compacto"] .postcard-lead {
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+html[data-layout="compacto"] .pillar-chip {
+  min-height: 29px;
+  padding: 3px 9px;
+  font-size: 0.73rem;
+}
+html[data-layout="compacto"] .info-cycle-bar {
+  display: flex;
+  padding: 6px 9px;
+  font-size: 0.68rem;
+}
+html[data-layout="compacto"] .postcard-art-stage {
+  padding: 10px 10px 9px;
+  gap: 7px;
+}
+html[data-layout="compacto"] .astro-svg {
+  width: min(100%, 194px);
+}
+
+/* MINIMALISTA: zen-futurista em coluna elegante (980px) COM Cartão Postal visível no Início */
+html[data-layout="minimalista"] .hero {
+  display: block;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border-color: var(--gold-line);
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.48), inset 0 1px 0 var(--glass-rim-top);
+}
+html[data-layout="minimalista"] .hero-postcard {
+  grid-template-columns: minmax(0, 1.15fr) minmax(230px, 0.85fr);
+  gap: 16px;
+}
+html[data-layout="minimalista"] .postcard-title {
+  font-size: clamp(1.48rem, 2.7vw, 2.02rem) !important;
+}
+html[data-layout="minimalista"] .astro-svg {
+  width: min(100%, 226px);
+}
+html[data-layout="minimalista"] .panel {
+  margin-top: 12px;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.42);
+}
+html[data-layout="minimalista"] .box {
+  box-shadow: inset 0 1px 0 var(--glass-rim-top);
+}
+/* Em telas estreitas no Minimalista, empilha o Cartão Postal sem sobra lateral */
+@media (max-width: 820px) {
+  html[data-layout="minimalista"] .hero-postcard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Acessibilidade: Baixo Estímulo Sensorial & Alto Contraste WCAG AAA */
+html[data-low-sensory="true"] .hud-pulse-dot {
+  animation: none !important;
+  box-shadow: none !important;
+}
+html[data-low-sensory="true"] .hero::after,
+html[data-low-sensory="true"] .postcard-art-stage::after,
+html[data-low-sensory="true"] .panel::before,
+html[data-low-sensory="true"] .box::after {
+  display: none !important;
+}
+html[data-contrast="high"] .hero::after,
+html[data-contrast="high"] .postcard-art-stage::after,
+html[data-contrast="high"] .panel::before,
+html[data-contrast="high"] .box::after {
+  display: none !important;
+}
+html[data-contrast="high"] .hud-pulse-dot {
+  background: #ffe600 !important;
+  box-shadow: none !important;
+  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3757,7 +4029,7 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
         <span>Apoiar o projeto (Pix)</span>
       </button>
       <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.1 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.2 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -3767,8 +4039,8 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
     <div class="hero-top hero-postcard">
       <div class="postcard-copy">
         <div class="postcard-eyebrow-row">
-          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.1 · Vidro Cristalino</div>
-          <span class="postcard-call-stamp">CDD 020 · CIÊNCIA DA INFORMAÇÃO</span>
+          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.2 · Vidro Cristalino</div>
+          <span class="postcard-call-stamp"><span class="hud-pulse-dot" aria-hidden="true"></span>CDD 020 · CIÊNCIA DA INFORMAÇÃO</span>
         </div>
 
         <h1 class="postcard-title">Arquitetura Viva da <span>Biblioteconomia</span></h1>
@@ -4471,7 +4743,7 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.1 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.2 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -4696,7 +4968,7 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.1</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.2</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -5850,7 +6122,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.1', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.2', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -6943,7 +7215,7 @@ init();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
         ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Verifique upload' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v4.1)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Service Worker offline (v4.2)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
         ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -7258,7 +7530,7 @@ async function pushToCloud(manual) {
     const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
     await setDoc(ref, {
       appId: 'biblioapp',
-      version: '4.1',
+      version: '4.2',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
