@@ -74,7 +74,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v3.6';
+      var CURRENT_CACHE = 'biblioapp-pwa-v3.8';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -128,7 +128,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v3.6 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v3.8 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1004,7 +1004,7 @@ body {
 .panel.active { display: block; }
 
 .grid2, .grid3, .stats, .list, .chips, .actions, .checks { display: grid; gap: 12px; }
-.grid2 { grid-template-columns: 1.08fr 0.92fr; }
+.grid2 { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
 .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .box, .mini, .item, .call { padding: 14px; }
@@ -1088,7 +1088,7 @@ label { display: block; font-size: 0.83rem; font-weight: 800; margin: 0 0 6px; }
   line-height: 1.5;
 }
 
-.checks { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.checks { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
 .check {
   display: flex;
   gap: 10px;
@@ -1099,7 +1099,7 @@ label { display: block; font-size: 0.83rem; font-weight: 800; margin: 0 0 6px; }
   background: var(--surface-2);
 }
 
-.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr)); gap: 10px; }
 .link { display: block; color: inherit; text-decoration: none; transition: border-color 0.14s ease, transform 0.14s ease; }
 .link:hover { border-color: var(--a); transform: translateY(-1px); }
 .link strong { display: block; margin-bottom: 5px; color: var(--a); }
@@ -1129,7 +1129,7 @@ label { display: block; font-size: 0.83rem; font-weight: 800; margin: 0 0 6px; }
 .quote-box em { display: block; font-size: 0.96rem; line-height: 1.55; color: var(--quote-txt); font-style: normal; }
 .quote-box span { display: block; margin-top: 6px; color: var(--mut); font-size: 0.82rem; font-weight: 700; }
 
-.mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 10px; }
 .bullets { margin: 8px 0 0 18px; padding: 0; color: var(--mut); font-size: 0.88rem; line-height: 1.55; }
 
 /* =====================================================================
@@ -1392,7 +1392,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v3.6 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v3.8 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1830,7 +1830,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v3.6 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v3.8 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1987,7 +1987,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v3.6 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v3.8 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2195,7 +2195,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v3.6 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v3.8 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2312,7 +2312,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v3.6 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v3.8 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2353,7 +2353,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v3.6 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v3.8 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2432,7 +2432,7 @@ html[data-contrast="high"] .inst-action-link {
 
 
 /* =====================================================================
-   v3.6 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   v3.8 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
    ===================================================================== */
 html, body {
   width: 100%;
@@ -2447,9 +2447,6 @@ body.overlay-open {
 }
 
 .topbar,
-.topbar-inner,
-.app,
-.app-footer,
 .hero,
 .panel,
 .box,
@@ -2461,6 +2458,24 @@ body.overlay-open {
 .bib-item {
   max-width: 100%;
   min-width: 0;
+}
+
+.topbar-inner,
+.app {
+  width: 100%;
+  max-width: min(1240px, 100%);
+  min-width: 0;
+}
+
+html[data-layout="minimalista"] .app {
+  max-width: min(980px, 100%);
+}
+
+.app-footer {
+  width: calc(100% - 28px);
+  max-width: 1212px;
+  min-width: 0;
+  margin: 0 auto 24px;
 }
 
 .grid2 > *,
@@ -2708,7 +2723,8 @@ body.overlay-open {
   }
 
   .app-footer {
-    margin: 0 10px 20px;
+    width: calc(100% - 20px);
+    margin: 0 auto 20px;
     padding: 12px;
     font-size: 0.76rem;
   }
@@ -2722,7 +2738,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v3.6 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
+   v3.8 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
    ===================================================================== */
 html, body {
   overflow-x: hidden;
@@ -2791,6 +2807,105 @@ body.overlay-open {
     width: min(86vw, 330px);
     max-height: 100dvh;
   }
+}
+
+
+/* =====================================================================
+   v3.8 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
+   ===================================================================== */
+/* Telas médias de notebook/tablet (761px a 1140px): evita aperto na barra superior */
+@media (min-width: 761px) and (max-width: 1140px) {
+  .active-section-pill,
+  .kbd-hint,
+  .auth-name-text {
+    display: none;
+  }
+  .topbar-inner {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  .topbar-right {
+    gap: 6px;
+  }
+}
+
+/* Proteção extra contra estouro horizontal em modais, linhas de diagnóstico e acessibilidade */
+.a11y-toggle-row,
+.diag-item,
+.inst-qr-card {
+  flex-wrap: wrap;
+}
+.a11y-toggle-copy,
+.inst-qr-info {
+  min-width: 0;
+  flex: 1 1 170px;
+}
+.inst-qr-info {
+  min-width: 0;
+}
+
+/* Bloqueio total de sobra lateral e sobreposição no celular (como Caderno e Trilha) */
+@media (max-width: 760px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip !important;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    padding: 10px 10px 26px;
+  }
+
+  .hero,
+  .panel,
+  .box,
+  .item,
+  .mini,
+  .call {
+    overflow-x: clip;
+  }
+
+  /* Evita qualquer sobreposição em botões e opções de modais em telas estreitas */
+  .a11y-scale-row,
+  .pomo-modes {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-head {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .pill {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .install-chip {
+    max-width: 100%;
+    font-size: 0.74rem;
+    padding: 5px 9px;
+  }
+
+  .hero-chips {
+    gap: 6px;
+  }
+
+  /* Em telas pequenas, garante campos de data/hora/select 100% dentro do cartão */
+  input, select, textarea, button {
+    max-width: 100%;
+  }
+}
+
+/* No modo PWA já instalado, limpa o botão redundante de instalar dentro do cartão inicial */
+html[data-standalone="true"] #install-app-btn {
+  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3005,7 +3120,7 @@ body.overlay-open {
         <span>Apoiar o projeto (Pix)</span>
       </button>
       <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.6 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v3.8 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -3014,7 +3129,7 @@ body.overlay-open {
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.6 · Vidro Cristalino</div>
+        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v3.8 · Vidro Cristalino</div>
         <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
         <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
       </div>
@@ -3112,7 +3227,7 @@ body.overlay-open {
       <div class="box">
         <div class="title"><h2>Glossário técnico</h2><span class="tiny">Busca por termo</span></div>
         <label for="glossary-q">Buscar</label>
-        <div class="grid2" style="grid-template-columns:1fr auto">
+        <div class="grid2" style="grid-template-columns:minmax(0,1fr) auto">
           <input id="glossary-q" class="field" placeholder="Ex.: indexação, metadado, MARC21" />
           <button id="glossary-btn" class="ghost" type="button">Buscar</button>
         </div>
@@ -3312,7 +3427,7 @@ body.overlay-open {
     <div class="grid2">
       <div class="box">
         <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>Consultar CDD</h2><span class="tiny">Número → assunto</span></div>
-        <div class="grid2" style="grid-template-columns:1fr auto"><input id="cdd-code" class="field" placeholder="Ex.: 020, 025.4, 370, 910" /><button id="cdd-search" class="btn" type="button">Consultar</button></div>
+        <div class="grid2" style="grid-template-columns:minmax(0,1fr) auto"><input id="cdd-code" class="field" placeholder="Ex.: 020, 025.4, 370, 910" /><button id="cdd-search" class="btn" type="button">Consultar</button></div>
         <div class="chips" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(90px,max-content))">
           <button class="tag cdd-sug" data-code="020" type="button">020</button><button class="tag cdd-sug" data-code="025.3" type="button">025.3</button><button class="tag cdd-sug" data-code="025.4" type="button">025.4</button><button class="tag cdd-sug" data-code="025.5" type="button">025.5</button><button class="tag cdd-sug" data-code="027.7" type="button">027.7</button><button class="tag cdd-sug" data-code="370" type="button">370</button><button class="tag cdd-sug" data-code="910" type="button">910</button>
         </div>
@@ -3320,7 +3435,7 @@ body.overlay-open {
       </div>
       <div class="box">
         <div class="title"><h2>Buscar assunto</h2><span class="tiny">Assunto → número</span></div>
-        <div class="grid2" style="grid-template-columns:1fr auto"><input id="cdd-subject" class="field" placeholder="Ex.: biblioteca, educação, música" /><button id="cdd-subject-btn" class="ghost" type="button">Buscar</button></div>
+        <div class="grid2" style="grid-template-columns:minmax(0,1fr) auto"><input id="cdd-subject" class="field" placeholder="Ex.: biblioteca, educação, música" /><button id="cdd-subject-btn" class="ghost" type="button">Buscar</button></div>
         <div id="cdd-subject-list" class="list" style="margin-top:12px"></div>
       </div>
     </div>
@@ -3342,7 +3457,7 @@ body.overlay-open {
         </div>
         <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
           <div id="call-spine-preview" class="spine-card">025.3<br>S586c</div>
-          <div style="flex:1;min-width:190px;display:flex;flex-direction:column;gap:8px">
+          <div style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:8px">
             <p id="call-cutter-note" class="tiny" style="margin:0">Consulta didática para sobrenomes frequentes na área; para precisão catalográfica oficial, informe ou confirme o código exato na tabela Cutter-Sanborn completa.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button id="btn-call-copy" class="btn" type="button">Copiar etiqueta</button>
@@ -3571,7 +3686,7 @@ body.overlay-open {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.6 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v3.8 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -3787,7 +3902,7 @@ body.overlay-open {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.6</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v3.8</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -4867,7 +4982,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.6', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '3.8', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -5763,6 +5878,7 @@ init();
 
   function syncInstallButtons() {
     const installed = isStandalone();
+    document.documentElement.setAttribute('data-standalone', installed ? 'true' : 'false');
     const hasNative = Boolean(window.__biblioInstallPrompt);
     const topBtn = document.getElementById('install-top-btn');
     if (topBtn) topBtn.hidden = installed;
@@ -5894,7 +6010,7 @@ init();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
         ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Verifique upload' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v3.6)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Service Worker offline (v3.8)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
         ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -6209,7 +6325,7 @@ async function pushToCloud(manual) {
     const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
     await setDoc(ref, {
       appId: 'biblioapp',
-      version: '3.6',
+      version: '3.8',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
