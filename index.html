@@ -74,7 +74,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v4.0';
+      var CURRENT_CACHE = 'biblioapp-pwa-v4.1';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -128,7 +128,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v4.0 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v4.1 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1392,7 +1392,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v4.0 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v4.1 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1830,7 +1830,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v4.0 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v4.1 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1987,7 +1987,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v4.0 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v4.1 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2195,7 +2195,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v4.0 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v4.1 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2312,7 +2312,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v4.0 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v4.1 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2353,7 +2353,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v4.0 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v4.1 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2432,7 +2432,7 @@ html[data-contrast="high"] .inst-action-link {
 
 
 /* =====================================================================
-   v4.0 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   v4.1 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
    ===================================================================== */
 html, body {
   width: 100%;
@@ -2738,7 +2738,7 @@ html[data-layout="minimalista"] .app {
 
 
 /* =====================================================================
-   v4.0 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
+   v4.1 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
    ===================================================================== */
 html, body {
   overflow-x: hidden;
@@ -2811,7 +2811,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.0 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
+   v4.1 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
    ===================================================================== */
 /* Telas médias de notebook/tablet (761px a 1140px): evita aperto na barra superior */
 @media (min-width: 761px) and (max-width: 1140px) {
@@ -2907,7 +2907,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.0 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
+   v4.1 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
    ===================================================================== */
 .grid2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3165,6 +3165,386 @@ html[data-contrast="high"] .mbn-btn.active {
   .subpane { display: block !important; margin-bottom: 14px; }
 }
 
+
+/* =====================================================================
+   v4.1 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
+   ===================================================================== */
+.hero-postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(260px, 0.82fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.postcard-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.postcard-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.postcard-call-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-line);
+  background: var(--input-bg);
+  color: var(--gold);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.postcard-title {
+  margin: 0 !important;
+  font-size: clamp(1.62rem, 3.1vw, 2.38rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--txt);
+}
+
+.postcard-title span {
+  background: linear-gradient(120deg, var(--a) 0%, var(--gold) 52%, var(--b) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.postcard-lead {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--mut);
+  max-width: 58ch;
+}
+
+/* Fita de eixos técnicos clicáveis da Biblioteconomia */
+.postcard-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pillar-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 33px;
+  padding: 4px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.pillar-chip:hover {
+  border-color: var(--gold-line);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+}
+.pillar-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+/* Linha de fluxo informacional (ciclo da Ciência da Informação) */
+.info-cycle-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--mut);
+}
+.info-cycle-bar strong {
+  color: var(--a);
+}
+.info-cycle-sep {
+  color: var(--gold);
+  opacity: 0.75;
+}
+
+/* Palco dedicado da Obra de Arte Digital (Astrolábio Decimal) */
+.postcard-art-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px 12px;
+  border-radius: 20px;
+  border: 1.25px solid var(--gold-line);
+  background:
+    radial-gradient(circle at 50% 42%, var(--glow-a), transparent 64%),
+    radial-gradient(circle at 80% 82%, var(--glow-b), transparent 60%),
+    var(--surface-2);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 0 26px var(--glass-inner-glow);
+  overflow: hidden;
+}
+
+.postcard-art-stage::before {
+  content: "CARTÃO POSTAL · CIÊNCIA DA INFORMAÇÃO";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  opacity: 0.92;
+  text-align: center;
+}
+
+.astro-svg {
+  width: min(100%, 272px);
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+@keyframes astroSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes astroSpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.astro-orbit-slow {
+  transform-origin: 180px 180px;
+  animation: astroSpinSlow 68s linear infinite;
+}
+.astro-orbit-rev {
+  transform-origin: 180px 180px;
+  animation: astroSpinRev 92s linear infinite;
+}
+
+.astro-node {
+  cursor: pointer;
+  outline: none;
+}
+.astro-node-bg {
+  fill: var(--surface-solid);
+  stroke: var(--line-strong);
+  stroke-width: 1.25;
+  transition: fill 0.16s ease, stroke 0.16s ease;
+}
+.astro-node-halo {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.astro-node-txt {
+  fill: var(--txt);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 900;
+  pointer-events: none;
+}
+.astro-node:hover .astro-node-bg,
+.astro-node:focus-visible .astro-node-bg,
+.astro-node.is-active .astro-node-bg {
+  fill: var(--a);
+  stroke: var(--gold);
+  stroke-width: 1.7;
+}
+.astro-node:hover .astro-node-txt,
+.astro-node:focus-visible .astro-node-txt,
+.astro-node.is-active .astro-node-txt {
+  fill: var(--btn-txt);
+}
+.astro-node:hover .astro-node-halo,
+.astro-node:focus-visible .astro-node-halo,
+.astro-node.is-active .astro-node-halo {
+  opacity: 0.78;
+}
+
+.astro-core-code {
+  fill: var(--gold);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+/* Visor interativo abaixo do Astrolábio */
+.astro-readout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+}
+.astro-readout-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.astro-readout-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+.astro-readout-title {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--txt);
+  line-height: 1.3;
+}
+.astro-open-btn {
+  appearance: none;
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--gold-line);
+  background: var(--surface-2);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.astro-open-btn:hover {
+  background: var(--a);
+  color: var(--btn-txt);
+  border-color: var(--a);
+}
+
+/* Micro-acento prismático nos cartões de estatística do Início */
+.stat-btn {
+  position: relative;
+  overflow: hidden;
+}
+.stat-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--a), var(--gold), var(--b));
+  opacity: 0.78;
+}
+
+/* Selo de ficha de autoridade / notação no cartão de perfil do Início */
+.exlibris-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  padding: 2px 8px;
+  border-radius: 8px;
+  border: 1px dashed var(--gold-line);
+  background: var(--input-bg);
+}
+
+/* Tradução sutil sob citações clássicas da Biblioteconomia */
+.quote-pt {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--mut);
+  font-style: normal;
+}
+
+/* Adaptação Layout Compacto */
+html[data-layout="compacto"] .hero-postcard {
+  grid-template-columns: minmax(0, 1.35fr) minmax(200px, 0.65fr);
+  gap: 14px;
+}
+html[data-layout="compacto"] .astro-svg {
+  width: min(100%, 190px);
+}
+html[data-layout="compacto"] .info-cycle-bar {
+  display: none;
+}
+
+/* Adaptação Mobile (zero overflow lateral) */
+@media (max-width: 860px) {
+  .hero-postcard {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .astro-svg {
+    width: min(100%, 236px);
+  }
+}
+
+/* Acessibilidade: Baixo Estímulo Sensorial & Alto Contraste WCAG AAA */
+html[data-low-sensory="true"] .astro-orbit-slow,
+html[data-low-sensory="true"] .astro-orbit-rev {
+  animation: none !important;
+}
+html[data-low-sensory="true"] .postcard-art-stage {
+  background: var(--surface-solid) !important;
+  box-shadow: none !important;
+}
+
+html[data-contrast="high"] .postcard-title span {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: #ffe600 !important;
+}
+html[data-contrast="high"] .postcard-art-stage,
+html[data-contrast="high"] .pillar-chip,
+html[data-contrast="high"] .info-cycle-bar,
+html[data-contrast="high"] .astro-readout,
+html[data-contrast="high"] .astro-open-btn,
+html[data-contrast="high"] .postcard-call-stamp,
+html[data-contrast="high"] .exlibris-tag {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+  box-shadow: none !important;
+}
+html[data-contrast="high"] .astro-node-bg {
+  fill: #000000 !important;
+  stroke: #ffe600 !important;
+}
+html[data-contrast="high"] .astro-node.is-active .astro-node-bg {
+  fill: #ffe600 !important;
+}
+html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
+  fill: #000000 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -3377,18 +3757,109 @@ html[data-contrast="high"] .mbn-btn.active {
         <span>Apoiar o projeto (Pix)</span>
       </button>
       <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.0 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.1 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
 
 <main class="app">
   <section class="hero">
-    <div class="hero-top">
-      <div>
-        <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.0 · Vidro Cristalino</div>
-        <h1>Biblioteconomia, estudo e pesquisa em um só lugar</h1>
-        <p class="mut small" style="margin:0">Formação por semestre, disciplinas, agenda, notas, acervo, links, CDD, pesquisa, ABNT, mural, perfil acadêmico, acessibilidade WCAG e backup local.</p>
+    <div class="hero-top hero-postcard">
+      <div class="postcard-copy">
+        <div class="postcard-eyebrow-row">
+          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.1 · Vidro Cristalino</div>
+          <span class="postcard-call-stamp">CDD 020 · CIÊNCIA DA INFORMAÇÃO</span>
+        </div>
+
+        <h1 class="postcard-title">Arquitetura Viva da <span>Biblioteconomia</span></h1>
+
+        <p class="postcard-lead">Um cartão postal digital da Ciência da Informação: organização do conhecimento, classificação decimal, representação temática e descritiva, normalização ABNT e memória acadêmica em uma estação futurista de estudo e pesquisa.</p>
+
+        <div class="postcard-pillars" aria-label="Atalhos temáticos de Biblioteconomia">
+          <button class="pillar-chip" data-astro-jump="025.3" type="button"><span class="pillar-code">025.3</span>Catalogação</button>
+          <button class="pillar-chip" data-astro-jump="025.4" type="button"><span class="pillar-code">025.4</span>Classificação &amp; Indexação</button>
+          <button class="pillar-chip" data-go="cdd" data-sub="cdd:chamada" type="button"><span class="pillar-code">CDU</span>Chamada &amp; Lombada</button>
+          <button class="pillar-chip" data-go="pesquisa" data-sub="pesquisa:abnt" type="button"><span class="pillar-code">ABNT</span>NBR 6023 · 10520</button>
+          <button class="pillar-chip" data-go="formacao" data-sub="formacao:roteiro" type="button"><span class="pillar-code">LRM</span>Glossário Técnico</button>
+          <button class="pillar-chip" data-go="acervo" type="button"><span class="pillar-code">ACERVO</span>Leituras &amp; Fichamentos</button>
+        </div>
+
+        <div class="info-cycle-bar" aria-label="Ciclo da Informação">
+          <strong>CICLO</strong>
+          <span class="info-cycle-sep">▸</span><span>Produção</span>
+          <span class="info-cycle-sep">→</span><span>Representação</span>
+          <span class="info-cycle-sep">→</span><span>Recuperação</span>
+          <span class="info-cycle-sep">→</span><span>Mediação</span>
+          <span class="info-cycle-sep">→</span><span>Preservação</span>
+        </div>
+      </div>
+
+      <div class="postcard-art-stage">
+        <svg class="astro-svg" viewBox="0 0 360 360" role="img" aria-label="Astrolábio Decimal da Ciência da Informação com as 10 classes principais da CDD">
+  <defs>
+    <radialGradient id="astroCoreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--a)" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="var(--b)" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="var(--a)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="astroGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4c4"/>
+      <stop offset="50%" stop-color="var(--gold)"/>
+      <stop offset="100%" stop-color="var(--a)"/>
+    </linearGradient>
+    <linearGradient id="astroPrismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--a)" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="var(--b)" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Campo luminoso central -->
+  <circle cx="180" cy="180" r="144" fill="url(#astroCoreGlow)"/>
+
+  <!-- Anel de medição / astrolábio externo -->
+  <circle cx="180" cy="180" r="164" fill="none" stroke="var(--gold)" stroke-opacity="0.28" stroke-width="1"/>
+  <circle cx="180" cy="180" r="150" fill="none" stroke="var(--a)" stroke-opacity="0.22" stroke-width="0.9"/>
+  <g><line x1="180.0" y1="28.0" x2="180.0" y2="16.0" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="196.4" y1="23.9" x2="197.1" y2="16.9" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="212.6" y1="26.4" x2="214.1" y2="19.6" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="228.5" y1="30.7" x2="230.7" y2="24.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="243.9" y1="36.6" x2="246.7" y2="30.2" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="258.5" y1="44.0" x2="262.0" y2="38.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="269.3" y1="57.0" x2="276.4" y2="47.3" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="285.1" y1="63.3" x2="289.7" y2="58.1" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="296.7" y1="74.9" x2="301.9" y2="70.3" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="307.0" y1="87.7" x2="312.7" y2="83.6" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="316.0" y1="101.5" x2="322.0" y2="98.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="323.4" y1="116.1" x2="329.8" y2="113.3" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="324.6" y1="133.0" x2="336.0" y2="129.3" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="333.6" y1="147.4" x2="340.4" y2="145.9" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="336.1" y1="163.6" x2="343.1" y2="162.9" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="337.0" y1="180.0" x2="344.0" y2="180.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="336.1" y1="196.4" x2="343.1" y2="197.1" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="333.6" y1="212.6" x2="340.4" y2="214.1" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="324.6" y1="227.0" x2="336.0" y2="230.7" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="323.4" y1="243.9" x2="329.8" y2="246.7" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="316.0" y1="258.5" x2="322.0" y2="262.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="307.0" y1="272.3" x2="312.7" y2="276.4" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="296.7" y1="285.1" x2="301.9" y2="289.7" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="285.1" y1="296.7" x2="289.7" y2="301.9" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="269.3" y1="303.0" x2="276.4" y2="312.7" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="258.5" y1="316.0" x2="262.0" y2="322.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="243.9" y1="323.4" x2="246.7" y2="329.8" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="228.5" y1="329.3" x2="230.7" y2="336.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="212.6" y1="333.6" x2="214.1" y2="340.4" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="196.4" y1="336.1" x2="197.1" y2="343.1" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="180.0" y1="332.0" x2="180.0" y2="344.0" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="163.6" y1="336.1" x2="162.9" y2="343.1" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="147.4" y1="333.6" x2="145.9" y2="340.4" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="131.5" y1="329.3" x2="129.3" y2="336.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="116.1" y1="323.4" x2="113.3" y2="329.8" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="101.5" y1="316.0" x2="98.0" y2="322.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="90.7" y1="303.0" x2="83.6" y2="312.7" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="74.9" y1="296.7" x2="70.3" y2="301.9" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="63.3" y1="285.1" x2="58.1" y2="289.7" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="53.0" y1="272.3" x2="47.3" y2="276.4" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="44.0" y1="258.5" x2="38.0" y2="262.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="36.6" y1="243.9" x2="30.2" y2="246.7" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="35.4" y1="227.0" x2="24.0" y2="230.7" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="26.4" y1="212.6" x2="19.6" y2="214.1" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="23.9" y1="196.4" x2="16.9" y2="197.1" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="23.0" y1="180.0" x2="16.0" y2="180.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="23.9" y1="163.6" x2="16.9" y2="162.9" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="26.4" y1="147.4" x2="19.6" y2="145.9" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="35.4" y1="133.0" x2="24.0" y2="129.3" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="36.6" y1="116.1" x2="30.2" y2="113.3" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="44.0" y1="101.5" x2="38.0" y2="98.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="53.0" y1="87.7" x2="47.3" y2="83.6" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="63.3" y1="74.9" x2="58.1" y2="70.3" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="74.9" y1="63.3" x2="70.3" y2="58.1" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="90.7" y1="57.0" x2="83.6" y2="47.3" stroke="var(--gold)" stroke-opacity="0.75" stroke-width="1.4"/><line x1="101.5" y1="44.0" x2="98.0" y2="38.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="116.1" y1="36.6" x2="113.3" y2="30.2" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="131.5" y1="30.7" x2="129.3" y2="24.0" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="147.4" y1="26.4" x2="145.9" y2="19.6" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/><line x1="163.6" y1="23.9" x2="162.9" y2="16.9" stroke="var(--gold)" stroke-opacity="0.30" stroke-width="0.8"/></g>
+
+  <!-- Órbita giratória lenta (pausa em Baixo Estímulo / Reduced Motion) -->
+  <g class="astro-orbit-slow">
+    <circle cx="180" cy="180" r="102" fill="none" stroke="url(#astroGoldGrad)" stroke-opacity="0.48" stroke-width="1.2" stroke-dasharray="26 10 6 10"/>
+    <circle cx="180" cy="180" r="84" fill="none" stroke="var(--a)" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="229.4" cy="112.0" r="3.1" fill="var(--gold)" fill-opacity="0.9"/><circle cx="259.9" cy="206.0" r="3.1" fill="var(--gold)" fill-opacity="0.9"/><circle cx="180.0" cy="264.0" r="3.1" fill="var(--gold)" fill-opacity="0.9"/><circle cx="100.1" cy="206.0" r="3.1" fill="var(--gold)" fill-opacity="0.9"/><circle cx="130.6" cy="112.0" r="3.1" fill="var(--gold)" fill-opacity="0.9"/>
+  </g>
+
+  <!-- Órbita contra-rotativa suave -->
+  <g class="astro-orbit-rev">
+    <polygon points="180.0,116.0 235.4,148.0 235.4,212.0 180.0,244.0 124.6,212.0 124.6,148.0" fill="none" stroke="var(--gold)" stroke-opacity="0.36" stroke-width="1"/>
+  </g>
+
+  <!-- Raios classificatórios -->
+  <g><line x1="180.0" y1="112.0" x2="180.0" y2="52.0" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/><line x1="220.0" y1="125.0" x2="255.2" y2="76.4" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/><line x1="244.7" y1="159.0" x2="301.7" y2="140.4" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/><line x1="244.7" y1="201.0" x2="301.7" y2="219.6" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/><line x1="220.0" y1="235.0" x2="255.2" y2="283.6" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/><line x1="180.0" y1="248.0" x2="180.0" y2="308.0" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/><line x1="140.0" y1="235.0" x2="104.8" y2="283.6" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/><line x1="115.3" y1="201.0" x2="58.3" y2="219.6" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/><line x1="115.3" y1="159.0" x2="58.3" y2="140.4" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/><line x1="140.0" y1="125.0" x2="104.8" y2="76.4" stroke="var(--a)" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 4"/></g>
+
+  <!-- Núcleo prismático: Livro aberto + feixe de luz do conhecimento -->
+  <g>
+    <circle cx="180" cy="180" r="52" fill="var(--input-bg)" fill-opacity="0.92" stroke="var(--gold-line)" stroke-width="1.5"/>
+    <circle cx="180" cy="180" r="45" fill="none" stroke="var(--a)" stroke-opacity="0.42" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <!-- Livro geométrico lapidado -->
+    <path d="M150 176 L180 165 L210 176 L210 198 L180 189 L150 198 Z" fill="url(#astroPrismGrad)" fill-opacity="0.22" stroke="url(#astroGoldGrad)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M180 165 V189" stroke="var(--gold)" stroke-width="1.4"/>
+    <path d="M157 177 L176 171 M157 183 L176 177 M157 189 L176 183" stroke="var(--txt)" stroke-opacity="0.58" stroke-width="1" stroke-linecap="round"/>
+    <path d="M203 177 L184 171 M203 183 L184 177 M203 189 L184 183" stroke="var(--txt)" stroke-opacity="0.58" stroke-width="1" stroke-linecap="round"/>
+    <!-- Prisma estelar acima da lombada -->
+    <polygon points="180,141 185,152 196,156 185,160 180,171 175,160 164,156 175,152" fill="var(--gold)" fill-opacity="0.92"/>
+    <text id="astro-core-code" x="180" y="216" text-anchor="middle" class="astro-core-code">CDD 020</text>
+  </g>
+
+  <!-- 10 Nós interativos do 1º Sumário Dewey (000–900) -->
+  <g><g class="astro-node is-active" data-astro-code="000" role="button" tabindex="0" aria-label="Classe CDD 000: Informática, informação e obras gerais"><circle cx="180.0" cy="52.0" r="18" class="astro-node-bg"/><circle cx="180.0" cy="52.0" r="21" class="astro-node-halo"/><text x="180.0" y="55.8" text-anchor="middle" class="astro-node-txt">000</text></g><g class="astro-node" data-astro-code="100" role="button" tabindex="0" aria-label="Classe CDD 100: Filosofia e psicologia"><circle cx="255.2" cy="76.4" r="18" class="astro-node-bg"/><circle cx="255.2" cy="76.4" r="21" class="astro-node-halo"/><text x="255.2" y="80.2" text-anchor="middle" class="astro-node-txt">100</text></g><g class="astro-node" data-astro-code="200" role="button" tabindex="0" aria-label="Classe CDD 200: Religião"><circle cx="301.7" cy="140.4" r="18" class="astro-node-bg"/><circle cx="301.7" cy="140.4" r="21" class="astro-node-halo"/><text x="301.7" y="144.2" text-anchor="middle" class="astro-node-txt">200</text></g><g class="astro-node" data-astro-code="300" role="button" tabindex="0" aria-label="Classe CDD 300: Ciências sociais"><circle cx="301.7" cy="219.6" r="18" class="astro-node-bg"/><circle cx="301.7" cy="219.6" r="21" class="astro-node-halo"/><text x="301.7" y="223.4" text-anchor="middle" class="astro-node-txt">300</text></g><g class="astro-node" data-astro-code="400" role="button" tabindex="0" aria-label="Classe CDD 400: Línguas"><circle cx="255.2" cy="283.6" r="18" class="astro-node-bg"/><circle cx="255.2" cy="283.6" r="21" class="astro-node-halo"/><text x="255.2" y="287.4" text-anchor="middle" class="astro-node-txt">400</text></g><g class="astro-node" data-astro-code="500" role="button" tabindex="0" aria-label="Classe CDD 500: Ciências naturais e matemática"><circle cx="180.0" cy="308.0" r="18" class="astro-node-bg"/><circle cx="180.0" cy="308.0" r="21" class="astro-node-halo"/><text x="180.0" y="311.8" text-anchor="middle" class="astro-node-txt">500</text></g><g class="astro-node" data-astro-code="600" role="button" tabindex="0" aria-label="Classe CDD 600: Tecnologia e ciências aplicadas"><circle cx="104.8" cy="283.6" r="18" class="astro-node-bg"/><circle cx="104.8" cy="283.6" r="21" class="astro-node-halo"/><text x="104.8" y="287.4" text-anchor="middle" class="astro-node-txt">600</text></g><g class="astro-node" data-astro-code="700" role="button" tabindex="0" aria-label="Classe CDD 700: Artes e recreação"><circle cx="58.3" cy="219.6" r="18" class="astro-node-bg"/><circle cx="58.3" cy="219.6" r="21" class="astro-node-halo"/><text x="58.3" y="223.4" text-anchor="middle" class="astro-node-txt">700</text></g><g class="astro-node" data-astro-code="800" role="button" tabindex="0" aria-label="Classe CDD 800: Literatura"><circle cx="58.3" cy="140.4" r="18" class="astro-node-bg"/><circle cx="58.3" cy="140.4" r="21" class="astro-node-halo"/><text x="58.3" y="144.2" text-anchor="middle" class="astro-node-txt">800</text></g><g class="astro-node" data-astro-code="900" role="button" tabindex="0" aria-label="Classe CDD 900: História e geografia"><circle cx="104.8" cy="76.4" r="18" class="astro-node-bg"/><circle cx="104.8" cy="76.4" r="21" class="astro-node-halo"/><text x="104.8" y="80.2" text-anchor="middle" class="astro-node-txt">900</text></g></g>
+</svg>
+        <div class="astro-readout">
+          <div class="astro-readout-copy">
+            <span id="astro-readout-code" class="astro-readout-code">CDD 020 · NÚCLEO</span>
+            <span id="astro-readout-title" class="astro-readout-title">Biblioteconomia e ciência da informação</span>
+          </div>
+          <button id="btn-astro-explore" class="astro-open-btn" type="button">Explorar →</button>
+        </div>
       </div>
     </div>
 
@@ -3415,7 +3886,7 @@ html[data-contrast="high"] .mbn-btn.active {
     </div>
     <div class="grid2" style="margin-top:12px">
       <div class="box">
-        <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Meu perfil acadêmico</h2><span id="home-level" class="badge">Graduação</span></div>
+        <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Ficha de autoridade · Perfil</h2><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="exlibris-tag">020 · EBT</span><span id="home-level" class="badge">Graduação</span></div></div>
         <button id="btn-autor-home" class="profile-wrap profile-author-trigger" type="button" title="Sobre Emerson Balbueno Teles" aria-label="Abrir Sobre Emerson Balbueno Teles">
           <div id="home-avatar" class="avatar">EBT</div>
           <div style="text-align:left">
@@ -3457,7 +3928,10 @@ html[data-contrast="high"] .mbn-btn.active {
       <div class="box"><div class="title"><h2>Links rápidos</h2><button class="tag" data-go="links" type="button">Gerenciar</button></div><div id="home-links" class="links"></div></div>
     </div>
     <div class="box" style="margin-top:16px">
-      <div class="title"><h2>Frase em destaque</h2><span class="tiny">Biblioteconomia</span></div>
+      <div class="title">
+        <h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Cânone da Ciência da Informação</h2>
+        <button id="btn-next-quote" class="tag" type="button" aria-label="Exibir outra citação clássica de Biblioteconomia">Outra citação ↻</button>
+      </div>
       <div id="home-quote"></div>
     </div>
   </section>
@@ -3997,7 +4471,7 @@ html[data-contrast="high"] .mbn-btn.active {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.0 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.1 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -4222,7 +4696,7 @@ html[data-contrast="high"] .mbn-btn.active {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.0</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.1</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -4624,18 +5098,25 @@ const levelGuide = (l) => ({
 }[l] || { summary:'', tips:[] });
 
 const QUOTES = [
-  { text:'“Books are for use.”', author:'S. R. Ranganathan' },
-  { text:'“The library is a growing organism.”', author:'S. R. Ranganathan' },
-  { text:'“The time is when the library is a school and the librarian in the highest sense a teacher.”', author:'Melvil Dewey' },
-  { text:'“The true essence of librarianship is the maximization of the effective use of graphic records.”', author:'Jesse Hauk Shera' }
+  { text:'“Books are for use.”', pt:'“Os livros são para usar.” — 1ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“Every reader his book.”', pt:'“A cada leitor o seu livro.” — 2ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“Every book its reader.”', pt:'“A cada livro o seu leitor.” — 3ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“Save the time of the reader.”', pt:'“Poupe o tempo do leitor.” — 4ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“The library is a growing organism.”', pt:'“A biblioteca é um organismo em crescimento.” — 5ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“The time is when the library is a school and the librarian in the highest sense a teacher.”', pt:'“Chegou o tempo em que a biblioteca é uma escola e o bibliotecário, no mais alto sentido, um educador.” (1876)', author:'Melvil Dewey' },
+  { text:'“The true essence of librarianship is the maximization of the effective use of graphic records.”', pt:'“A verdadeira essência da Biblioteconomia é maximizar o uso efetivo dos registros gráficos.”', author:'Jesse Hauk Shera' }
 ];
+let quoteIndex = (new Date().getDate() + new Date().getMonth()) % QUOTES.length;
 const initials = (n) => { const stop = new Set(['da','de','do','das','dos','e']); const parts = String(n || 'EBT').trim().split(/\s+/).filter((w) => w && !stop.has(w.toLowerCase())); return (parts.length ? parts : ['E','B','T']).slice(0, 3).map((x) => x[0].toUpperCase()).join('') || 'EBT'; };
-const qhtml = (q) => `<div class='quote-box'><em>${esc(q.text)}</em><span>${esc(q.author)}</span></div>`;
+const qhtml = (q) => `<div class='quote-box'><em>${esc(q.text)}</em>${q.pt ? `<span class='quote-pt'>${esc(q.pt)}</span>` : ''}<span>— ${esc(q.author)}</span></div>`;
 
 function renderQuotes() {
-  const day = (new Date().getDate() + new Date().getMonth()) % QUOTES.length;
-  if ($('home-quote')) $('home-quote').innerHTML = qhtml(QUOTES[day]);
+  if ($('home-quote')) $('home-quote').innerHTML = qhtml(QUOTES[quoteIndex % QUOTES.length]);
 }
+$('btn-next-quote')?.addEventListener('click', () => {
+  quoteIndex = (quoteIndex + 1) % QUOTES.length;
+  renderQuotes();
+});
 
 const subjWorks = (s) => String((s && s.works) || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
 const nval = (v) => { const n = parseFloat(String(v || '').replace(',', '.')); return isNaN(n) ? null : n; };
@@ -5369,7 +5850,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.0', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.1', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -6055,6 +6536,44 @@ $('btn-clear-demo')?.addEventListener('click', () => {
   showToast(removed ? `${removed} item(ns) de exemplo removido(s) sem afetar seus dados reais.` : 'Nenhum item de exemplo encontrado.');
 });
 
+
+/* --- INTERATIVIDADE DO CARTÃO POSTAL: ASTROLÁBIO DECIMAL (000–900) --- */
+let astroSelectedCode = '020';
+function selectAstroClass(code) {
+  astroSelectedCode = code || '020';
+  const title = MAP.get(astroSelectedCode) || 'Biblioteconomia e ciência da informação';
+  if ($('astro-core-code')) $('astro-core-code').textContent = 'CDD ' + astroSelectedCode;
+  if ($('astro-readout-code')) $('astro-readout-code').textContent = 'CDD ' + astroSelectedCode + (astroSelectedCode === '020' ? ' · NÚCLEO' : ' · 1º SUMÁRIO');
+  if ($('astro-readout-title')) $('astro-readout-title').textContent = title;
+  document.querySelectorAll('.astro-node').forEach((n) => {
+    n.classList.toggle('is-active', n.dataset.astroCode === astroSelectedCode);
+  });
+}
+document.querySelectorAll('.astro-node').forEach((node) => {
+  const activate = () => selectAstroClass(node.dataset.astroCode);
+  node.addEventListener('click', activate);
+  node.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      activate();
+    }
+  });
+});
+$('btn-astro-explore')?.addEventListener('click', () => {
+  show('cdd', 'cdd:consulta');
+  $('cdd-code').value = astroSelectedCode;
+  renderCDD(searchCDD(astroSelectedCode));
+});
+document.querySelectorAll('[data-astro-jump]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const code = btn.dataset.astroJump;
+    show('cdd', 'cdd:consulta');
+    $('cdd-code').value = code;
+    renderCDD(searchCDD(code));
+  });
+});
+selectAstroClass('020');
+
 function init() {
   applySkin(document.documentElement.getAttribute('data-skin') || 'original', false);
   applyLayout(document.documentElement.getAttribute('data-layout') || 'hud', false);
@@ -6424,7 +6943,7 @@ init();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
         ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Verifique upload' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v4.0)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Service Worker offline (v4.1)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
         ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -6739,7 +7258,7 @@ async function pushToCloud(manual) {
     const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
     await setDoc(ref, {
       appId: 'biblioapp',
-      version: '4.0',
+      version: '4.1',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
