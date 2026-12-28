@@ -83,7 +83,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v4.3';
+      var CURRENT_CACHE = 'biblioapp-pwa-v4.4';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -137,7 +137,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v4.3 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v4.4 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1401,7 +1401,7 @@ html[data-boot-unlocked="true"] #auth-overlay { display: none; }
 
 
 /* =====================================================================
-   v4.3 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v4.4 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1839,7 +1839,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v4.3 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v4.4 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1996,7 +1996,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v4.3 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v4.4 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2204,7 +2204,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v4.3 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v4.4 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2321,7 +2321,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v4.3 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v4.4 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2362,7 +2362,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v4.3 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v4.4 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2441,7 +2441,7 @@ html[data-contrast="high"] .inst-action-link {
 
 
 /* =====================================================================
-   v4.3 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   v4.4 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
    ===================================================================== */
 html, body {
   width: 100%;
@@ -2747,7 +2747,7 @@ html[data-layout="minimalista"] .app {
 
 
 /* =====================================================================
-   v4.3 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
+   v4.4 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
    ===================================================================== */
 html, body {
   overflow-x: hidden;
@@ -2820,7 +2820,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.3 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
+   v4.4 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
    ===================================================================== */
 /* Telas médias de notebook/tablet (761px a 1140px): evita aperto na barra superior */
 @media (min-width: 761px) and (max-width: 1140px) {
@@ -2916,7 +2916,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.3 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
+   v4.4 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
    ===================================================================== */
 .grid2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3176,7 +3176,7 @@ html[data-contrast="high"] .mbn-btn.active {
 
 
 /* =====================================================================
-   v4.3 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
+   v4.4 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
    ===================================================================== */
 .hero-postcard {
   display: grid;
@@ -3554,7 +3554,7 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
 
 
 /* =====================================================================
-   v4.3 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
+   v4.4 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
    ===================================================================== */
 
 /* 1. Equilíbrio da barra superior no PC: "Autoria: Emerson Balbueno Teles" 100% legível */
@@ -3827,6 +3827,43 @@ html[data-contrast="high"] .hud-pulse-dot {
   animation: none !important;
 }
 
+
+/* =====================================================================
+   v4.4 — NOTAS DE CARÁTER DEMONSTRATIVO E DIREITOS RESERVADOS A TERCEIROS
+   ===================================================================== */
+.rights-note {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold-line);
+  background: var(--input-bg);
+  color: var(--mut);
+  font-size: 0.76rem;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.rights-note strong {
+  color: var(--txt);
+}
+.rights-note-compact {
+  margin-top: 2px;
+  padding: 6px 9px;
+  font-size: 0.7rem;
+  line-height: 1.42;
+  width: 100%;
+}
+
+html[data-contrast="high"] .rights-note {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+html[data-contrast="high"] .rights-note strong {
+  color: #ffe600 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -4039,7 +4076,7 @@ html[data-contrast="high"] .hud-pulse-dot {
         <span>Apoiar o projeto (Pix)</span>
       </button>
       <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.3 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.4 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -4049,7 +4086,7 @@ html[data-contrast="high"] .hud-pulse-dot {
     <div class="hero-top hero-postcard">
       <div class="postcard-copy">
         <div class="postcard-eyebrow-row">
-          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.3 · Vidro Cristalino</div>
+          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.4 · Vidro Cristalino</div>
           <span class="postcard-call-stamp"><span class="hud-pulse-dot" aria-hidden="true"></span>CDD 020 · CIÊNCIA DA INFORMAÇÃO</span>
         </div>
 
@@ -4142,6 +4179,7 @@ html[data-contrast="high"] .hud-pulse-dot {
           </div>
           <button id="btn-astro-explore" class="astro-open-btn" type="button">Explorar →</button>
         </div>
+        <p class="rights-note rights-note-compact" style="margin-bottom:0"><strong>Demonstração didática:</strong> recorte ilustrativo do 1º Sumário. A CDD/DDC e o WebDewey exigem licença ou assinatura oficial da <strong>OCLC</strong>; todos os direitos reservados aos respectivos titulares.</p>
       </div>
     </div>
 
@@ -4352,6 +4390,7 @@ html[data-contrast="high"] .hud-pulse-dot {
             <button id="glossary-btn" class="ghost" type="button">Buscar</button>
           </div>
           <div id="glossary-list" class="list" style="margin-top:12px"></div>
+          <div class="rights-note"><strong>Nota de direitos e caráter demonstrativo:</strong> Os verbetes acima têm finalidade exclusivamente didática e demonstrativa. Sistemas, códigos e normas mencionados (como <strong>RDA / RDA Toolkit</strong>, <strong>CDD</strong>, <strong>CDU</strong> e normas técnicas da <strong>ABNT</strong>) requerem licença ou assinatura oficial para acesso ao conteúdo integral, sendo todos os direitos reservados aos seus respectivos titulares.</div>
         </div>
       </div>
 
@@ -4442,7 +4481,7 @@ html[data-contrast="high"] .hud-pulse-dot {
 
   <section class="panel" data-s="links">
     <div class="grid2">
-      <div class="box"><div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-link"></use></svg></span>Links fixos de pesquisa</h2><span class="tiny">Portais e bases de busca recorrente</span></div><div id="default-links" class="links"></div></div>
+      <div class="box"><div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-link"></use></svg></span>Links fixos de pesquisa</h2><span class="tiny">Portais e bases de busca recorrente</span></div><div id="default-links" class="links"></div><div class="rights-note"><strong>Aviso sobre acesso e licenciamento:</strong> O BiblioAPP oferece apenas atalhos para portais externos oficiais. Conteúdos restritos de bases, periódicos e ferramentas especializadas (como acervos assinados no <strong>Portal de Periódicos da CAPES</strong> via vínculo institucional/CAFe e serviços licenciados da <strong>OCLC / WebDewey</strong>) dependem de assinatura ou licença própria. Todos os direitos são reservados aos respectivos titulares.</div></div>
       <div id="link-form-box" class="box">
         <div class="title"><h2>Adicionar link</h2><div style="display:flex;gap:6px;align-items:center"><span class="edit-pill">Editando</span><span class="tiny">Personalizado</span></div></div>
         <input id="link-id" type="hidden" />
@@ -4466,7 +4505,7 @@ html[data-contrast="high"] .hud-pulse-dot {
       <div class="grid2">
         <div class="box">
           <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>Consultar CDD</h2><span class="badge">Base resumida · 134 classes</span></div>
-          <p class="tiny" style="margin:0 0 10px">Tabela didática offline (sumários 000–990 + recortes de 004–006, 020–029, 025.x e 027.x). Para classificação oficial completa, consulte a CDD integral / WebDewey (OCLC).</p>
+          <p class="tiny" style="margin:0 0 10px">Amostra didática offline com 134 entradas introdutórias (sumários 000–990 e recortes de estudo em 004–006, 020–029, 025.x e 027.x).</p>
           <div class="grid2" style="grid-template-columns:minmax(0,1fr) auto"><input id="cdd-code" class="field" placeholder="Ex.: 020, 025.4, 370, 910" /><button id="cdd-search" class="btn" type="button">Consultar</button></div>
           <div class="chips" style="margin-top:12px">
             <button class="tag cdd-sug" data-code="020" type="button">020</button><button class="tag cdd-sug" data-code="025.3" type="button">025.3</button><button class="tag cdd-sug" data-code="025.4" type="button">025.4</button><button class="tag cdd-sug" data-code="025.5" type="button">025.5</button><button class="tag cdd-sug" data-code="027.7" type="button">027.7</button><button class="tag cdd-sug" data-code="370" type="button">370</button><button class="tag cdd-sug" data-code="910" type="button">910</button>
@@ -4479,6 +4518,8 @@ html[data-contrast="high"] .hud-pulse-dot {
           <div id="cdd-subject-list" class="list" style="margin-top:12px"></div>
         </div>
       </div>
+
+      <div class="rights-note"><strong>Aviso de caráter demonstrativo e propriedade intelectual (CDD):</strong> Esta consulta disponibiliza apenas uma demonstração didática resumida, sem reproduzir a tabela completa da classificação. A <strong>Classificação Decimal de Dewey (CDD/DDC)</strong> e o <strong>WebDewey</strong> são propriedade intelectual da <strong>OCLC</strong>, cujo acesso integral e atualizado depende de licenciamento ou assinatura oficial. Todos os direitos são reservados aos respectivos titulares.</div>
 
       <div class="grid2" style="margin-top:16px">
         <div class="box"><div class="title"><h2>Favoritos CDD</h2><button id="cdd-clear-fav" class="ghost" type="button">Limpar</button></div><div id="cdd-favs" class="list"></div></div>
@@ -4503,7 +4544,7 @@ html[data-contrast="high"] .hud-pulse-dot {
           <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
             <div id="call-spine-preview" class="spine-card">025.3<br>S586c</div>
             <div style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:8px">
-              <p id="call-cutter-note" class="tiny" style="margin:0">Consulta didática para sobrenomes frequentes na área; para precisão catalográfica oficial, informe ou confirme o código exato na tabela Cutter-Sanborn completa.</p>
+              <p id="call-cutter-note" class="tiny" style="margin:0">Demonstração didática com amostra de 35 sobrenomes frequentes; para catalogação oficial, confirme o código na tabela Cutter-Sanborn integral ou nos instrumentos licenciados da sua instituição.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button id="btn-call-copy" class="btn" type="button">Copiar etiqueta</button>
                 <button id="btn-call-clear" class="ghost" type="button">Limpar</button>
@@ -4529,6 +4570,7 @@ html[data-contrast="high"] .hud-pulse-dot {
           </table></div>
         </div>
       </div>
+      <div class="rights-note"><strong>Aviso de caráter demonstrativo e propriedade intelectual (CDD, CDU e Tabelas):</strong> O montador de etiqueta e o quadro comparativo acima constituem mera demonstração didática de estudo. A <strong>CDD</strong> (<strong>OCLC</strong>) e a <strong>CDU</strong> (<strong>UDC Consortium</strong>), bem como edições comerciais ou adaptações licenciadas de tabelas auxiliares, exigem aquisição ou assinatura oficial para acesso integral e uso institucional, com todos os direitos reservados aos respectivos titulares.</div>
     </div>
 
     <!-- SUB-ABA 3: 1º SUMÁRIO & TREINO RÁPIDO -->
@@ -4537,6 +4579,7 @@ html[data-contrast="high"] .hud-pulse-dot {
         <div class="box"><div class="title"><h2>10 Classes principais (1º Sumário)</h2><span class="tiny">Visão geral</span></div><div id="cdd-main" class="grid2"></div></div>
         <div class="box"><div class="title"><h2>Treino rápido (amostra CDD)</h2><button id="quiz-new" class="ghost" type="button">Nova pergunta</button></div><div id="quiz-box"></div></div>
       </div>
+      <div class="rights-note"><strong>Aviso de caráter demonstrativo:</strong> Este sumário e o treino rápido utilizam apenas um recorte introdutório para fins educacionais. A CDD/DDC e o WebDewey são propriedade da <strong>OCLC</strong> e requerem licença ou assinatura oficial para consulta completa; todos os direitos são reservados aos respectivos titulares.</div>
     </div>
   </section>
 
@@ -4624,6 +4667,7 @@ html[data-contrast="high"] .hud-pulse-dot {
           <button id="btn-abnt-to-acervo" class="ghost" type="button">Salvar no Acervo</button>
           <button id="btn-abnt-clear" class="ghost" type="button">Limpar campos</button>
         </div>
+        <div class="rights-note"><strong>Aviso de caráter demonstrativo e direitos autorais (ABNT):</strong> Esta ferramenta tem finalidade meramente didática e demonstrativa, gerando rascunhos simplificados sem reproduzir o texto integral das normas. As normas técnicas <strong>ABNT NBR 6023</strong> e <strong>ABNT NBR 10520</strong> são protegidas por direitos autorais da <strong>Associação Brasileira de Normas Técnicas (ABNT)</strong>; o acesso completo e oficial depende de aquisição ou assinatura institucional licenciada. Todos os direitos são reservados aos respectivos titulares.</div>
       </div>
 
       <div class="box" style="margin-top:16px">
@@ -4644,6 +4688,7 @@ html[data-contrast="high"] .hud-pulse-dot {
         <div class="box"><div class="title"><h2>Modelos básicos ABNT (exemplos ilustrativos)</h2><span class="tiny">Guia rápido com cópia</span></div><div id="abnt-list" class="list"></div></div>
         <div class="box"><div class="title"><h2>Checklist ABNT</h2><span class="tiny">Conferência</span></div><div id="abnt-checks" class="checks"></div></div>
       </div>
+      <div class="rights-note"><strong>Aviso de caráter demonstrativo e direitos autorais (ABNT):</strong> Os modelos ilustrativos e a lista de conferência acima constituem síntese didática de apoio ao estudo e não substituem a consulta às normas oficiais da <strong>ABNT</strong>, cujo texto integral depende de aquisição ou assinatura licenciada junto à instituição detentora. Todos os direitos são reservados aos respectivos titulares.</div>
     </div>
   </section>
 
@@ -4753,10 +4798,11 @@ html[data-contrast="high"] .hud-pulse-dot {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.3 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.4 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
+    <button id="btn-legal-footer" class="footer-link" type="button">Aviso legal e direitos</button>
     <button id="btn-autor-footer" class="footer-link" type="button">Sobre Emerson Balbueno Teles</button>
     <button id="btn-pix-footer" class="footer-link" type="button">Apoiar (Pix)</button>
   </div>
@@ -4814,6 +4860,10 @@ html[data-contrast="high"] .hud-pulse-dot {
     <div id="autor-proj-box" class="modal-box" hidden>
       <p class="modal-eyebrow" style="margin:0">Iniciativas educacionais relacionadas</p>
       <ul id="autor-proj-list" class="autor-list"></ul>
+    </div>
+    <div id="autor-legal-box" class="modal-box">
+      <p class="modal-eyebrow" style="margin:0">Aviso Legal, Licenças e Direitos de Terceiros</p>
+      <p id="autor-legal-text" class="tiny" style="margin:0;line-height:1.55"></p>
     </div>
   </div>
 </div>
@@ -4978,7 +5028,7 @@ html[data-contrast="high"] .hud-pulse-dot {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.3</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.4</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -5314,6 +5364,9 @@ function openAutorModal(opener) {
     prList.appendChild(li);
   });
 
+  const defaultLegal = 'O BiblioAPP é um recurso educacional independente, sem vínculo oficial ou comercial com entidades normalizadoras ou editoras. Nos módulos que referenciam sistemas de classificação, normas técnicas, códigos catalográficos ou bases que exigem assinatura ou licença (como CDD/WebDewey da OCLC, CDU do UDC Consortium, normas ABNT NBR 6023/10520, RDA/RDA Toolkit, tabelas editoriais licenciadas e acervos restritos de portais acadêmicos), o conteúdo exibido tem caráter exclusivamente didático e demonstrativo, não substituindo o acesso oficial licenciado. Todos os direitos, marcas e conteúdos originais são reservados aos seus respectivos titulares.';
+  if ($('autor-legal-text')) $('autor-legal-text').textContent = cfg.avisoLegal || defaultLegal;
+
   $('modal-autor').hidden = false;
   $('btn-close-autor').focus();
 }
@@ -5349,6 +5402,7 @@ $('btn-copy-pix').addEventListener('click', async () => {
 $('btn-autor-topo')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
 $('btn-autor-drawer')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
 $('btn-autor-footer')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
+$('btn-legal-footer')?.addEventListener('click', (e) => { openAutorModal(e.currentTarget); setTimeout(() => $('autor-legal-box')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60); });
 $('btn-autor-chip')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
 $('btn-autor-home')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
 $('btn-autor-home-link')?.addEventListener('click', (e) => openAutorModal(e.currentTarget));
@@ -6132,7 +6186,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.3', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.4', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -7225,8 +7279,8 @@ init();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
         ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Cache / Verifique' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v4.3)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
-        ['Abertura 100% offline (sem travar login)', 'Ativada (v4.3)', true],
+        ['Service Worker offline (v4.4)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Abertura 100% offline (sem travar login)', 'Ativada (v4.4)', true],
         ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -7643,7 +7697,7 @@ async function pushToCloud(manual) {
     const ref = fb.fsPkg.doc(fb.db, 'biblioapp_users', currentAuthUser.uid);
     await fb.fsPkg.setDoc(ref, {
       appId: 'biblioapp',
-      version: '4.3',
+      version: '4.4',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
