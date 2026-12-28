@@ -39,6 +39,15 @@
     root.setAttribute('data-skin', skin);
     root.setAttribute('data-layout', layout);
 
+    // Libera abertura instantânea sem tela de login travada para quem já usa Modo Local ou sessão Google salva
+    try {
+      var isLocalSaved = window.localStorage.getItem('biblioapp-local-mode') === '1';
+      var hasLastAuth = Boolean(window.localStorage.getItem('biblioapp-last-auth'));
+      if (isLocalSaved || hasLastAuth) {
+        root.setAttribute('data-boot-unlocked', 'true');
+      }
+    } catch (e) {}
+
     // Restaura acessibilidade WCAG antes da primeira pintura (zero flash)
     try {
       var a11yRaw = window.localStorage.getItem('biblioapp-a11y');
@@ -74,7 +83,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v4.2';
+      var CURRENT_CACHE = 'biblioapp-pwa-v4.3';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -116,7 +125,7 @@
               reg.unregister().catch(function () {});
             } else {
               if (reg.waiting) { try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {} }
-              try { reg.update().catch(function () {}); } catch (e) {}
+              if (navigator.onLine !== false) { try { reg.update().catch(function () {}); } catch (e) {} }
             }
           });
         }).catch(function () {});
@@ -128,7 +137,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v4.2 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v4.3 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1328,6 +1337,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 .auth-locked .topbar,
 .auth-locked .app,
 .auth-locked .app-footer { display: none !important; }
+html[data-boot-unlocked="true"] #auth-overlay { display: none; }
 
 .auth-overlay {
   position: fixed;
@@ -1391,7 +1401,7 @@ html[data-layout="minimalista"] .grid3 { grid-template-columns: 1fr; }
 
 
 /* =====================================================================
-   v4.2 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v4.3 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1829,7 +1839,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v4.2 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v4.3 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1986,7 +1996,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v4.2 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v4.3 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2194,7 +2204,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v4.2 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v4.3 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2311,7 +2321,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v4.2 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v4.3 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2352,7 +2362,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v4.2 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v4.3 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2431,7 +2441,7 @@ html[data-contrast="high"] .inst-action-link {
 
 
 /* =====================================================================
-   v4.2 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   v4.3 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
    ===================================================================== */
 html, body {
   width: 100%;
@@ -2737,7 +2747,7 @@ html[data-layout="minimalista"] .app {
 
 
 /* =====================================================================
-   v4.2 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
+   v4.3 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
    ===================================================================== */
 html, body {
   overflow-x: hidden;
@@ -2810,7 +2820,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.2 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
+   v4.3 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
    ===================================================================== */
 /* Telas médias de notebook/tablet (761px a 1140px): evita aperto na barra superior */
 @media (min-width: 761px) and (max-width: 1140px) {
@@ -2906,7 +2916,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.2 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
+   v4.3 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
    ===================================================================== */
 .grid2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3166,7 +3176,7 @@ html[data-contrast="high"] .mbn-btn.active {
 
 
 /* =====================================================================
-   v4.2 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
+   v4.3 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
    ===================================================================== */
 .hero-postcard {
   display: grid;
@@ -3544,7 +3554,7 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
 
 
 /* =====================================================================
-   v4.2 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
+   v4.3 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
    ===================================================================== */
 
 /* 1. Equilíbrio da barra superior no PC: "Autoria: Emerson Balbueno Teles" 100% legível */
@@ -3867,7 +3877,7 @@ html[data-contrast="high"] .hud-pulse-dot {
       <button id="local-mode-btn" class="ghost" type="button">Usar modo local (offline / sem login)</button>
     </div>
     <div id="auth-error" class="auth-error"></div>
-    <div class="auth-note">Para funcionar corretamente, publique o app em um link HTTPS e mantenha o provedor Google ativo no Firebase Authentication.</div>
+    <div id="auth-note" class="auth-note">Você pode usar o BiblioAPP 100% offline no modo local ou entrar com Google quando estiver conectado para sincronizar na nuvem.</div>
   </div>
 </div>
 
@@ -4029,7 +4039,7 @@ html[data-contrast="high"] .hud-pulse-dot {
         <span>Apoiar o projeto (Pix)</span>
       </button>
       <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.2 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.3 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -4039,7 +4049,7 @@ html[data-contrast="high"] .hud-pulse-dot {
     <div class="hero-top hero-postcard">
       <div class="postcard-copy">
         <div class="postcard-eyebrow-row">
-          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.2 · Vidro Cristalino</div>
+          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.3 · Vidro Cristalino</div>
           <span class="postcard-call-stamp"><span class="hud-pulse-dot" aria-hidden="true"></span>CDD 020 · CIÊNCIA DA INFORMAÇÃO</span>
         </div>
 
@@ -4743,7 +4753,7 @@ html[data-contrast="high"] .hud-pulse-dot {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.2 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.3 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -4968,7 +4978,7 @@ html[data-contrast="high"] .hud-pulse-dot {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.2</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.3</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -6122,7 +6132,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.2', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.3', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -7214,8 +7224,9 @@ init();
       instDiagList.replaceChildren();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
-        ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Verifique upload' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v4.2)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Cache / Verifique' : 'Inativo'), manifestOk],
+        ['Service Worker offline (v4.3)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Abertura 100% offline (sem travar login)', 'Ativada (v4.3)', true],
         ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -7367,7 +7378,7 @@ init();
       }
     });
     navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then((reg) => {
-      reg.update().catch(() => {});
+      if (navigator.onLine !== false) reg.update().catch(() => {});
       if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
       reg.addEventListener('updatefound', () => {
         const nw = reg.installing;
@@ -7389,10 +7400,11 @@ init();
 </script>
 
 <script type="module" id="biblioapp-auth">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-
+/* =====================================================================
+   AUTENTICAÇÃO GOOGLE + SINCRONIZAÇÃO FIRESTORE (100% OFFLINE-FIRST)
+   Zero imports remotos estáticos: o app abre e funciona 100% offline;
+   o Firebase SDK só é carregado dinamicamente quando houver conexão.
+   ===================================================================== */
 const firebaseConfig = {
   apiKey: "AIzaSyC7JokhZKTm29qUUT47hxgss2wubTnOgp8",
   authDomain: "biblioemerson-app.firebaseapp.com",
@@ -7402,19 +7414,16 @@ const firebaseConfig = {
   appId: "1:710189853432:web:441e8bc7f3b7ac67dea90d"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
-provider.setCustomParameters({ prompt: 'select_account' });
-try { await setPersistence(auth, browserLocalPersistence); } catch {}
-
+const FB_BASE = 'https://www.gstatic.com/firebasejs/10.12.5/';
 const LOCAL_MODE_KEY = 'biblioapp-local-mode';
+const LAST_AUTH_KEY = 'biblioapp-last-auth';
+
 const overlay = document.getElementById('auth-overlay');
 const loginBtn = document.getElementById('google-login-btn');
 const localModeBtn = document.getElementById('local-mode-btn');
 const logoutBtn = document.getElementById('google-logout-btn');
 const errorBox = document.getElementById('auth-error');
+const authNote = document.getElementById('auth-note');
 const userWrap = document.getElementById('auth-user');
 const userText = document.getElementById('auth-user-text');
 const userAvatar = document.getElementById('auth-avatar');
@@ -7427,12 +7436,32 @@ const btnPull = document.getElementById('btn-sync-pull');
 const ALLOWED_EMAILS = [];
 const ALLOWED_DOMAINS = [];
 let currentAuthUser = null;
+let cachedSessionUser = null;
 let cloudPushTimer = null;
+let fbMod = null;
+let fbLoadingPromise = null;
+let fbObserverBound = false;
+
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('firebase-timeout')), ms))
+  ]);
+}
 
 function setError(message = '') {
   if (!errorBox) return;
   errorBox.textContent = message;
   errorBox.style.display = message ? 'block' : 'none';
+}
+
+function updateOfflineNote() {
+  if (!authNote) return;
+  if (navigator.onLine === false) {
+    authNote.textContent = 'Sem conexão com a internet detectada. Toque em “Usar modo local (offline / sem login)” acima para abrir o BiblioAPP imediatamente.';
+  } else {
+    authNote.textContent = 'Você pode usar o BiblioAPP 100% offline no modo local ou entrar com Google quando estiver conectado para sincronizar na nuvem.';
+  }
 }
 
 function setSyncStatus(label, detail, stateClass) {
@@ -7460,9 +7489,37 @@ function readProfileName() {
   return '';
 }
 
+function readCachedAuth() {
+  try {
+    const raw = localStorage.getItem(LAST_AUTH_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (obj && typeof obj === 'object' && (obj.name || obj.email || obj.uid)) return obj;
+  } catch {}
+  return null;
+}
+
+function saveCachedAuth(user) {
+  if (!user) return;
+  try {
+    localStorage.setItem(LAST_AUTH_KEY, JSON.stringify({
+      name: resolveFullName(user),
+      displayName: String(user.displayName || ''),
+      email: String(user.email || ''),
+      uid: String(user.uid || ''),
+      at: Date.now()
+    }));
+  } catch {}
+}
+
+function clearCachedAuth() {
+  cachedSessionUser = null;
+  try { localStorage.removeItem(LAST_AUTH_KEY); } catch {}
+}
+
 function resolveFullName(user) {
   const profileName = readProfileName();
-  const googleName = String(user?.displayName || '').trim();
+  const googleName = String(user?.displayName || user?.name || '').trim();
   if (profileName) {
     if (!googleName) return profileName;
     const pFirst = profileName.split(/\s+/)[0].toLowerCase();
@@ -7486,14 +7543,16 @@ function isAllowed(user) {
 }
 
 function syncAuthBadge(user) {
-  const u = user || currentAuthUser;
+  const u = user || currentAuthUser || cachedSessionUser;
+  const isLiveGoogle = Boolean(currentAuthUser);
+  const isCachedOffline = !isLiveGoogle && Boolean(cachedSessionUser);
   if (u) {
     const full = resolveFullName(u);
-    if (userText) userText.textContent = full;
+    if (userText) userText.textContent = isCachedOffline && navigator.onLine === false ? full + ' (Offline)' : full;
     if (userAvatar) userAvatar.textContent = initials(full);
     if (logoutBtn) logoutBtn.textContent = 'Sair';
     const dlbl = document.getElementById('btn-logout-drawer-label');
-    if (dlbl) dlbl.textContent = 'Sair da conta Google';
+    if (dlbl) dlbl.textContent = isLiveGoogle ? 'Sair da conta Google' : 'Sair / Trocar conta';
   } else {
     const full = readProfileName() || 'Emerson Balbueno Teles';
     if (userText) userText.textContent = full + ' (Local)';
@@ -7503,34 +7562,88 @@ function syncAuthBadge(user) {
     if (dlbl) dlbl.textContent = 'Entrar com Google (Nuvem)';
   }
 }
-window.biblioSyncAuthBadge = () => syncAuthBadge(currentAuthUser);
+window.biblioSyncAuthBadge = () => syncAuthBadge(currentAuthUser || cachedSessionUser);
+
+function revealAppShell() {
+  document.documentElement.setAttribute('data-boot-unlocked', 'true');
+  document.body.classList.remove('auth-locked');
+  if (overlay) overlay.style.display = 'none';
+  if (userWrap) userWrap.hidden = false;
+}
 
 function enterLocalMode() {
   try { localStorage.setItem(LOCAL_MODE_KEY, '1'); } catch {}
   currentAuthUser = null;
+  cachedSessionUser = null;
   window.__biblioCloudSynced = false;
-  document.body.classList.remove('auth-locked');
-  if (overlay) overlay.style.display = 'none';
-  if (userWrap) userWrap.hidden = false;
+  revealAppShell();
   syncAuthBadge(null);
-  setSyncStatus('Modo local', 'Seus dados estão salvos apenas neste navegador. Clique em “Entrar Google” no topo para ativar a sincronização na nuvem.', '');
+  setError('');
+  setSyncStatus(
+    navigator.onLine === false ? 'Modo local (offline)' : 'Modo local',
+    'Seus dados estão salvos localmente neste aparelho e funcionam 100% sem internet. Quando quiser sincronizar na nuvem, conecte-se e clique em “Entrar Google”.',
+    ''
+  );
+}
+
+function enterCachedSession(cached) {
+  cachedSessionUser = cached;
+  window.__biblioCloudSynced = false;
+  revealAppShell();
+  syncAuthBadge(cached);
+  setError('');
+  if (navigator.onLine === false) {
+    setSyncStatus('Offline (salvo local)', 'Você está sem internet. O BiblioAPP abriu normalmente com seus dados locais e sincronizará sua conta Google assim que reconectar.', 'is-warn');
+  } else {
+    setSyncStatus('Conectando nuvem...', 'Abrindo com seus dados locais enquanto a sessão Google reconecta em segundo plano.', '');
+  }
+}
+
+async function ensureFirebase() {
+  if (fbMod) return fbMod;
+  if (navigator.onLine === false) return null;
+  if (!fbLoadingPromise) {
+    fbLoadingPromise = withTimeout(
+      Promise.all([
+        import(FB_BASE + 'firebase-app.js'),
+        import(FB_BASE + 'firebase-auth.js'),
+        import(FB_BASE + 'firebase-firestore.js')
+      ]),
+      7000
+    ).then(async ([appPkg, authPkg, fsPkg]) => {
+      const app = appPkg.initializeApp(firebaseConfig);
+      const auth = authPkg.getAuth(app);
+      const db = fsPkg.getFirestore(app);
+      const provider = new authPkg.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try { await authPkg.setPersistence(auth, authPkg.browserLocalPersistence); } catch {}
+      fbMod = { app, auth, db, provider, authPkg, fsPkg };
+      return fbMod;
+    }).catch(() => {
+      fbLoadingPromise = null;
+      return null;
+    });
+  }
+  return fbLoadingPromise;
 }
 
 async function pushToCloud(manual) {
-  if (!currentAuthUser || !window.biblioGetState) {
-    if (manual && window.biblioShowToast) window.biblioShowToast('Faça login com Google para sincronizar na nuvem.');
+  if (navigator.onLine === false) {
+    setSyncStatus('Offline (salvo local)', 'Sem internet no momento. Seus dados continuam salvos localmente e serão enviados ao reconectar.', 'is-warn');
+    if (manual && window.biblioShowToast) window.biblioShowToast('Sem internet: seus dados estão salvos localmente neste aparelho.');
     return;
   }
-  if (!navigator.onLine) {
-    setSyncStatus('Offline (salvo local)', 'Sem internet no momento. Seus dados continuam salvos localmente e serão enviados ao reconectar.', 'is-warn');
+  const fb = await ensureFirebase();
+  if (!fb || !currentAuthUser || !window.biblioGetState) {
+    if (manual && window.biblioShowToast) window.biblioShowToast('Faça login com Google (conectado à internet) para sincronizar na nuvem.');
     return;
   }
   try {
     const st = window.biblioGetState();
-    const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
-    await setDoc(ref, {
+    const ref = fb.fsPkg.doc(fb.db, 'biblioapp_users', currentAuthUser.uid);
+    await fb.fsPkg.setDoc(ref, {
       appId: 'biblioapp',
-      version: '4.2',
+      version: '4.3',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
@@ -7550,17 +7663,19 @@ async function pushToCloud(manual) {
 }
 
 async function pullFromCloud(manual) {
-  if (!currentAuthUser) {
+  if (navigator.onLine === false) {
+    setSyncStatus('Offline (salvo local)', 'Sem conexão com a internet para consultar a nuvem. Seus dados locais seguem disponíveis.', 'is-warn');
+    if (manual && window.biblioShowToast) window.biblioShowToast('Sem internet: operando com seus dados locais.');
+    return;
+  }
+  const fb = await ensureFirebase();
+  if (!fb || !currentAuthUser) {
     if (manual && window.biblioShowToast) window.biblioShowToast('Faça login com Google para baixar dados da nuvem.');
     return;
   }
-  if (!navigator.onLine) {
-    setSyncStatus('Offline (salvo local)', 'Sem conexão com a internet para consultar a nuvem.', 'is-warn');
-    return;
-  }
   try {
-    const ref = doc(db, 'biblioapp_users', currentAuthUser.uid);
-    const snap = await getDoc(ref);
+    const ref = fb.fsPkg.doc(fb.db, 'biblioapp_users', currentAuthUser.uid);
+    const snap = await fb.fsPkg.getDoc(ref);
     if (!snap.exists()) {
       await pushToCloud(false);
       if (manual && window.biblioShowToast) window.biblioShowToast('Primeiro envio concluído: seus dados locais foram salvos na nuvem.');
@@ -7589,7 +7704,7 @@ async function pullFromCloud(manual) {
 }
 
 window.biblioScheduleCloudPush = () => {
-  if (!currentAuthUser) return;
+  if (!currentAuthUser || navigator.onLine === false) return;
   clearTimeout(cloudPushTimer);
   cloudPushTimer = setTimeout(() => { pushToCloud(false); }, 1500);
 };
@@ -7597,31 +7712,55 @@ window.biblioScheduleCloudPush = () => {
 function unlockUI(user) {
   try { localStorage.removeItem(LOCAL_MODE_KEY); } catch {}
   currentAuthUser = user;
-  document.body.classList.remove('auth-locked');
-  if (overlay) overlay.style.display = 'none';
-  if (userWrap) userWrap.hidden = false;
+  cachedSessionUser = null;
+  saveCachedAuth(user);
+  revealAppShell();
   syncAuthBadge(user);
   setError('');
   pullFromCloud(false);
 }
 
-function lockUI(message = '') {
+function lockUI(message = '', forceShow = false) {
   currentAuthUser = null;
   window.__biblioCloudSynced = false;
-  if (!message && localStorage.getItem(LOCAL_MODE_KEY) === '1') {
-    enterLocalMode();
-    return;
+  if (!forceShow && !message) {
+    if (localStorage.getItem(LOCAL_MODE_KEY) === '1') {
+      enterLocalMode();
+      return;
+    }
+    const cached = readCachedAuth();
+    if (cached) {
+      enterCachedSession(cached);
+      return;
+    }
   }
+  document.documentElement.removeAttribute('data-boot-unlocked');
   document.body.classList.add('auth-locked');
   if (overlay) overlay.style.display = 'flex';
   if (userWrap) userWrap.hidden = true;
+  updateOfflineNote();
   setError(message);
 }
 
 async function startGoogleLogin() {
   setError('');
+  if (navigator.onLine === false) {
+    setError('Sem conexão com a internet. Toque em “Usar modo local (offline / sem login)” abaixo para entrar agora — seus dados ficarão salvos neste aparelho.');
+    return;
+  }
+  const origTxt = loginBtn ? loginBtn.textContent : '';
+  if (loginBtn) {
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Conectando ao Google...';
+  }
   try {
-    await signInWithPopup(auth, provider);
+    const fb = await ensureFirebase();
+    if (!fb) {
+      setError('Não foi possível conectar ao servidor do Google agora (rede instável ou offline). Use o modo local offline abaixo.');
+      return;
+    }
+    bindFirebaseObserver(fb);
+    await fb.authPkg.signInWithPopup(fb.auth, fb.provider);
     return;
   } catch (error) {
     const code = String(error?.code || '');
@@ -7632,26 +7771,79 @@ async function startGoogleLogin() {
       'auth/operation-not-supported-in-this-environment'
     ].some((item) => code.includes(item.split('/')[1]) || code === item);
 
-    if (canFallbackToRedirect) {
+    if (canFallbackToRedirect && fbMod) {
       try {
         sessionStorage.setItem('be-auth-redirect', '1');
-        await signInWithRedirect(auth, provider);
+        await fbMod.authPkg.signInWithRedirect(fbMod.auth, fbMod.provider);
         return;
       } catch {
-        lockUI('Não foi possível abrir o login do Google. Verifique se o domínio está autorizado no Firebase ou use o modo local.');
+        lockUI('Não foi possível abrir o login do Google. Verifique se o domínio está autorizado no Firebase ou use o modo local.', true);
         return;
       }
     }
-    lockUI('Falha ao entrar com Google: ' + (error?.message || 'erro desconhecido'));
+    setError('Falha ao entrar com Google: ' + (error?.message || 'erro desconhecido') + '. Você pode usar o modo local offline abaixo.');
+  } finally {
+    if (loginBtn) {
+      loginBtn.disabled = false;
+      loginBtn.textContent = origTxt || 'Entrar com Google (com Nuvem)';
+    }
   }
 }
 
-if (localStorage.getItem(LOCAL_MODE_KEY) === '1') {
-  enterLocalMode();
-} else {
-  document.body.classList.add('auth-locked');
+function bindFirebaseObserver(fb) {
+  if (!fb || fbObserverBound) return;
+  fbObserverBound = true;
+  fb.authPkg.getRedirectResult(fb.auth).then(async (redirectResult) => {
+    if (redirectResult?.user && !isAllowed(redirectResult.user)) {
+      await fb.authPkg.signOut(fb.auth);
+      clearCachedAuth();
+      lockUI('Sua conta Google não está autorizada a acessar este app.', true);
+    }
+  }).catch(() => {
+    if (localStorage.getItem(LOCAL_MODE_KEY) !== '1' && !readCachedAuth()) {
+      setError('Erro no retorno do login Google. Você pode tentar novamente ou usar o modo local offline.');
+    }
+  });
+
+  fb.authPkg.onAuthStateChanged(fb.auth, async (user) => {
+    if (!user) {
+      if (localStorage.getItem(LOCAL_MODE_KEY) === '1') {
+        enterLocalMode();
+        return;
+      }
+      if (readCachedAuth()) {
+        // Sessão Google expirou online: preserva acesso aos dados locais sem expulsar o usuário
+        clearCachedAuth();
+        enterLocalMode();
+        setSyncStatus('Sessão expirada · Local', 'Sua sessão Google expirou, mas todos os seus dados locais continuam abertos. Clique em “Entrar Google” quando quiser reconectar.', 'is-warn');
+        return;
+      }
+      lockUI('', true);
+      return;
+    }
+    if (!isAllowed(user)) {
+      await fb.authPkg.signOut(fb.auth);
+      clearCachedAuth();
+      lockUI('Sua conta Google não está autorizada a acessar este app.', true);
+      return;
+    }
+    unlockUI(user);
+  });
 }
 
+async function connectFirebaseBackground() {
+  if (navigator.onLine === false) return;
+  const fb = await ensureFirebase();
+  if (!fb) {
+    if (cachedSessionUser) {
+      setSyncStatus('Offline (salvo local)', 'Não foi possível alcançar a nuvem agora. Seus dados locais seguem 100% disponíveis.', 'is-warn');
+    }
+    return;
+  }
+  bindFirebaseObserver(fb);
+}
+
+// 1. Conecta todos os botões IMEDIATAMENTE (sem depender de internet ou Firebase!)
 loginBtn?.addEventListener('click', startGoogleLogin);
 localModeBtn?.addEventListener('click', enterLocalMode);
 btnPush?.addEventListener('click', () => pushToCloud(true));
@@ -7662,40 +7854,48 @@ document.getElementById('btn-logout-drawer')?.addEventListener('click', () => {
   logoutBtn?.click();
 });
 logoutBtn?.addEventListener('click', async () => {
-  if (!currentAuthUser) {
-    try { localStorage.removeItem(LOCAL_MODE_KEY); } catch {}
-    lockUI();
-    return;
+  const wasGoogle = Boolean(currentAuthUser || cachedSessionUser);
+  if (wasGoogle && fbMod && currentAuthUser) {
+    try { await fbMod.authPkg.signOut(fbMod.auth); } catch {}
   }
-  await signOut(auth);
   try { localStorage.removeItem(LOCAL_MODE_KEY); } catch {}
-  lockUI();
+  clearCachedAuth();
+  lockUI('', true);
 });
 
-try {
-  const redirectResult = await getRedirectResult(auth);
-  if (redirectResult?.user && !isAllowed(redirectResult.user)) {
-    await signOut(auth);
-    lockUI('Sua conta Google não está autorizada a acessar este app.');
-  }
-} catch {
-  if (localStorage.getItem(LOCAL_MODE_KEY) !== '1') {
-    lockUI('Erro no retorno do login Google. Confirme se o domínio está autorizado no Firebase ou use o modo local.');
+// 2. Estado inicial síncrono (abertura em <1ms, 100% offline-first)
+updateOfflineNote();
+if (localStorage.getItem(LOCAL_MODE_KEY) === '1') {
+  enterLocalMode();
+} else {
+  const initialCached = readCachedAuth();
+  if (initialCached) {
+    enterCachedSession(initialCached);
+  } else {
+    lockUI('', true);
   }
 }
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    lockUI();
-    return;
-  }
-  if (!isAllowed(user)) {
-    await signOut(auth);
-    lockUI('Sua conta Google não está autorizada a acessar este app.');
-    return;
-  }
-  unlockUI(user);
+// 3. Reação automática a queda e retorno de internet
+window.addEventListener('offline', () => {
+  updateOfflineNote();
+  syncAuthBadge(currentAuthUser || cachedSessionUser);
+  setSyncStatus('Offline (salvo local)', 'Sem conexão com a internet. Tudo o que você salvar agora fica guardado localmente neste aparelho.', 'is-warn');
 });
+
+window.addEventListener('online', () => {
+  updateOfflineNote();
+  connectFirebaseBackground().then(() => {
+    if (currentAuthUser) {
+      pushToCloud(false);
+    }
+  });
+});
+
+// 4. Se houver conexão, conecta o Firebase em segundo plano sem travar o app
+if (navigator.onLine !== false) {
+  connectFirebaseBackground();
+}
 </script>
 
 </body>

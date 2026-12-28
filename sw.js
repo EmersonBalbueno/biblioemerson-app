@@ -1,10 +1,10 @@
 /**
- * sw.js — Service Worker Offline-First com Isolamento Estrito de Escopo
- * BiblioAPP · v4.2
+ * sw.js — Service Worker Offline-First com Timeout Rápido e Isolamento de Escopo
+ * BiblioAPP · v4.3
  * Autoria: Emerson Balbueno Teles
  */
 
-const CACHE_NAME = 'biblioapp-pwa-v4.2';
+const CACHE_NAME = 'biblioapp-pwa-v4.3';
 const OWN_PREFIXES = ['biblioapp-pwa-', 'biblioemerson-pwa-'];
 
 const ASSETS = [
@@ -22,6 +22,16 @@ const ASSETS = [
   './icon-maskable-512.png',
   './apple-touch-icon.png'
 ];
+
+function fetchWithTimeout(request, timeoutMs, init) {
+  if (typeof AbortController === 'undefined') {
+    return fetch(request, init);
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const opts = Object.assign({}, init || {}, { signal: controller.signal });
+  return fetch(request, opts).finally(() => clearTimeout(timer));
+}
 
 async function sanearCachesNoEscopo() {
   const myScope = self.registration ? self.registration.scope : new URL('./', self.location.href).href;
@@ -99,18 +109,19 @@ self.addEventListener('fetch', (event) => {
 
   if (url.pathname.endsWith('/pix-config.js') || url.pathname.endsWith('/autor-config.js')) {
     event.respondWith(
-      fetch(request, { cache: 'no-cache' })
+      fetchWithTimeout(request, 3000, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {
             const copy = response.clone();
             event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
+            return response;
           }
-          return response;
+          throw new Error('bad-status');
         })
         .catch(() =>
           caches.open(CACHE_NAME).then((cache) =>
             cache.match(request, { ignoreSearch: true }).then(
-              (cached) => cached || new Response('', { status: 503, statusText: 'Offline' })
+              (cached) => cached || new Response('', { status: 200, headers: { 'Content-Type': 'application/javascript; charset=utf-8' } })
             )
           )
         )
@@ -120,7 +131,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request, { cache: 'no-cache' })
+      fetchWithTimeout(request, 3500, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {
             const c1 = response.clone();
@@ -130,12 +141,15 @@ self.addEventListener('fetch', (event) => {
                 Promise.all([cache.put('./index.html', c1), cache.put('./', c2)])
               )
             );
+            return response;
           }
-          return response;
+          throw new Error('bad-nav-status');
         })
         .catch(() =>
           caches.open(CACHE_NAME).then((cache) =>
-            cache.match('./index.html').then((res) => res || cache.match('./'))
+            cache.match('./index.html', { ignoreSearch: true }).then(
+              (res) => res || cache.match('./', { ignoreSearch: true })
+            )
           )
         )
     );
@@ -147,7 +161,7 @@ self.addEventListener('fetch', (event) => {
       cache.match(request, { ignoreSearch: true }).then((cached) => {
         if (cached) {
           event.waitUntil(
-            fetch(request)
+            fetchWithTimeout(request, 4000)
               .then((response) => {
                 if (response && response.status === 200 && response.type === 'basic') {
                   return cache.put(request, response.clone());
@@ -158,7 +172,7 @@ self.addEventListener('fetch', (event) => {
           );
           return cached;
         }
-        return fetch(request)
+        return fetchWithTimeout(request, 4500)
           .then((response) => {
             if (response && response.status === 200 && response.type === 'basic') {
               const copy = response.clone();
