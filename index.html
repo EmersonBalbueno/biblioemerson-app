@@ -83,7 +83,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v4.4';
+      var CURRENT_CACHE = 'biblioapp-pwa-v4.5';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -137,7 +137,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v4.4 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v4.5 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1401,7 +1401,7 @@ html[data-boot-unlocked="true"] #auth-overlay { display: none; }
 
 
 /* =====================================================================
-   v4.4 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v4.5 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1839,7 +1839,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v4.4 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v4.5 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1996,7 +1996,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v4.4 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v4.5 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2204,7 +2204,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v4.4 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v4.5 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2321,7 +2321,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v4.4 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v4.5 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2362,7 +2362,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v4.4 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v4.5 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2441,7 +2441,7 @@ html[data-contrast="high"] .inst-action-link {
 
 
 /* =====================================================================
-   v4.4 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   v4.5 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
    ===================================================================== */
 html, body {
   width: 100%;
@@ -2747,7 +2747,7 @@ html[data-layout="minimalista"] .app {
 
 
 /* =====================================================================
-   v4.4 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
+   v4.5 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
    ===================================================================== */
 html, body {
   overflow-x: hidden;
@@ -2820,7 +2820,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.4 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
+   v4.5 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
    ===================================================================== */
 /* Telas médias de notebook/tablet (761px a 1140px): evita aperto na barra superior */
 @media (min-width: 761px) and (max-width: 1140px) {
@@ -2916,7 +2916,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.4 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
+   v4.5 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
    ===================================================================== */
 .grid2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3176,7 +3176,7 @@ html[data-contrast="high"] .mbn-btn.active {
 
 
 /* =====================================================================
-   v4.4 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
+   v4.5 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
    ===================================================================== */
 .hero-postcard {
   display: grid;
@@ -3554,7 +3554,7 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
 
 
 /* =====================================================================
-   v4.4 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
+   v4.5 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
    ===================================================================== */
 
 /* 1. Equilíbrio da barra superior no PC: "Autoria: Emerson Balbueno Teles" 100% legível */
@@ -3829,7 +3829,7 @@ html[data-contrast="high"] .hud-pulse-dot {
 
 
 /* =====================================================================
-   v4.4 — NOTAS DE CARÁTER DEMONSTRATIVO E DIREITOS RESERVADOS A TERCEIROS
+   v4.5 — NOTAS DE CARÁTER DEMONSTRATIVO E DIREITOS RESERVADOS A TERCEIROS
    ===================================================================== */
 .rights-note {
   margin-top: 12px;
@@ -3862,6 +3862,282 @@ html[data-contrast="high"] .rights-note {
 }
 html[data-contrast="high"] .rights-note strong {
   color: #ffe600 !important;
+}
+
+
+/* =====================================================================
+   v4.5 — FICHAS CATALOGRÁFICAS DO ACERVO (ISBD / AACR2 · 7,5 × 12,5 CM)
+   ===================================================================== */
+.subtabs-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fc-header-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-line);
+  background: var(--surface-2);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.fc-header-link:hover {
+  background: var(--a);
+  color: var(--btn-txt);
+  border-color: var(--a);
+}
+
+.badge-cip-ok {
+  border-color: rgba(66, 214, 152, 0.55) !important;
+  color: var(--ok) !important;
+}
+
+.fc-check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--mut);
+  cursor: pointer;
+}
+.fc-check-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--a);
+  cursor: pointer;
+}
+
+/* Cartão da Ficha Catalográfica (proporção clássica 12,5 × 7,5 cm) */
+.cip-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+}
+
+.cip-caption {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+}
+
+.cip-card {
+  width: 100%;
+  max-width: 472px; /* ~12,5 cm em 96dpi */
+  min-height: 270px; /* ~7,5 cm */
+  padding: 16px 18px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold-line);
+  background: var(--surface-solid);
+  color: var(--txt);
+  box-shadow: inset 0 0 0 1px var(--line), 0 10px 24px -16px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "Times New Roman", Georgia, Cambria, serif;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.cip-grid {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.cip-cutter-col {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--gold);
+  padding-top: 2px;
+  line-height: 1.35;
+}
+
+.cip-body-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cip-entry {
+  margin: 0;
+  font-weight: 700;
+}
+
+.cip-para {
+  margin: 0;
+  text-indent: 1.4em;
+}
+
+.cip-para-flat {
+  margin: 0;
+}
+
+.cip-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+}
+
+.cip-resp-line {
+  color: var(--mut);
+  font-family: inherit;
+  font-size: 0.7rem;
+}
+
+.cip-class-right {
+  margin-left: auto;
+  text-align: right;
+  font-weight: 900;
+  color: var(--a);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fc-list-item {
+  width: 100%;
+  appearance: none;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--txt);
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+.fc-list-item:hover {
+  border-color: var(--gold-line);
+  transform: translateY(-1px);
+}
+.fc-list-item.is-selected {
+  border-color: var(--gold-line);
+  box-shadow: 0 0 0 1px var(--gold-line);
+}
+.fc-list-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fc-list-copy strong {
+  font-size: 0.85rem;
+  color: var(--txt);
+}
+.fc-list-copy span {
+  font-size: 0.75rem;
+  color: var(--mut);
+}
+
+@media (max-width: 520px) {
+  .cip-card {
+    padding: 12px;
+    font-size: 0.82rem;
+  }
+  .cip-grid {
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+html[data-contrast="high"] .cip-stage,
+html[data-contrast="high"] .cip-card,
+html[data-contrast="high"] .fc-list-item,
+html[data-contrast="high"] .fc-header-link {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+  box-shadow: none !important;
+}
+html[data-contrast="high"] .cip-cutter-col,
+html[data-contrast="high"] .cip-class-right,
+html[data-contrast="high"] .cip-caption {
+  color: #ffe600 !important;
+}
+
+/* Impressão dedicada apenas da Ficha Catalográfica no tamanho padrão 12,5 × 7,5 cm */
+@media print {
+  body.print-cip-only .hero,
+  body.print-cip-only .panel:not([data-s="acervo"]),
+  body.print-cip-only [data-subpane="acervo:itens"],
+  body.print-cip-only #fc-form-box,
+  body.print-cip-only #fc-collection-box,
+  body.print-cip-only #fc-rights-note,
+  body.print-cip-only .cip-caption {
+    display: none !important;
+  }
+  body.print-cip-only [data-subpane="acervo:fichas"] {
+    display: block !important;
+  }
+  body.print-cip-only [data-subpane="acervo:fichas"] .grid2 {
+    display: block !important;
+  }
+  body.print-cip-only #fc-preview-box {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body.print-cip-only #fc-preview-box .title {
+    display: none !important;
+  }
+  body.print-cip-only .cip-stage {
+    border: 0 !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  body.print-cip-only .cip-card {
+    width: 12.5cm !important;
+    max-width: 12.5cm !important;
+    min-height: 7.5cm !important;
+    border: 1.5pt solid #111111 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    padding: 0.55cm 0.65cm !important;
+    margin: 0 auto !important;
+  }
+  body.print-cip-only .cip-cutter-col,
+  body.print-cip-only .cip-class-right,
+  body.print-cip-only .cip-resp-line {
+    color: #111111 !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4013,7 +4289,8 @@ html[data-contrast="high"] .rights-note strong {
       <div>
         <p class="drawer-group-label">Ferramentas Técnicas</p>
         <div class="drawer-nav-list">
-          <button class="drawer-nav-btn" data-p="acervo" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Acervo</span><span class="nav-num">07</span></button>
+          <button class="drawer-nav-btn" data-p="acervo" data-sub="acervo:itens" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Acervo</span><span class="nav-num">07</span></button>
+          <button id="btn-drawer-fichas" class="drawer-nav-btn" data-p="acervo" data-sub="acervo:fichas" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-note"></use></svg></span>Fichas Catalográficas</span><span class="nav-num">CIP</span></button>
           <button class="drawer-nav-btn" data-p="cdd" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>CDD &amp; Treino</span><span class="nav-num">08</span></button>
           <button class="drawer-nav-btn" data-p="pesquisa" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-search"></use></svg></span>Pesquisa &amp; ABNT</span><span class="nav-num">09</span></button>
           <button class="drawer-nav-btn" data-p="links" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-link"></use></svg></span>Links de Pesquisa</span><span class="nav-num">10</span></button>
@@ -4076,7 +4353,7 @@ html[data-contrast="high"] .rights-note strong {
         <span>Apoiar o projeto (Pix)</span>
       </button>
       <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.4 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.5 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -4086,7 +4363,7 @@ html[data-contrast="high"] .rights-note strong {
     <div class="hero-top hero-postcard">
       <div class="postcard-copy">
         <div class="postcard-eyebrow-row">
-          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.4 · Vidro Cristalino</div>
+          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.5 · Vidro Cristalino</div>
           <span class="postcard-call-stamp"><span class="hud-pulse-dot" aria-hidden="true"></span>CDD 020 · CIÊNCIA DA INFORMAÇÃO</span>
         </div>
 
@@ -4449,33 +4726,157 @@ html[data-contrast="high"] .rights-note strong {
   </section>
 
   <section class="panel" data-s="acervo">
-    <div id="item-form-box" class="box">
-      <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Novo item no acervo</h2><div style="display:flex;gap:6px;align-items:center"><span class="edit-pill">Editando</span><span class="tiny">Livros, artigos, PDFs e normas</span></div></div>
-      <input id="item-id" type="hidden" />
-      <div class="grid3">
-        <div><label for="item-title">Título</label><input id="item-title" class="field" placeholder="Ex.: Introdução à Biblioteconomia" /></div>
-        <div><label for="item-type">Tipo</label><select id="item-type" class="sel"><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select></div>
-        <div><label for="item-status">Status de leitura</label><select id="item-status" class="sel"><option value="A ler">A ler</option><option value="Lendo">Lendo</option><option value="Lido / Fichado">Lido / Fichado</option></select></div>
-      </div>
-      <div class="grid3" style="margin-top:12px">
-        <div><label for="item-cdd">Código CDD</label><input id="item-cdd" class="field" placeholder="020, 025.3, 370..." /></div>
-        <div><label for="item-subj">Disciplina (opcional)</label><select id="item-subj" class="sel"><option value="">Geral / Sem disciplina</option></select></div>
-        <div><label for="item-tags">Tags (opcional)</label><input id="item-tags" class="field" placeholder="Ex.: TCC, obrigatório, norma" /></div>
-      </div>
-      <div class="grid2" style="margin-top:12px"><div><label for="item-url">URL</label><input id="item-url" class="field" placeholder="https://..." /></div><div><label for="item-desc">Descrição / Referência</label><input id="item-desc" class="field" placeholder="Resumo, autor, utilidade ou referência ABNT..." /></div></div>
-      <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(120px,max-content))"><button id="item-save" class="btn" type="button">Salvar item</button><button id="item-clear" class="ghost" type="button">Limpar</button></div>
+    <div class="subtabs subtabs-2" role="tablist" aria-label="Subseções do Acervo">
+      <button class="subtab-btn active" data-subtab="acervo:itens" type="button" role="tab" aria-selected="true">Coleção &amp; Itens</button>
+      <button class="subtab-btn" data-subtab="acervo:fichas" type="button" role="tab" aria-selected="false">Fichas Catalográficas <span id="fc-subtab-count">(0)</span></button>
     </div>
-    <div class="box" style="margin-top:16px">
-      <div class="title"><h2>Itens catalogados</h2><span id="item-count" class="tiny">0 itens</span></div>
-      <div class="filter-bar-3">
-        <input id="item-filter" class="field" placeholder="Filtrar por título, CDD, tag ou descrição..." />
-        <select id="item-filter-type" class="sel" aria-label="Filtrar por tipo de material" style="width:auto"><option value="">Todos os tipos</option><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select>
-        <select id="item-filter-status" class="sel" aria-label="Filtrar por status de leitura" style="width:auto"><option value="">Todos os status</option><option value="A ler">A ler</option><option value="Lendo">Lendo</option><option value="Lido / Fichado">Lido / Fichado</option></select>
+
+    <!-- SUB-ABA 1: COLEÇÃO & ITENS (ENXUTA, ZERO POLUIÇÃO) -->
+    <div class="subpane active" data-subpane="acervo:itens">
+      <div id="item-form-box" class="box">
+        <div class="title">
+          <h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Novo item no acervo</h2>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <span class="edit-pill">Editando</span>
+            <button id="btn-go-fichas-top" class="fc-header-link" type="button">Fichas catalográficas →</button>
+          </div>
+        </div>
+        <input id="item-id" type="hidden" />
+        <div class="grid3">
+          <div><label for="item-title">Título</label><input id="item-title" class="field" placeholder="Ex.: Introdução à Biblioteconomia" /></div>
+          <div><label for="item-type">Tipo</label><select id="item-type" class="sel"><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select></div>
+          <div><label for="item-status">Status de leitura</label><select id="item-status" class="sel"><option value="A ler">A ler</option><option value="Lendo">Lendo</option><option value="Lido / Fichado">Lido / Fichado</option></select></div>
+        </div>
+        <div class="grid3" style="margin-top:12px">
+          <div><label for="item-cdd">Código CDD</label><input id="item-cdd" class="field" placeholder="020, 025.3, 370..." /></div>
+          <div><label for="item-subj">Disciplina (opcional)</label><select id="item-subj" class="sel"><option value="">Geral / Sem disciplina</option></select></div>
+          <div><label for="item-tags">Tags (opcional)</label><input id="item-tags" class="field" placeholder="Ex.: TCC, obrigatório, norma" /></div>
+        </div>
+        <div class="grid2" style="margin-top:12px"><div><label for="item-url">URL</label><input id="item-url" class="field" placeholder="https://..." /></div><div><label for="item-desc">Descrição / Referência</label><input id="item-desc" class="field" placeholder="Resumo, autor, utilidade ou referência ABNT..." /></div></div>
+        <div class="actions" style="margin-top:12px">
+          <button id="item-save" class="btn" type="button">Salvar item</button>
+          <button id="item-save-ficha" class="ghost" type="button">Salvar + Preencher ficha</button>
+          <button id="item-clear" class="ghost" type="button">Limpar</button>
+        </div>
       </div>
-      <div style="margin-bottom:12px">
-        <select id="item-filter-subj" class="sel" aria-label="Filtrar acervo por disciplina" style="max-width:340px"><option value="">Todas as disciplinas</option></select>
+
+      <div class="box" style="margin-top:16px">
+        <div class="title">
+          <h2>Itens catalogados</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span id="item-count" class="tiny">0 itens</span>
+            <button id="btn-go-fichas-list" class="fc-header-link" type="button">Ver fichas (0/0) →</button>
+          </div>
+        </div>
+        <div class="filter-bar-3">
+          <input id="item-filter" class="field" placeholder="Filtrar por título, CDD, tag ou descrição..." />
+          <select id="item-filter-type" class="sel" aria-label="Filtrar por tipo de material" style="width:auto"><option value="">Todos os tipos</option><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select>
+          <select id="item-filter-status" class="sel" aria-label="Filtrar por status de leitura" style="width:auto"><option value="">Todos os status</option><option value="A ler">A ler</option><option value="Lendo">Lendo</option><option value="Lido / Fichado">Lido / Fichado</option></select>
+        </div>
+        <div style="margin-bottom:12px">
+          <select id="item-filter-subj" class="sel" aria-label="Filtrar acervo por disciplina" style="max-width:340px"><option value="">Todas as disciplinas</option></select>
+        </div>
+        <div id="items-list" class="list"></div>
       </div>
-      <div id="items-list" class="list"></div>
+    </div>
+
+    <!-- SUB-ABA 2: SEÇÃO DEDICADA DE FICHAS CATALOGRÁFICAS -->
+    <div class="subpane" data-subpane="acervo:fichas">
+      <div class="grid2">
+        <div id="fc-form-box" class="box">
+          <div class="title">
+            <h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-note"></use></svg></span>Ficha Catalográfica do Item</h2>
+            <button id="btn-back-acervo-itens" class="fc-header-link" type="button">← Voltar à coleção</button>
+          </div>
+
+          <label for="fc-item-select">Item da coleção</label>
+          <select id="fc-item-select" class="sel"></select>
+
+          <div id="fc-empty-notice" class="call small" style="margin-top:12px" hidden>
+            <strong>Nenhum item na coleção ainda.</strong> Cadastre primeiro um livro, artigo ou documento em <strong>Coleção &amp; Itens</strong> para preencher e vincular a ficha catalográfica.
+          </div>
+
+          <div id="fc-fields-wrap" style="margin-top:12px">
+            <div class="grid2">
+              <div><label for="fc-autor">Entrada principal (SOBRENOME, Nome)</label><input id="fc-autor" class="field" placeholder="Ex.: MEY, Eliane Serrão Alves" /></div>
+              <div><label for="fc-cutter">Notação de autor (Cutter-Sanborn)</label><input id="fc-cutter" class="field" placeholder="Auto (amostra) ou manual · Ex.: M612c" /></div>
+            </div>
+
+            <div class="grid2" style="margin-top:10px">
+              <div><label for="fc-titulo">Título principal</label><input id="fc-titulo" class="field" placeholder="Ex.: Introdução à catalogação" /></div>
+              <div><label for="fc-subtitulo">Subtítulo (opcional)</label><input id="fc-subtitulo" class="field" placeholder="Ex.: fundamentos e prática" /></div>
+            </div>
+
+            <label for="fc-resp" style="margin-top:10px">Indicação de responsabilidade (opcional)</label>
+            <input id="fc-resp" class="field" placeholder="Ex.: Eliane Serrão Alves Mey, Naira Christofoletti Silveira" />
+
+            <div class="grid3" style="margin-top:10px">
+              <div><label for="fc-edicao">Edição</label><input id="fc-edicao" class="field" placeholder="Ex.: 2. ed." /></div>
+              <div><label for="fc-local">Local (Cidade)</label><input id="fc-local" class="field" placeholder="Ex.: Brasília" /></div>
+              <div><label for="fc-editora">Editora / Instituição</label><input id="fc-editora" class="field" placeholder="Ex.: Briquet de Lemos" /></div>
+            </div>
+
+            <div class="grid3" style="margin-top:10px">
+              <div><label for="fc-ano">Ano</label><input id="fc-ano" class="field" placeholder="Ex.: 2009" /></div>
+              <div><label for="fc-fisica">Descrição física</label><input id="fc-fisica" class="field" placeholder="Ex.: 258 p. : il. ; 21 cm" /></div>
+              <div><label for="fc-cdd">CDD</label><input id="fc-cdd" class="field" placeholder="Ex.: 025.3" /></div>
+            </div>
+
+            <details id="fc-more-details" class="form-details">
+              <summary>ISBN/ISSN, Série, Notas, Assuntos e Pista (opcional)</summary>
+              <div class="grid3">
+                <div><label for="fc-cdu">CDU (opcional)</label><input id="fc-cdu" class="field" placeholder="Ex.: 025.3" /></div>
+                <div><label for="fc-isbn">ISBN / ISSN</label><input id="fc-isbn" class="field" placeholder="Ex.: 978-85-85637-36-1" /></div>
+                <div><label for="fc-serie">Série / Coleção</label><input id="fc-serie" class="field" placeholder="Ex.: Estudos de catalogação ; 1" /></div>
+              </div>
+              <label for="fc-notas" style="margin-top:10px">Notas gerais / Bibliografia</label>
+              <input id="fc-notas" class="field" placeholder="Ex.: Inclui bibliografia e índice." />
+              <label for="fc-assuntos" style="margin-top:10px">Assuntos — pista arábica (separe por ponto e vírgula ;)</label>
+              <input id="fc-assuntos" class="field" placeholder="Ex.: Catalogação; Representação descritiva; Biblioteconomia" />
+              <label for="fc-secundarias" style="margin-top:10px">Entradas secundárias — pista romana (separe por ;)</label>
+              <input id="fc-secundarias" class="field" placeholder="Ex.: Silveira, Naira Christofoletti" />
+              <label class="fc-check-row" for="fc-inc-titulo">
+                <input id="fc-inc-titulo" type="checkbox" checked />
+                <span>Incluir <strong>Título.</strong> automaticamente nas entradas secundárias</span>
+              </label>
+              <label for="fc-resp-ficha" style="margin-top:10px">Biblioteca / Catalogador(a) (opcional)</label>
+              <input id="fc-resp-ficha" class="field" placeholder="Ex.: Acervo pessoal · Elaboração didática" />
+            </details>
+
+            <div class="actions" style="margin-top:12px">
+              <button id="fc-save" class="btn" type="button">Salvar ficha</button>
+              <button id="fc-copy" class="ghost" type="button">Copiar ficha (texto)</button>
+              <button id="fc-print" class="ghost" type="button">Imprimir / PDF (7,5×12,5 cm)</button>
+              <button id="fc-clear" class="danger" type="button">Limpar ficha</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div id="fc-preview-box" class="box">
+            <div class="title">
+              <h2>Prévia da Ficha (7,5 × 12,5 cm)</h2>
+              <span id="fc-status-badge" class="badge">Pendente</span>
+            </div>
+            <div class="cip-stage">
+              <p class="cip-caption">Catalogação na Fonte · Modelo Didático (AACR2 / ISBD)</p>
+              <div id="fc-card-preview" class="cip-card" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="fc-collection-box" class="box">
+            <div class="title">
+              <h2>Fichas da Coleção</h2>
+              <span id="fc-summary-count" class="tiny">0 de 0 preenchidas</span>
+            </div>
+            <div id="fc-collection-list" class="list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fc-rights-note" class="rights-note">
+        <strong>Aviso de caráter demonstrativo e direitos reservados (Catalogação):</strong> Este editor gera fichas catalográficas em modelo didático para organização pessoal e estudo da Representação Descritiva, não substituindo a catalogação oficial assinada por bibliotecário(a) com registro no CRB. Regras e códigos oficiais como <strong>AACR2</strong>, <strong>RDA / RDA Toolkit</strong>, <strong>CDD (OCLC)</strong>, <strong>CDU (UDC Consortium)</strong> e edições comerciais da tabela <strong>Cutter-Sanborn</strong> dependem de licença ou assinatura oficial para acesso integral, com todos os direitos reservados aos respectivos titulares.
+      </div>
     </div>
   </section>
 
@@ -4798,7 +5199,7 @@ html[data-contrast="high"] .rights-note strong {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.4 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.5 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -5028,7 +5429,7 @@ html[data-contrast="high"] .rights-note strong {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.4</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.5</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -5688,8 +6089,12 @@ function setFormEditMode(boxId, saveBtnId, clearBtnId, editing, saveLabel, updat
 }
 
 function show(p, subTab) {
+  const effSub = subTab || (p === 'acervo' ? 'acervo:itens' : '');
   document.querySelectorAll('.tab, .drawer-nav-btn, .mbn-btn[data-p]').forEach((b) => {
-    const on = b.dataset.p === p;
+    const samePanel = b.dataset.p === p;
+    const on = b.classList.contains('drawer-nav-btn') && b.dataset.sub
+      ? (samePanel && b.dataset.sub === effSub)
+      : samePanel;
     b.classList.toggle('active', on);
     if (b.classList.contains('tab')) b.setAttribute('aria-selected', String(on));
   });
@@ -5701,14 +6106,14 @@ function show(p, subTab) {
   document.body.classList.toggle('on-subpage', p !== 'inicio');
   document.querySelectorAll('.panel').forEach((x) => x.classList.toggle('active', x.dataset.s === p));
   const pill = $('active-section-pill');
-  if (pill) pill.textContent = SECTION_LABELS[p] || 'Início';
+  if (pill) pill.textContent = effSub === 'acervo:fichas' ? 'Fichas CIP' : (SECTION_LABELS[p] || 'Início');
   if (subTab) setSubTab(subTab);
   closeDrawer();
   if (p === 'inicio') home();
   if (p === 'formacao') formation();
   if (p === 'agenda') agenda();
   if (p === 'notas') notes();
-  if (p === 'acervo') items();
+  if (p === 'acervo') { items(); renderCatalogCardsSection(); }
   if (p === 'links') links();
   if (p === 'cdd') { cddFav(); cddRec(); }
   if (p === 'pesquisa') research();
@@ -5718,10 +6123,23 @@ function show(p, subTab) {
   if (window.scrollY > 140) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-document.querySelectorAll('.tab, .drawer-nav-btn, .mbn-btn[data-p]').forEach((b) => { b.onclick = () => show(b.dataset.p); });
+document.querySelectorAll('.tab, .drawer-nav-btn, .mbn-btn[data-p]').forEach((b) => { b.onclick = () => show(b.dataset.p, b.dataset.sub || ''); });
 $('btn-mbn-more')?.addEventListener('click', openDrawer);
 document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => show(b.dataset.go, b.dataset.sub || ''); });
-document.querySelectorAll('.subtab-btn').forEach((b) => { b.addEventListener('click', () => setSubTab(b.dataset.subtab)); });
+document.querySelectorAll('.subtab-btn').forEach((b) => {
+  b.addEventListener('click', () => {
+    const k = b.dataset.subtab;
+    setSubTab(k);
+    if (k && k.startsWith('acervo:')) {
+      document.querySelectorAll('.drawer-nav-btn[data-p="acervo"]').forEach((db) => {
+        db.classList.toggle('active', db.dataset.sub === k);
+      });
+      const pill = $('active-section-pill');
+      if (pill) pill.textContent = k === 'acervo:fichas' ? 'Fichas CIP' : 'Acervo';
+      if (k === 'acervo:fichas') renderCatalogCardsSection();
+    }
+  });
+});
 
 const goal = (s) => ({
   1:'Construir base conceitual da Biblioteconomia, leitura acadêmica e metodologia científica.',
@@ -5928,6 +6346,29 @@ $('btn-export-notes-md')?.addEventListener('click', () => {
 
 const READ_FLOW = ['A ler', 'Lendo', 'Lido / Fichado'];
 const readStatusClass = (st) => st === 'Lido / Fichado' ? 'read-status-lido' : st === 'Lendo' ? 'read-status-lendo' : 'read-status-aler';
+function hasCatalogCard(it) {
+  const f = it && it.ficha;
+  if (!f || typeof f !== 'object') return false;
+  return Boolean(
+    String(f.autor || '').trim() ||
+    String(f.editora || '').trim() ||
+    String(f.local || '').trim() ||
+    String(f.ano || '').trim() ||
+    String(f.fisica || '').trim() ||
+    String(f.isbn || '').trim() ||
+    String(f.assuntos || '').trim() ||
+    String(f.cutter || '').trim()
+  );
+}
+
+function updateAcervoFichaCounters() {
+  const total = (S.items || []).length;
+  const filled = (S.items || []).filter(hasCatalogCard).length;
+  if ($('fc-subtab-count')) $('fc-subtab-count').textContent = `(${filled}/${total})`;
+  if ($('btn-go-fichas-list')) $('btn-go-fichas-list').textContent = `Ver fichas (${filled}/${total}) →`;
+  if ($('fc-summary-count')) $('fc-summary-count').textContent = `${filled} de ${total} preenchida(s)`;
+}
+
 function items() {
   const q = norm(($('item-filter') && $('item-filter').value) || '');
   const tf = ($('item-filter-type') && $('item-filter-type').value) || '';
@@ -5935,17 +6376,20 @@ function items() {
   const sjf = ($('item-filter-subj') && $('item-filter-subj').value) || '';
   const list = S.items.filter((x) => {
     const st = x.st || 'A ler';
+    const f = x.ficha || {};
     if (tf && x.tp !== tf) return false;
     if (stf && st !== stf) return false;
     if (sjf && (x.subj || '') !== sjf) return false;
-    if (q && !norm(`${x.t} ${x.tp} ${st} ${x.c || ''} ${x.subj || ''} ${x.tags || ''} ${x.d || ''} ${x.u || ''}`).includes(q)) return false;
+    if (q && !norm(`${x.t} ${x.tp} ${st} ${x.c || ''} ${x.subj || ''} ${x.tags || ''} ${x.d || ''} ${x.u || ''} ${f.autor || ''} ${f.editora || ''} ${f.isbn || ''} ${f.assuntos || ''} ${f.cutter || ''}`).includes(q)) return false;
     return true;
   });
   $('item-count').textContent = (q || tf || stf || sjf) ? `${list.length} de ${S.items.length} itens` : `${S.items.length} itens`;
+  updateAcervoFichaCounters();
   $('items-list').innerHTML = list.length
     ? list.map((x) => {
         const st = x.st || 'A ler';
-        return `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}${x.subj ? ' · ' + esc(x.subj) : ''}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(84px,max-content))'><button class='tag inote' data-id='${x.id}' type='button'>Fichar</button><button class='tag iedit' data-id='${x.id}' type='button'>Editar</button><button class='danger idel' data-id='${x.id}' type='button'>Excluir</button></div></div>${x.d ? `<p class='small mut'>${esc(x.d)}</p>` : ''}<div class='meta'><button class='badge istatus ${readStatusClass(st)}' data-id='${x.id}' type='button' title='Clique para alternar o status de leitura'>${esc(st)} ↻</button>${x.u ? `<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>` : ''}${x.c ? `<button class='cchip iopen' data-code='${esc(x.c)}' type='button'>CDD ${esc(x.c)}</button>` : ''}${String(x.tags || '').split(',').map((tg) => tg.trim()).filter(Boolean).map((tg) => `<span class='badge'>#${esc(tg)}</span>`).join('')}</div></div>`;
+        const temFicha = hasCatalogCard(x);
+        return `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}${x.subj ? ' · ' + esc(x.subj) : ''}${x.ficha?.autor ? ' · ' + esc(x.ficha.autor) : ''}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(84px,max-content))'><button class='tag ificha ${temFicha ? 'badge-cip-ok' : ''}' data-id='${x.id}' type='button' title='Preencher ou visualizar a ficha catalográfica deste item'>${temFicha ? '✓ Ficha' : '+ Ficha'}</button><button class='tag inote' data-id='${x.id}' type='button'>Fichar</button><button class='tag iedit' data-id='${x.id}' type='button'>Editar</button><button class='danger idel' data-id='${x.id}' type='button'>Excluir</button></div></div>${x.d ? `<p class='small mut'>${esc(x.d)}</p>` : ''}<div class='meta'><button class='badge istatus ${readStatusClass(st)}' data-id='${x.id}' type='button' title='Clique para alternar o status de leitura'>${esc(st)} ↻</button>${temFicha ? `<span class='badge badge-cip-ok'>Ficha CIP</span>` : ''}${x.u ? `<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>` : ''}${x.c ? `<button class='cchip iopen' data-code='${esc(x.c)}' type='button'>CDD ${esc(x.c)}</button>` : ''}${String(x.tags || '').split(',').map((tg) => tg.trim()).filter(Boolean).map((tg) => `<span class='badge'>#${esc(tg)}</span>`).join('')}</div></div>`;
       }).join('')
     : `<div class='item'>${(q || tf || stf || sjf) ? 'Nenhum item corresponde ao filtro.' : 'Nenhum item no acervo.'}</div>`;
   document.querySelectorAll('.istatus').forEach((b) => {
@@ -5958,6 +6402,9 @@ function items() {
       });
       persist(); items();
     };
+  });
+  document.querySelectorAll('.ificha').forEach((b) => {
+    b.onclick = () => openCatalogCardForItem(b.dataset.id);
   });
   document.querySelectorAll('.inote').forEach((b) => {
     b.onclick = () => {
@@ -5986,34 +6433,372 @@ function items() {
       $('item-title').focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
     };
   });
-  document.querySelectorAll('.idel').forEach((b) => { b.onclick = () => { if (!confirm('Excluir este item do acervo?')) return; S.items = S.items.filter((x) => x.id !== b.dataset.id); persist(); items(); home(); showToast('Item excluído.'); }; });
+  document.querySelectorAll('.idel').forEach((b) => {
+    b.onclick = () => {
+      if (!confirm('Excluir este item do acervo (e sua ficha catalográfica, se houver)?')) return;
+      S.items = S.items.filter((x) => x.id !== b.dataset.id);
+      if (fcActiveItemId === b.dataset.id) fcActiveItemId = '';
+      persist(); items(); renderCatalogCardsSection(); home(); showToast('Item excluído.');
+    };
+  });
   document.querySelectorAll('.iopen').forEach((b) => { b.onclick = () => { show('cdd', 'cdd:consulta'); $('cdd-code').value = b.dataset.code; renderCDD(searchCDD(b.dataset.code)); }; });
 }
-$('item-filter')?.addEventListener('input', items);
-$('item-filter-type')?.addEventListener('change', items);
-$('item-filter-status')?.addEventListener('change', items);
-$('item-filter-subj')?.addEventListener('change', items);
-$('item-save').onclick = () => {
+
+function saveAcervoItem(openFichaAfter) {
   const id = $('item-id').value, t = $('item-title').value.trim(), tp = $('item-type').value;
   const st = $('item-status')?.value || 'A ler', c = $('item-cdd').value.trim(), subj = $('item-subj')?.value || '';
   const tags = $('item-tags')?.value.trim() || '', u = $('item-url').value.trim(), d = $('item-desc').value.trim();
   if (!t) return showToast('Digite um título para o item.');
+  let targetId = id;
   if (id) {
     S.items = S.items.map((x) => (x.id === id ? { ...x, t, tp, st, c, subj, tags, u, d } : x));
   } else {
-    S.items.unshift({ id: uid(), t, tp, st, c, subj, tags, u, d });
+    targetId = uid();
+    S.items.unshift({ id: targetId, t, tp, st, c, subj, tags, u, d });
   }
   persist();
   ['item-id','item-title','item-cdd','item-tags','item-url','item-desc'].forEach((k) => { if ($(k)) $(k).value = ''; });
   $('item-type').value = 'Livro'; if ($('item-status')) $('item-status').value = 'A ler'; if ($('item-subj')) $('item-subj').value = '';
   setFormEditMode('item-form-box', 'item-save', 'item-clear', false, 'Salvar item', 'Atualizar item');
-  items(); home(); showToast(id ? 'Item do acervo atualizado.' : 'Item adicionado ao acervo.');
-};
+  items();
+  renderCatalogCardsSection(); home();
+  if (openFichaAfter && targetId) {
+    openCatalogCardForItem(targetId);
+    showToast('Item salvo! Preencha agora a ficha catalográfica abaixo.');
+  } else {
+    showToast(id ? 'Item do acervo atualizado.' : 'Item adicionado ao acervo.');
+  }
+}
+
+$('item-filter')?.addEventListener('input', items);
+$('item-filter-type')?.addEventListener('change', items);
+$('item-filter-status')?.addEventListener('change', items);
+$('item-filter-subj')?.addEventListener('change', items);
+$('item-save').onclick = () => saveAcervoItem(false);
+$('item-save-ficha')?.addEventListener('click', () => saveAcervoItem(true));
 $('item-clear').onclick = () => {
   ['item-id','item-title','item-cdd','item-tags','item-url','item-desc'].forEach((k) => { if ($(k)) $(k).value = ''; });
   $('item-type').value = 'Livro'; if ($('item-status')) $('item-status').value = 'A ler'; if ($('item-subj')) $('item-subj').value = '';
   setFormEditMode('item-form-box', 'item-save', 'item-clear', false, 'Salvar item', 'Atualizar item');
 };
+
+/* --- SEÇÃO DEDICADA DE FICHAS CATALOGRÁFICAS (ACERVO) --- */
+let fcActiveItemId = '';
+
+function toRomanNum(num) {
+  const vals = [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+  let n = num, out = '';
+  for (const [v, s] of vals) {
+    while (n >= v) { out += s; n -= v; }
+  }
+  return out || String(num);
+}
+
+function suggestCutterForFicha(autor, titulo) {
+  const raw = String(autor || '').trim();
+  if (!raw) return '';
+  const firstPart = raw.includes(',') ? raw.split(',')[0].trim() : raw.split(/\s+/).slice(-1)[0];
+  const key = norm(firstPart).replace(/[^a-z]/g, '');
+  const base = (typeof CUTTER_SAMPLE !== 'undefined' && CUTTER_SAMPLE[key]) ? CUTTER_SAMPLE[key] : '';
+  if (!base) return '';
+  const tChar = typeof titleInitialLetter === 'function' ? titleInitialLetter(titulo) : '';
+  return base + tChar;
+}
+
+function readFichaFormValues() {
+  return {
+    autor: ($('fc-autor')?.value || '').trim(),
+    cutter: ($('fc-cutter')?.value || '').trim(),
+    titulo: ($('fc-titulo')?.value || '').trim(),
+    subtitulo: ($('fc-subtitulo')?.value || '').trim(),
+    resp: ($('fc-resp')?.value || '').trim(),
+    edicao: ($('fc-edicao')?.value || '').trim(),
+    local: ($('fc-local')?.value || '').trim(),
+    editora: ($('fc-editora')?.value || '').trim(),
+    ano: ($('fc-ano')?.value || '').trim(),
+    fisica: ($('fc-fisica')?.value || '').trim(),
+    cdd: ($('fc-cdd')?.value || '').trim(),
+    cdu: ($('fc-cdu')?.value || '').trim(),
+    isbn: ($('fc-isbn')?.value || '').trim(),
+    serie: ($('fc-serie')?.value || '').trim(),
+    notas: ($('fc-notas')?.value || '').trim(),
+    assuntos: ($('fc-assuntos')?.value || '').trim(),
+    secundarias: ($('fc-secundarias')?.value || '').trim(),
+    incTitulo: Boolean($('fc-inc-titulo')?.checked),
+    respFicha: ($('fc-resp-ficha')?.value || '').trim()
+  };
+}
+
+function buildCatalogCardLines(f) {
+  const tituloFull = f.titulo + (f.subtitulo ? ' : ' + f.subtitulo : '');
+  const areaTitulo = [
+    tituloFull ? (f.resp ? `${tituloFull} / ${f.resp}` : tituloFull) : '',
+    f.edicao || '',
+    [f.local, f.editora].filter(Boolean).join(' : ') + (f.ano ? ((f.local || f.editora) ? ', ' : '') + f.ano : '')
+  ].filter(Boolean).join('. — ');
+
+  const areaFisica = [
+    f.fisica || '',
+    f.serie ? (f.serie.startsWith('(') ? f.serie : `(${f.serie})`) : ''
+  ].filter(Boolean).join('. — ');
+
+  const assuntosArr = String(f.assuntos || '').split(/[;\n]+/).map((s) => s.trim().replace(/\.$/, '')).filter(Boolean);
+  const secArr = String(f.secundarias || '').split(/[;\n]+/).map((s) => s.trim().replace(/\.$/, '')).filter(Boolean);
+  if (f.incTitulo && f.autor && f.titulo) secArr.push('Título');
+
+  const pistaParts = [
+    ...assuntosArr.map((a, idx) => `${idx + 1}. ${a}.`),
+    ...secArr.map((s, idx) => `${toRomanNum(idx + 1)}. ${s}.`)
+  ];
+
+  const autoCutter = f.cutter || suggestCutterForFicha(f.autor, f.titulo);
+
+  return {
+    cutter: autoCutter,
+    entrada: f.autor,
+    corpo: areaTitulo ? areaTitulo.replace(/\.+$/, '') + '.' : '',
+    fisica: areaFisica ? areaFisica.replace(/\.+$/, '') + '.' : '',
+    notas: f.notas ? f.notas.replace(/\.+$/, '') + '.' : '',
+    isbn: f.isbn ? (/^isbn|^issn/i.test(f.isbn) ? f.isbn : 'ISBN ' + f.isbn) : '',
+    pista: pistaParts.join(' '),
+    cdd: f.cdd ? (/^cdd/i.test(f.cdd) ? f.cdd : 'CDD ' + f.cdd) : '',
+    cdu: f.cdu ? (/^cdu/i.test(f.cdu) ? f.cdu : 'CDU ' + f.cdu) : '',
+    respFicha: f.respFicha
+  };
+}
+
+function renderCatalogCardPreview() {
+  const box = $('fc-card-preview');
+  if (!box) return;
+  const it = (S.items || []).find((x) => x.id === fcActiveItemId);
+  if (!it) {
+    box.innerHTML = `<p class='small mut' style='margin:0;font-family:inherit'>Adicione um item na aba <strong>Coleção &amp; Itens</strong> para montar sua ficha catalográfica aqui.</p>`;
+    if ($('fc-status-badge')) {
+      $('fc-status-badge').textContent = 'Sem itens';
+      $('fc-status-badge').classList.remove('badge-cip-ok');
+    }
+    return;
+  }
+  const f = readFichaFormValues();
+  const c = buildCatalogCardLines(f);
+  const temSalva = hasCatalogCard(it);
+  if ($('fc-status-badge')) {
+    $('fc-status-badge').textContent = temSalva ? 'Ficha salva ✓' : 'Rascunho pendente';
+    $('fc-status-badge').classList.toggle('badge-cip-ok', temSalva);
+  }
+  box.innerHTML = `
+    <div class="cip-grid">
+      <div class="cip-cutter-col">${esc(c.cutter || '—')}</div>
+      <div class="cip-body-col">
+        ${c.entrada ? `<p class="cip-entry">${esc(c.entrada)}</p>` : ''}
+        ${c.corpo ? `<p class="${c.entrada ? 'cip-para' : 'cip-para-flat'}">${esc(c.corpo)}</p>` : `<p class="cip-para-flat" style="opacity:0.6">Preencha os campos ao lado para visualizar a ficha catalográfica formatada.</p>`}
+        ${c.fisica ? `<p class="cip-para">${esc(c.fisica)}</p>` : ''}
+        ${c.notas ? `<p class="cip-para">${esc(c.notas)}</p>` : ''}
+        ${c.isbn ? `<p class="cip-para">${esc(c.isbn)}</p>` : ''}
+        ${c.pista ? `<p class="cip-para">${esc(c.pista)}</p>` : ''}
+      </div>
+    </div>
+    <div class="cip-footer">
+      <span class="cip-resp-line">${esc(c.respFicha || '')}</span>
+      <div class="cip-class-right">
+        ${c.cdd ? `<span>${esc(c.cdd)}</span>` : ''}
+        ${c.cdu ? `<span>${esc(c.cdu)}</span>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function buildCatalogCardPlainText() {
+  const f = readFichaFormValues();
+  const c = buildCatalogCardLines(f);
+  const lines = [];
+  lines.push('====================================================');
+  lines.push('   Dados Internacionais de Catalogação (Modelo)');
+  lines.push('====================================================');
+  if (c.cutter) lines.push(`Notação de autor: ${c.cutter}`);
+  if (c.entrada) lines.push(c.entrada);
+  if (c.corpo) lines.push('    ' + c.corpo);
+  if (c.fisica) lines.push('    ' + c.fisica);
+  if (c.notas) lines.push('    ' + c.notas);
+  if (c.isbn) lines.push('    ' + c.isbn);
+  if (c.pista) lines.push('    ' + c.pista);
+  if (c.cdd || c.cdu) lines.push('');
+  if (c.cdd) lines.push('                                        ' + c.cdd);
+  if (c.cdu) lines.push('                                        ' + c.cdu);
+  if (c.respFicha) lines.push(c.respFicha);
+  lines.push('====================================================');
+  return lines.join('\n');
+}
+
+function loadFichaIntoForm(itemId) {
+  const list = S.items || [];
+  let it = list.find((x) => x.id === itemId);
+  if (!it && list.length) it = list[0];
+  fcActiveItemId = it ? it.id : '';
+
+  const hasItems = Boolean(it);
+  if ($('fc-empty-notice')) $('fc-empty-notice').hidden = hasItems;
+  if ($('fc-fields-wrap')) $('fc-fields-wrap').hidden = !hasItems;
+  if ($('fc-item-select') && fcActiveItemId) $('fc-item-select').value = fcActiveItemId;
+
+  if (!it) {
+    renderCatalogCardPreview();
+    return;
+  }
+
+  const f = it.ficha || {};
+  $('fc-autor').value = f.autor || '';
+  $('fc-cutter').value = f.cutter || '';
+  $('fc-titulo').value = f.titulo || it.t || '';
+  $('fc-subtitulo').value = f.subtitulo || '';
+  $('fc-resp').value = f.resp || '';
+  $('fc-edicao').value = f.edicao || '';
+  $('fc-local').value = f.local || '';
+  $('fc-editora').value = f.editora || '';
+  $('fc-ano').value = f.ano || '';
+  $('fc-fisica').value = f.fisica || '';
+  $('fc-cdd').value = f.cdd || it.c || '';
+  $('fc-cdu').value = f.cdu || '';
+  $('fc-isbn').value = f.isbn || '';
+  $('fc-serie').value = f.serie || '';
+  $('fc-notas').value = f.notas || '';
+  $('fc-assuntos').value = f.assuntos || '';
+  $('fc-secundarias').value = f.secundarias || '';
+  if ($('fc-inc-titulo')) $('fc-inc-titulo').checked = f.incTitulo !== false;
+  $('fc-resp-ficha').value = f.respFicha || '';
+
+  const hasExtra = Boolean(f.cdu || f.isbn || f.serie || f.notas || f.assuntos || f.secundarias || f.respFicha);
+  if ($('fc-more-details')) $('fc-more-details').open = hasExtra;
+
+  renderCatalogCardPreview();
+  document.querySelectorAll('.fc-list-item').forEach((el) => {
+    el.classList.toggle('is-selected', el.dataset.id === fcActiveItemId);
+  });
+}
+
+function renderCatalogCardsSection() {
+  const list = S.items || [];
+  updateAcervoFichaCounters();
+
+  const sel = $('fc-item-select');
+  if (sel) {
+    sel.replaceChildren();
+    if (!list.length) {
+      const o = document.createElement('option');
+      o.value = '';
+      o.textContent = 'Nenhum item cadastrado no Acervo';
+      sel.appendChild(o);
+    } else {
+      list.forEach((it) => {
+        const o = document.createElement('option');
+        o.value = it.id;
+        o.textContent = `${hasCatalogCard(it) ? '✓ [Ficha pronta] ' : '○ [Pendente] '}${it.t} (${it.tp})`;
+        sel.appendChild(o);
+      });
+    }
+  }
+
+  const colBox = $('fc-collection-list');
+  if (colBox) {
+    colBox.innerHTML = list.length
+      ? list.map((it) => {
+          const ok = hasCatalogCard(it);
+          const f = it.ficha || {};
+          const sub = ok
+            ? [f.autor || 'Sem entrada principal', f.ano || '', f.cdd || it.c ? 'CDD ' + (f.cdd || it.c) : ''].filter(Boolean).join(' · ')
+            : `${it.tp}${it.c ? ' · CDD ' + it.c : ''} · Clique para preencher a ficha`;
+          return `<button class="fc-list-item ${it.id === fcActiveItemId ? 'is-selected' : ''}" data-id="${it.id}" type="button"><div class="fc-list-copy"><strong>${esc(it.t)}</strong><span>${esc(sub)}</span></div><span class="badge ${ok ? 'badge-cip-ok' : ''}">${ok ? '✓ Pronta' : 'Pendente'}</span></button>`;
+        }).join('')
+      : `<div class="item">Nenhum item no acervo ainda.</div>`;
+    colBox.querySelectorAll('.fc-list-item').forEach((btn) => {
+      btn.onclick = () => loadFichaIntoForm(btn.dataset.id);
+    });
+  }
+
+  loadFichaIntoForm(fcActiveItemId);
+}
+
+function openCatalogCardForItem(itemId) {
+  fcActiveItemId = itemId || '';
+  show('acervo', 'acervo:fichas');
+  renderCatalogCardsSection();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('btn-go-fichas-top')?.addEventListener('click', () => show('acervo', 'acervo:fichas'));
+$('btn-go-fichas-list')?.addEventListener('click', () => show('acervo', 'acervo:fichas'));
+$('btn-back-acervo-itens')?.addEventListener('click', () => show('acervo', 'acervo:itens'));
+$('fc-item-select')?.addEventListener('change', (e) => loadFichaIntoForm(e.target.value));
+
+['fc-autor','fc-cutter','fc-titulo','fc-subtitulo','fc-resp','fc-edicao','fc-local','fc-editora','fc-ano','fc-fisica','fc-cdd','fc-cdu','fc-isbn','fc-serie','fc-notas','fc-assuntos','fc-secundarias','fc-resp-ficha'].forEach((fid) => {
+  $(fid)?.addEventListener('input', () => {
+    if ((fid === 'fc-autor' || fid === 'fc-titulo') && $('fc-cutter') && !$('fc-cutter').dataset.manual) {
+      const sug = suggestCutterForFicha($('fc-autor')?.value, $('fc-titulo')?.value);
+      if (sug) $('fc-cutter').value = sug;
+    }
+    if (fid === 'fc-cutter') {
+      $('fc-cutter').dataset.manual = $('fc-cutter').value.trim() ? '1' : '';
+    }
+    renderCatalogCardPreview();
+  });
+});
+$('fc-inc-titulo')?.addEventListener('change', renderCatalogCardPreview);
+
+$('fc-save')?.addEventListener('click', () => {
+  if (!fcActiveItemId) return showToast('Selecione ou cadastre um item no Acervo primeiro.');
+  const ficha = readFichaFormValues();
+  if (!ficha.titulo) return showToast('Informe ao menos o título principal da ficha.');
+  if (!ficha.cutter) {
+    const sug = suggestCutterForFicha(ficha.autor, ficha.titulo);
+    if (sug) {
+      ficha.cutter = sug;
+      if ($('fc-cutter')) $('fc-cutter').value = sug;
+    }
+  }
+  S.items = S.items.map((x) => {
+    if (x.id !== fcActiveItemId) return x;
+    return {
+      ...x,
+      c: ficha.cdd || x.c || '',
+      ficha: { ...ficha, updatedAt: Date.now() }
+    };
+  });
+  persist();
+  items();
+  renderCatalogCardsSection();
+  showToast('Ficha catalográfica salva e vinculada ao item do acervo!');
+});
+
+$('fc-copy')?.addEventListener('click', () => {
+  if (!fcActiveItemId) return showToast('Selecione um item do acervo para copiar a ficha.');
+  copyText(buildCatalogCardPlainText(), 'Ficha catalográfica copiada!');
+});
+
+$('fc-print')?.addEventListener('click', () => {
+  if (!fcActiveItemId) return showToast('Selecione um item do acervo para imprimir a ficha.');
+  document.body.classList.add('print-cip-only');
+  const cleanup = () => document.body.classList.remove('print-cip-only');
+  window.addEventListener('afterprint', cleanup, { once: true });
+  setTimeout(cleanup, 4000);
+  window.print();
+});
+
+$('fc-clear')?.addEventListener('click', () => {
+  if (!fcActiveItemId) return;
+  const it = (S.items || []).find((x) => x.id === fcActiveItemId);
+  if (it && hasCatalogCard(it) && !confirm('Remover os dados da ficha catalográfica deste item? (O item continuará no acervo.)')) return;
+  S.items = S.items.map((x) => {
+    if (x.id !== fcActiveItemId) return x;
+    const copy = { ...x };
+    delete copy.ficha;
+    return copy;
+  });
+  if ($('fc-cutter')) $('fc-cutter').dataset.manual = '';
+  persist();
+  items();
+  renderCatalogCardsSection();
+  showToast('Ficha catalográfica limpa.');
+});
 
 function links() {
   $('default-links').innerHTML = DFL.map((x) => `<a class='link mini' href='${esc(x[1])}' target='_blank' rel='noopener noreferrer'><strong>${esc(x[0])}</strong><span>${esc(x[2])}</span></a>`).join('');
@@ -6186,7 +6971,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.4', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.5', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -6424,7 +7209,19 @@ function runGlobalSearch() {
     if (norm(x.t + ' ' + x.b).includes(q)) hits.push({ cat: 'Nota', tab: 'notas', title: x.t, sub: (x.b || '').slice(0, 110) });
   });
   (S.items || []).forEach((x) => {
-    if (norm(`${x.t} ${x.tp} ${x.c || ''} ${x.d || ''}`).includes(q)) hits.push({ cat: 'Acervo', tab: 'acervo', title: x.t, sub: `${x.tp}${x.c ? ' • CDD ' + x.c : ''}${x.d ? ' — ' + x.d.slice(0, 80) : ''}` });
+    const f = x.ficha || {};
+    const matchItem = norm(`${x.t} ${x.tp} ${x.c || ''} ${x.d || ''} ${x.tags || ''}`).includes(q);
+    const matchFicha = hasCatalogCard(x) && norm(`${f.autor || ''} ${f.subtitulo || ''} ${f.editora || ''} ${f.local || ''} ${f.isbn || ''} ${f.assuntos || ''} ${f.cutter || ''} ${f.cdu || ''}`).includes(q);
+    if (matchItem || matchFicha) {
+      hits.push({
+        cat: matchFicha && !matchItem ? 'Ficha CIP' : 'Acervo',
+        tab: 'acervo',
+        subTab: matchFicha && !matchItem ? 'acervo:fichas' : 'acervo:itens',
+        title: x.t,
+        sub: `${x.tp}${f.autor ? ' • ' + f.autor : ''}${x.c ? ' • CDD ' + x.c : ''}${f.isbn ? ' • ' + f.isbn : ''}`,
+        action: matchFicha && !matchItem ? () => openCatalogCardForItem(x.id) : null
+      });
+    }
   });
   (S.subjects || []).forEach((x) => {
     if (norm(`${x.name} ${x.prof || ''} ${x.notes || ''} ${x.works || ''}`).includes(q)) hits.push({ cat: 'Disciplina', tab: 'formacao', subTab: 'formacao:disciplinas', title: x.name, sub: `${x.prof || 'Sem professor'} • Média ${subjectAverage(x)}` });
@@ -6856,7 +7653,7 @@ $('btn-load-demo')?.addEventListener('click', () => {
   if (hasDemo) return showToast('Os itens de exemplo já estão carregados.');
   S.agenda.unshift({ id: uid(), demo: true, t: '[Exemplo] Revisar leituras de Organização da Informação', d: td(19, 0), n: 'Item de demonstração — você pode editar ou remover em Perfil → Limpar exemplos.', ok: false });
   S.notes.unshift({ id: uid(), demo: true, t: '[Exemplo] Fichamento de Representação Temática', subj: '', tags: 'exemplo, fichamento', b: 'Modelo ilustrativo de nota para registrar conceitos centrais, citações e páginas.' });
-  S.items.unshift({ id: uid(), demo: true, t: '[Exemplo] Introdução à Biblioteconomia (obra modelo)', tp: 'Livro', st: 'A ler', c: '020', subj: '', tags: 'exemplo', u: '', d: 'Exemplo ilustrativo de item catalogado no Acervo pessoal.' });
+  S.items.unshift({ id: uid(), demo: true, t: '[Exemplo] Introdução à Biblioteconomia (obra modelo)', tp: 'Livro', st: 'A ler', c: '020', subj: '', tags: 'exemplo', u: '', d: 'Exemplo ilustrativo de item catalogado no Acervo pessoal.', ficha: { autor: 'SILVA, João [Exemplo]', cutter: 'S586i', titulo: 'Introdução à Biblioteconomia', subtitulo: 'fundamentos e organização da informação', resp: 'João Silva', edicao: '2. ed.', local: 'João Pessoa', editora: 'Editora Exemplo', ano: '2026', fisica: '184 p. : il. ; 21 cm', cdd: '020', cdu: '02', isbn: '978-00-00000-00-0', serie: '', notas: 'Item fictício apenas para demonstração da ficha catalográfica.', assuntos: 'Biblioteconomia; Organização da informação', secundarias: '', incTitulo: true, respFicha: 'Modelo didático [Exemplo]' } });
   S.mural.unshift({ id: uid(), demo: true, t: '[Exemplo] Organizar uma pasta para artigos da disciplina e outra para normas ABNT.', g: 'Exemplo' });
   persist(); init();
   showToast('Exemplos didáticos carregados (marcados com [Exemplo]).');
@@ -7279,8 +8076,8 @@ init();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
         ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Cache / Verifique' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v4.4)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
-        ['Abertura 100% offline (sem travar login)', 'Ativada (v4.4)', true],
+        ['Service Worker offline (v4.5)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Abertura 100% offline (sem travar login)', 'Ativada (v4.5)', true],
         ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -7697,7 +8494,7 @@ async function pushToCloud(manual) {
     const ref = fb.fsPkg.doc(fb.db, 'biblioapp_users', currentAuthUser.uid);
     await fb.fsPkg.setDoc(ref, {
       appId: 'biblioapp',
-      version: '4.4',
+      version: '4.5',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
