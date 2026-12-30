@@ -83,7 +83,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v4.5';
+      var CURRENT_CACHE = 'biblioapp-pwa-v4.6';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -137,7 +137,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v4.5 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v4.6 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1401,7 +1401,7 @@ html[data-boot-unlocked="true"] #auth-overlay { display: none; }
 
 
 /* =====================================================================
-   v4.5 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v4.6 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1839,7 +1839,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v4.5 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v4.6 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1996,7 +1996,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v4.5 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v4.6 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2204,7 +2204,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v4.5 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v4.6 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2321,7 +2321,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v4.5 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v4.6 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2362,7 +2362,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v4.5 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v4.6 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2441,7 +2441,7 @@ html[data-contrast="high"] .inst-action-link {
 
 
 /* =====================================================================
-   v4.5 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   v4.6 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
    ===================================================================== */
 html, body {
   width: 100%;
@@ -2747,7 +2747,7 @@ html[data-layout="minimalista"] .app {
 
 
 /* =====================================================================
-   v4.5 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
+   v4.6 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
    ===================================================================== */
 html, body {
   overflow-x: hidden;
@@ -2820,7 +2820,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.5 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
+   v4.6 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
    ===================================================================== */
 /* Telas médias de notebook/tablet (761px a 1140px): evita aperto na barra superior */
 @media (min-width: 761px) and (max-width: 1140px) {
@@ -2916,7 +2916,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.5 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
+   v4.6 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
    ===================================================================== */
 .grid2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3176,7 +3176,7 @@ html[data-contrast="high"] .mbn-btn.active {
 
 
 /* =====================================================================
-   v4.5 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
+   v4.6 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
    ===================================================================== */
 .hero-postcard {
   display: grid;
@@ -3554,7 +3554,7 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
 
 
 /* =====================================================================
-   v4.5 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
+   v4.6 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
    ===================================================================== */
 
 /* 1. Equilíbrio da barra superior no PC: "Autoria: Emerson Balbueno Teles" 100% legível */
@@ -3829,7 +3829,7 @@ html[data-contrast="high"] .hud-pulse-dot {
 
 
 /* =====================================================================
-   v4.5 — NOTAS DE CARÁTER DEMONSTRATIVO E DIREITOS RESERVADOS A TERCEIROS
+   v4.6 — NOTAS DE CARÁTER DEMONSTRATIVO E DIREITOS RESERVADOS A TERCEIROS
    ===================================================================== */
 .rights-note {
   margin-top: 12px;
@@ -3866,7 +3866,7 @@ html[data-contrast="high"] .rights-note strong {
 
 
 /* =====================================================================
-   v4.5 — FICHAS CATALOGRÁFICAS DO ACERVO (ISBD / AACR2 · 7,5 × 12,5 CM)
+   v4.6 — FICHAS CATALOGRÁFICAS DO ACERVO (ISBD / AACR2 · 7,5 × 12,5 CM)
    ===================================================================== */
 .subtabs-2 {
   display: grid;
@@ -4140,6 +4140,87 @@ html[data-contrast="high"] .cip-caption {
   }
 }
 
+
+/* =====================================================================
+   v4.6 — SEÇÃO EXCLUSIVA DA CDU (NOTAÇÃO COMPOSTA & ANALISADOR)
+   ===================================================================== */
+.cdu-builder-preview {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--gold-line);
+  background: var(--input-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+.cdu-builder-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.cdu-builder-reading {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--mut);
+}
+.cdu-main-btn {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+.cdu-main-btn:hover {
+  border-color: var(--gold-line);
+  transform: translateY(-1px);
+}
+.cdu-vacant {
+  border-style: dashed !important;
+  opacity: 0.86;
+}
+.cdu-parts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+.cdu-part-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  font-size: 0.81rem;
+}
+.cdu-part-tok {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 900;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+html[data-contrast="high"] .cdu-builder-preview,
+html[data-contrast="high"] .cdu-part-row,
+html[data-contrast="high"] .cdu-main-btn {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+html[data-contrast="high"] .cdu-builder-code,
+html[data-contrast="high"] .cdu-part-tok {
+  color: #ffe600 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -4292,8 +4373,9 @@ html[data-contrast="high"] .cip-caption {
           <button class="drawer-nav-btn" data-p="acervo" data-sub="acervo:itens" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-book"></use></svg></span>Acervo</span><span class="nav-num">07</span></button>
           <button id="btn-drawer-fichas" class="drawer-nav-btn" data-p="acervo" data-sub="acervo:fichas" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-note"></use></svg></span>Fichas Catalográficas</span><span class="nav-num">CIP</span></button>
           <button class="drawer-nav-btn" data-p="cdd" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>CDD &amp; Treino</span><span class="nav-num">08</span></button>
-          <button class="drawer-nav-btn" data-p="pesquisa" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-search"></use></svg></span>Pesquisa &amp; ABNT</span><span class="nav-num">09</span></button>
-          <button class="drawer-nav-btn" data-p="links" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-link"></use></svg></span>Links de Pesquisa</span><span class="nav-num">10</span></button>
+          <button class="drawer-nav-btn" data-p="cdu" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>CDU &amp; Sinais</span><span class="nav-num">09</span></button>
+          <button class="drawer-nav-btn" data-p="pesquisa" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-search"></use></svg></span>Pesquisa &amp; ABNT</span><span class="nav-num">10</span></button>
+          <button class="drawer-nav-btn" data-p="links" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-link"></use></svg></span>Links de Pesquisa</span><span class="nav-num">11</span></button>
         </div>
       </div>
 
@@ -4353,7 +4435,7 @@ html[data-contrast="high"] .cip-caption {
         <span>Apoiar o projeto (Pix)</span>
       </button>
       <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.5 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.6 · WCAG · Offline-First</p>
     </div>
   </aside>
 </div>
@@ -4363,7 +4445,7 @@ html[data-contrast="high"] .cip-caption {
     <div class="hero-top hero-postcard">
       <div class="postcard-copy">
         <div class="postcard-eyebrow-row">
-          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.5 · Vidro Cristalino</div>
+          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.6 · Vidro Cristalino</div>
           <span class="postcard-call-stamp"><span class="hud-pulse-dot" aria-hidden="true"></span>CDD 020 · CIÊNCIA DA INFORMAÇÃO</span>
         </div>
 
@@ -4374,7 +4456,7 @@ html[data-contrast="high"] .cip-caption {
         <div class="postcard-pillars" aria-label="Atalhos temáticos de Biblioteconomia">
           <button class="pillar-chip" data-astro-jump="025.3" type="button"><span class="pillar-code">025.3</span>Catalogação</button>
           <button class="pillar-chip" data-astro-jump="025.4" type="button"><span class="pillar-code">025.4</span>Classificação &amp; Indexação</button>
-          <button class="pillar-chip" data-go="cdd" data-sub="cdd:chamada" type="button"><span class="pillar-code">CDU</span>Chamada &amp; Lombada</button>
+          <button class="pillar-chip" data-go="cdu" type="button"><span class="pillar-code">CDU</span>Sinais &amp; Notação</button>
           <button class="pillar-chip" data-go="pesquisa" data-sub="pesquisa:abnt" type="button"><span class="pillar-code">ABNT</span>NBR 6023 · 10520</button>
           <button class="pillar-chip" data-go="formacao" data-sub="formacao:roteiro" type="button"><span class="pillar-code">LRM</span>Glossário Técnico</button>
           <button class="pillar-chip" data-go="acervo" type="button"><span class="pillar-code">ACERVO</span>Leituras &amp; Fichamentos</button>
@@ -4470,6 +4552,7 @@ html[data-contrast="high"] .cip-caption {
       <button class="tab" data-p="acervo" type="button">Acervo</button>
       <button class="tab" data-p="links" type="button">Links</button>
       <button class="tab" data-p="cdd" type="button">CDD</button>
+      <button class="tab" data-p="cdu" type="button">CDU</button>
       <button class="tab" data-p="pesquisa" type="button">Pesquisa</button>
       <button class="tab" data-p="perfil" type="button">Perfil</button>
       <button class="tab" data-p="mural" type="button">Mural</button>
@@ -4505,6 +4588,7 @@ html[data-contrast="high"] .cip-caption {
           <button class="tag" data-go="agenda" type="button">Abrir agenda</button>
           <button class="tag" data-go="formacao" type="button">Formação</button>
           <button class="tag" data-go="cdd" type="button">Consultar CDD</button>
+          <button class="tag" data-go="cdu" type="button">Consultar CDU</button>
           <button class="tag" data-go="pesquisa" type="button">Pesquisa</button>
         </div>
       </div>
@@ -4897,7 +4981,7 @@ html[data-contrast="high"] .cip-caption {
   <section class="panel" data-s="cdd">
     <div class="subtabs" role="tablist" aria-label="Subseções de CDD">
       <button class="subtab-btn active" data-subtab="cdd:consulta" type="button" role="tab" aria-selected="true">Consultar &amp; Favoritos</button>
-      <button class="subtab-btn" data-subtab="cdd:chamada" type="button" role="tab" aria-selected="false">Chamada &amp; CDU</button>
+      <button class="subtab-btn" data-subtab="cdd:chamada" type="button" role="tab" aria-selected="false">Número de Chamada</button>
       <button class="subtab-btn" data-subtab="cdd:treino" type="button" role="tab" aria-selected="false">Sumário &amp; Treino</button>
     </div>
 
@@ -4955,20 +5039,22 @@ html[data-contrast="high"] .cip-caption {
         </div>
 
         <div class="box">
-          <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>Guia Rápido: CDD × CDU &amp; Sinais Auxiliares</h2><span class="badge">Recorte didático</span></div>
-          <p class="tiny" style="margin:0 0 8px"><strong>CDD (Dewey):</strong> estritamente hierárquica/enumerativa (mínimo 3 dígitos antes do ponto). <strong>CDU (Otlet &amp; La Fontaine):</strong> analítico-sintética, dispensa zeros finais obrigatórios e combina assuntos com sinais auxiliares:</p>
+          <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>Síntese Comparativa: CDD × CDU</h2><button class="fc-header-link" data-go="cdu" type="button">Abrir seção CDU →</button></div>
+          <p class="tiny" style="margin:0 0 8px">A <strong>CDU</strong> agora possui uma seção própria no BiblioAPP com consulta interativa, montador de sinais auxiliares e treino dedicado. Abaixo, o comparativo estrutural rápido:</p>
           <div class="timetable-wrap"><table class="cdu-table">
-            <thead><tr><th>Sinal CDU</th><th>Função</th><th>Exemplo</th></tr></thead>
+            <thead><tr><th>Critério</th><th>CDD (Dewey)</th><th>CDU (Otlet &amp; La Fontaine)</th></tr></thead>
             <tbody>
-              <tr><td class="cdu-sym">+</td><td>Adição / coordenação (dois assuntos)</td><td>02+069 (Biblioteconomia e Museologia)</td></tr>
-              <tr><td class="cdu-sym">/</td><td>Extensão consecutiva (de... até...)</td><td>025.3/.4 (Catalogação e Classificação)</td></tr>
-              <tr><td class="cdu-sym">:</td><td>Relação simples (reversível)</td><td>02:004 (Biblioteconomia e Informática)</td></tr>
-              <tr><td class="cdu-sym">=</td><td>Auxiliar comum de língua</td><td>02=134.3 (Biblioteconomia em português)</td></tr>
-              <tr><td class="cdu-sym">(0...)</td><td>Auxiliar comum de forma documental</td><td>02(038) (Dicionário de Biblioteconomia)</td></tr>
-              <tr><td class="cdu-sym">(1/9)</td><td>Auxiliar comum de lugar</td><td>027.7(81) (Bibliotecas universitárias no Brasil)</td></tr>
-              <tr><td class="cdu-sym">"..."</td><td>Auxiliar comum de tempo</td><td>02"20" (Biblioteconomia no século XXI)</td></tr>
+              <tr><td><strong>Natureza</strong></td><td>Enumerativa / hierárquica</td><td>Analítico-sintética (facetada)</td></tr>
+              <tr><td><strong>Notação mínima</strong></td><td>3 dígitos obrigatórios (ex.: <code>020</code>)</td><td>Sem zeros finais obrigatórios (ex.: <code>02</code>)</td></tr>
+              <tr><td><strong>Classe 4</strong></td><td>Línguas (<code>400</code>)</td><td><strong>Vaga / reservada</strong> (Línguas em <code>8</code>)</td></tr>
+              <tr><td><strong>Síntese</strong></td><td>Tabelas auxiliares T1–T6</td><td>Sinais <code>+ / : = (0...) (1/9) "..."</code></td></tr>
+              <tr><td><strong>Titularidade</strong></td><td>OCLC (WebDewey)</td><td>UDC Consortium (UDCC)</td></tr>
             </tbody>
           </table></div>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn" data-go="cdu" data-sub="cdu:consulta" type="button">Consultar CDU</button>
+            <button class="ghost" data-go="cdu" data-sub="cdu:montador" type="button">Montador de Sinais CDU</button>
+          </div>
         </div>
       </div>
       <div class="rights-note"><strong>Aviso de caráter demonstrativo e propriedade intelectual (CDD, CDU e Tabelas):</strong> O montador de etiqueta e o quadro comparativo acima constituem mera demonstração didática de estudo. A <strong>CDD</strong> (<strong>OCLC</strong>) e a <strong>CDU</strong> (<strong>UDC Consortium</strong>), bem como edições comerciais ou adaptações licenciadas de tabelas auxiliares, exigem aquisição ou assinatura oficial para acesso integral e uso institucional, com todos os direitos reservados aos respectivos titulares.</div>
@@ -4981,6 +5067,163 @@ html[data-contrast="high"] .cip-caption {
         <div class="box"><div class="title"><h2>Treino rápido (amostra CDD)</h2><button id="quiz-new" class="ghost" type="button">Nova pergunta</button></div><div id="quiz-box"></div></div>
       </div>
       <div class="rights-note"><strong>Aviso de caráter demonstrativo:</strong> Este sumário e o treino rápido utilizam apenas um recorte introdutório para fins educacionais. A CDD/DDC e o WebDewey são propriedade da <strong>OCLC</strong> e requerem licença ou assinatura oficial para consulta completa; todos os direitos são reservados aos respectivos titulares.</div>
+    </div>
+  </section>
+
+  <section class="panel" data-s="cdu">
+    <div class="subtabs" role="tablist" aria-label="Subseções da CDU">
+      <button class="subtab-btn active" data-subtab="cdu:consulta" type="button" role="tab" aria-selected="true">Consultar &amp; Favoritos</button>
+      <button class="subtab-btn" data-subtab="cdu:montador" type="button" role="tab" aria-selected="false">Sinais &amp; Montador</button>
+      <button class="subtab-btn" data-subtab="cdu:treino" type="button" role="tab" aria-selected="false">Sumário &amp; Treino</button>
+    </div>
+
+    <!-- SUB-ABA 1: CONSULTA CDU (CLASSES + DECOMPOSIÇÃO DE NOTAÇÃO COMPOSTA) & FAVORITOS -->
+    <div class="subpane active" data-subpane="cdu:consulta">
+      <div class="grid2">
+        <div class="box">
+          <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>Consultar CDU</h2><span id="cdu-base-badge" class="badge">Base resumida · CDU</span></div>
+          <p class="tiny" style="margin:0 0 10px">Amostra didática offline com as 10 classes principais (<code>0–9</code>, incluindo a classe <strong>4 vaga</strong>), subdivisões de referência em Biblioteconomia/Arquivologia/Museologia e reconhecimento de sinais auxiliares (<code>+ / : = (0...) (1/9) "..."</code>).</p>
+          <div class="grid2" style="grid-template-columns:minmax(0,1fr) auto"><input id="cdu-code" class="field" placeholder="Ex.: 02, 025.45, 02:004, 027.7(81), 930.25" /><button id="cdu-search" class="btn" type="button">Consultar</button></div>
+          <div class="chips" style="margin-top:12px">
+            <button class="tag cdu-sug" data-code="02" type="button">02</button><button class="tag cdu-sug" data-code="025.3" type="button">025.3</button><button class="tag cdu-sug" data-code="025.45" type="button">025.45</button><button class="tag cdu-sug" data-code="02:004" type="button">02:004</button><button class="tag cdu-sug" data-code="027.7(81)" type="button">027.7(81)</button><button class="tag cdu-sug" data-code="069" type="button">069</button><button class="tag cdu-sug" data-code="930.25" type="button">930.25</button><button class="tag cdu-sug" data-code="159.9" type="button">159.9</button>
+          </div>
+          <div id="cdu-result" style="margin-top:14px"></div>
+        </div>
+        <div class="box">
+          <div class="title"><h2>Buscar assunto na base resumida</h2><span id="cdu-subject-badge" class="tiny">Assunto → notação CDU</span></div>
+          <div class="grid2" style="grid-template-columns:minmax(0,1fr) auto"><input id="cdu-subject" class="field" placeholder="Ex.: biblioteca, arquivologia, psicologia, direito" /><button id="cdu-subject-btn" class="ghost" type="button">Buscar</button></div>
+          <div id="cdu-subject-list" class="list" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <div class="rights-note"><strong>Aviso de caráter demonstrativo e propriedade intelectual (CDU):</strong> Esta consulta disponibiliza apenas uma demonstração didática resumida para fins de estudo, sem reproduzir a tabela integral da classificação. A <strong>Classificação Decimal Universal (CDU/UDC)</strong> é propriedade intelectual do <strong>UDC Consortium (UDCC)</strong>, cujo acesso completo e edições oficiais (incluindo a edição-padrão em língua portuguesa) dependem de licenciamento ou aquisição oficial. Todos os direitos são reservados aos respectivos titulares.</div>
+
+      <div class="grid2" style="margin-top:16px">
+        <div class="box"><div class="title"><h2>Favoritos CDU</h2><button id="cdu-clear-fav" class="ghost" type="button">Limpar</button></div><div id="cdu-favs" class="list"></div></div>
+        <div class="box"><div class="title"><h2>Recentes CDU</h2><button id="cdu-clear-rec" class="ghost" type="button">Limpar</button></div><div id="cdu-recents" class="list"></div></div>
+      </div>
+    </div>
+
+    <!-- SUB-ABA 2: SINAIS AUXILIARES & MONTADOR DE NOTAÇÃO COMPOSTA -->
+    <div class="subpane" data-subpane="cdu:montador">
+      <div class="grid2">
+        <div class="box">
+          <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>Montador de Notação Composta CDU</h2><span class="badge">Modelo didático</span></div>
+          <p class="tiny" style="margin:0 0 10px">Combine uma classe principal com sinais de ligação e auxiliares comuns para praticar a síntese na CDU (ordem usual: Principal → Relação → Lugar → Tempo → Forma → Língua).</p>
+
+          <div class="grid3">
+            <div><label for="cdu-b-base">Classe principal</label><input id="cdu-b-base" class="field" value="02" placeholder="Ex.: 02, 027.7, 930.25" /></div>
+            <div>
+              <label for="cdu-b-rel">Sinal de ligação</label>
+              <select id="cdu-b-rel" class="sel">
+                <option value="">Nenhum</option>
+                <option value="+">+ Adição / coordenação</option>
+                <option value="/">/ Extensão consecutiva</option>
+                <option value=":">: Relação simples</option>
+                <option value="::">:: Relação fixa (ordem)</option>
+              </select>
+            </div>
+            <div><label for="cdu-b-base2">2ª classe (se houver sinal)</label><input id="cdu-b-base2" class="field" placeholder="Ex.: 004, 069, .4" /></div>
+          </div>
+
+          <div class="grid2" style="margin-top:10px">
+            <div>
+              <label for="cdu-b-place">Auxiliar de Lugar (1/9)</label>
+              <select id="cdu-b-place" class="sel">
+                <option value="">Nenhum</option>
+                <option value="(81)">(81) Brasil</option>
+                <option value="(813.3)">(813.3) Paraíba</option>
+                <option value="(813)">(813) Região Nordeste (Brasil)</option>
+                <option value="(469)">(469) Portugal</option>
+                <option value="(100)">(100) Universal / Internacional</option>
+              </select>
+            </div>
+            <div>
+              <label for="cdu-b-time">Auxiliar de Tempo "..."</label>
+              <select id="cdu-b-time" class="sel">
+                <option value="">Nenhum</option>
+                <option value="&quot;20&quot;">"20" Século XXI</option>
+                <option value="&quot;19&quot;">"19" Século XX</option>
+                <option value="&quot;2026&quot;">"2026" Ano de 2026</option>
+                <option value="&quot;04/14&quot;">"04/14" Idade Média</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid2" style="margin-top:10px">
+            <div>
+              <label for="cdu-b-form">Auxiliar de Forma (0...)</label>
+              <select id="cdu-b-form" class="sel">
+                <option value="">Nenhum</option>
+                <option value="(038)">(038) Dicionário / Glossário</option>
+                <option value="(031)">(031) Enciclopédia</option>
+                <option value="(043)">(043) Tese / Dissertação / TCC</option>
+                <option value="(05)">(05) Publicação periódica</option>
+                <option value="(075)">(075) Manual / Livro didático</option>
+                <option value="(083.74)">(083.74) Norma técnica</option>
+              </select>
+            </div>
+            <div>
+              <label for="cdu-b-lang">Auxiliar de Língua =...</label>
+              <select id="cdu-b-lang" class="sel">
+                <option value="">Nenhum</option>
+                <option value="=134.3">=134.3 Português</option>
+                <option value="=111">=111 Inglês</option>
+                <option value="=134.2">=134.2 Espanhol</option>
+                <option value="=133.1">=133.1 Francês</option>
+                <option value="=00">=00 Multilíngue</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cdu-builder-preview">
+            <span class="tiny" style="font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--a)">Notação resultante</span>
+            <div id="cdu-b-preview" class="cdu-builder-code">02</div>
+            <p id="cdu-b-reading" class="cdu-builder-reading">Biblioteconomia</p>
+          </div>
+
+          <div class="actions" style="margin-top:12px">
+            <button id="btn-cdu-b-copy" class="btn" type="button">Copiar notação</button>
+            <button id="btn-cdu-b-test" class="ghost" type="button">Analisar na consulta</button>
+            <button id="btn-cdu-b-call" class="ghost" type="button">Enviar p/ Lombada</button>
+            <button id="btn-cdu-b-clear" class="ghost" type="button">Limpar</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="title"><h2 class="title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-hash"></use></svg></span>Tabela de Sinais e Auxiliares Comuns</h2><span class="badge">Recorte didático</span></div>
+          <p class="tiny" style="margin:0 0 8px">Os sinais de ligação e auxiliares comuns da <strong>CDU</strong> permitem combinar assuntos, formas documentais, idiomas, lugares e épocas sem criar novos números principais:</p>
+          <div class="timetable-wrap"><table class="cdu-table">
+            <thead><tr><th>Sinal</th><th>Função na CDU</th><th>Exemplo didático</th></tr></thead>
+            <tbody>
+              <tr><td class="cdu-sym">+</td><td>Adição / coordenação (dois assuntos não consecutivos)</td><td><code>02+069</code> (Biblioteconomia e Museologia)</td></tr>
+              <tr><td class="cdu-sym">/</td><td>Extensão consecutiva (intervalo de classes)</td><td><code>025.3/.4</code> (Catalogação e Classificação)</td></tr>
+              <tr><td class="cdu-sym">:</td><td>Relação simples (reversível entre assuntos)</td><td><code>02:004</code> (Biblioteconomia e Informática)</td></tr>
+              <tr><td class="cdu-sym">::</td><td>Relação fixa / ordenação irreversível</td><td><code>025.4::004</code> (Classificação aplicada à Informática)</td></tr>
+              <tr><td class="cdu-sym">[...]</td><td>Subagrupamento (altera ordem lógica de sinais)</td><td><code>[02+069](81)</code> (Biblioteconomia e Museologia no Brasil)</td></tr>
+              <tr><td class="cdu-sym">=...</td><td>Auxiliar comum de língua</td><td><code>02=134.3</code> (Biblioteconomia em português)</td></tr>
+              <tr><td class="cdu-sym">(0...)</td><td>Auxiliar comum de forma documental</td><td><code>02(038)</code> (Dicionário de Biblioteconomia)</td></tr>
+              <tr><td class="cdu-sym">(1/9)</td><td>Auxiliar comum de lugar</td><td><code>027.7(81)</code> (Bibliotecas universitárias no Brasil)</td></tr>
+              <tr><td class="cdu-sym">(=...)</td><td>Auxiliar comum de grupos étnicos e nacionalidades</td><td><code>39(=81)</code> (Folclore dos povos indígenas)</td></tr>
+              <tr><td class="cdu-sym">"..."</td><td>Auxiliar comum de tempo</td><td><code>02"20"</code> (Biblioteconomia no século XXI)</td></tr>
+              <tr><td class="cdu-sym">* / A/Z</td><td>Notação externa (*) e especificação alfabética (A/Z)</td><td><code>821.134.3(81)ASSIS</code></td></tr>
+              <tr><td class="cdu-sym">-0...</td><td>Auxiliares comuns de propriedades, materiais e pessoas</td><td><code>02-051</code> (Bibliotecários / profissionais)</td></tr>
+            </tbody>
+          </table></div>
+          <p class="tiny" style="margin:10px 0 0"><strong>Ordem de citação usual (padrão):</strong> Classe principal → Auxiliares especiais → <code>-0...</code> → <code>(1/9)</code> → <code>"..."</code> → <code>(0...)</code> → <code>=...</code> (invertida na ordem de arquivamento nas estantes).</p>
+        </div>
+      </div>
+
+      <div class="rights-note"><strong>Aviso de caráter demonstrativo e propriedade intelectual (CDU):</strong> O montador de notação e a tabela de sinais acima constituem mera demonstração didática para aprendizagem da sintaxe classificatória. A tabela completa, os auxiliares especiais e as regras atualizadas da <strong>CDU/UDC</strong> pertencem ao <strong>UDC Consortium (UDCC)</strong> e requerem licença ou aquisição oficial. Todos os direitos são reservados aos respectivos titulares.</div>
+    </div>
+
+    <!-- SUB-ABA 3: 10 CLASSES PRINCIPAIS (0–9) & TREINO RÁPIDO CDU -->
+    <div class="subpane" data-subpane="cdu:treino">
+      <div class="grid2">
+        <div class="box"><div class="title"><h2>Classes Principais da CDU (0–9)</h2><span class="tiny">Classe 4 vaga · clique para abrir</span></div><div id="cdu-main" class="grid2"></div></div>
+        <div class="box"><div class="title"><h2>Treino rápido (amostra CDU &amp; Sinais)</h2><button id="cdu-quiz-new" class="ghost" type="button">Nova pergunta</button></div><div id="cdu-quiz-box"></div></div>
+      </div>
+      <div class="rights-note"><strong>Aviso de caráter demonstrativo:</strong> O sumário das classes 0–9 e o treino rápido utilizam apenas um recorte introdutório para fins educacionais. A <strong>CDU/UDC</strong> é propriedade intelectual do <strong>UDC Consortium (UDCC)</strong> e exige licença ou aquisição oficial para consulta integral; todos os direitos são reservados aos respectivos titulares.</div>
     </div>
   </section>
 
@@ -5199,7 +5442,7 @@ html[data-contrast="high"] .cip-caption {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.5 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.6 · WCAG · PWA Offline-First</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -5429,7 +5672,7 @@ html[data-contrast="high"] .cip-caption {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.5</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.6</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -5538,8 +5781,8 @@ html[data-contrast="high"] .cip-caption {
 
 <script>
 (() => {
-const K = { ag:'bef-ag', nt:'bef-nt', it:'bef-it', lk:'bef-lk', mu:'bef-mu', cf:'bef-cf', cr:'bef-cr', sm:'bef-sm', ds:'bef-ds', rs:'bef-rs', rc:'bef-rc', ab:'bef-ab', pf:'bef-pf', sb:'bef-sb', bi:'bef-bi', mt:'bef-mt' };
-const SECTION_LABELS = { inicio:'Início', formacao:'Formação', agenda:'Agenda', notas:'Notas', acervo:'Acervo', links:'Links', cdd:'CDD', pesquisa:'Pesquisa', perfil:'Perfil', mural:'Mural' };
+const K = { ag:'bef-ag', nt:'bef-nt', it:'bef-it', lk:'bef-lk', mu:'bef-mu', cf:'bef-cf', cr:'bef-cr', uf:'bef-uf', ur:'bef-ur', sm:'bef-sm', ds:'bef-ds', rs:'bef-rs', rc:'bef-rc', ab:'bef-ab', pf:'bef-pf', sb:'bef-sb', bi:'bef-bi', mt:'bef-mt' };
+const SECTION_LABELS = { inicio:'Início', formacao:'Formação', agenda:'Agenda', notas:'Notas', acervo:'Acervo', links:'Links', cdd:'CDD', cdu:'CDU', pesquisa:'Pesquisa', perfil:'Perfil', mural:'Mural' };
 const SKIN_META = {
   original: { label:'Prisma (4 Gemas)', tc:'#0b1324' },
   rubi:     { label:'Vidro Rubi', tc:'#1a0710' },
@@ -5590,6 +5833,8 @@ let S = {
   mural: load(K.mu, []),
   cFav: load(K.cf, []),
   cRec: load(K.cr, []),
+  uFav: load(K.uf, []),
+  uRec: load(K.ur, []),
   sem: load(K.sm, 3),
   dstat: load(K.ds, {}),
   research: load(K.rs, { theme: '', title: '', problem: '', objective: '', method: '', keywords: '', notes: '' }),
@@ -5612,7 +5857,7 @@ const persist = (opts = {}) => {
     S.meta.editsSinceBackup = (Number(S.meta.editsSinceBackup) || 0) + 1;
   }
   save(K.ag, S.agenda); save(K.nt, S.notes); save(K.it, S.items); save(K.lk, S.links);
-  save(K.mu, S.mural); save(K.cf, S.cFav); save(K.cr, S.cRec); save(K.sm, S.sem);
+  save(K.mu, S.mural); save(K.cf, S.cFav); save(K.cr, S.cRec); save(K.uf, S.uFav); save(K.ur, S.uRec); save(K.sm, S.sem);
   save(K.ds, S.dstat); save(K.rs, S.research); save(K.rc, S.rcheck); save(K.ab, S.abcheck);
   save(K.pf, S.profile); save(K.sb, S.subjects); save(K.bi, S.bibliography); save(K.mt, S.meta);
   updateBackupAlert();
@@ -6116,6 +6361,7 @@ function show(p, subTab) {
   if (p === 'acervo') { items(); renderCatalogCardsSection(); }
   if (p === 'links') links();
   if (p === 'cdd') { cddFav(); cddRec(); }
+  if (p === 'cdu') { cduFav(); cduRec(); }
   if (p === 'pesquisa') research();
   if (p === 'perfil') profileRender();
   if (p === 'mural') mural();
@@ -6389,7 +6635,7 @@ function items() {
     ? list.map((x) => {
         const st = x.st || 'A ler';
         const temFicha = hasCatalogCard(x);
-        return `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}${x.subj ? ' · ' + esc(x.subj) : ''}${x.ficha?.autor ? ' · ' + esc(x.ficha.autor) : ''}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(84px,max-content))'><button class='tag ificha ${temFicha ? 'badge-cip-ok' : ''}' data-id='${x.id}' type='button' title='Preencher ou visualizar a ficha catalográfica deste item'>${temFicha ? '✓ Ficha' : '+ Ficha'}</button><button class='tag inote' data-id='${x.id}' type='button'>Fichar</button><button class='tag iedit' data-id='${x.id}' type='button'>Editar</button><button class='danger idel' data-id='${x.id}' type='button'>Excluir</button></div></div>${x.d ? `<p class='small mut'>${esc(x.d)}</p>` : ''}<div class='meta'><button class='badge istatus ${readStatusClass(st)}' data-id='${x.id}' type='button' title='Clique para alternar o status de leitura'>${esc(st)} ↻</button>${temFicha ? `<span class='badge badge-cip-ok'>Ficha CIP</span>` : ''}${x.u ? `<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>` : ''}${x.c ? `<button class='cchip iopen' data-code='${esc(x.c)}' type='button'>CDD ${esc(x.c)}</button>` : ''}${String(x.tags || '').split(',').map((tg) => tg.trim()).filter(Boolean).map((tg) => `<span class='badge'>#${esc(tg)}</span>`).join('')}</div></div>`;
+        return `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}${x.subj ? ' · ' + esc(x.subj) : ''}${x.ficha?.autor ? ' · ' + esc(x.ficha.autor) : ''}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(84px,max-content))'><button class='tag ificha ${temFicha ? 'badge-cip-ok' : ''}' data-id='${x.id}' type='button' title='Preencher ou visualizar a ficha catalográfica deste item'>${temFicha ? '✓ Ficha' : '+ Ficha'}</button><button class='tag inote' data-id='${x.id}' type='button'>Fichar</button><button class='tag iedit' data-id='${x.id}' type='button'>Editar</button><button class='danger idel' data-id='${x.id}' type='button'>Excluir</button></div></div>${x.d ? `<p class='small mut'>${esc(x.d)}</p>` : ''}<div class='meta'><button class='badge istatus ${readStatusClass(st)}' data-id='${x.id}' type='button' title='Clique para alternar o status de leitura'>${esc(st)} ↻</button>${temFicha ? `<span class='badge badge-cip-ok'>Ficha CIP</span>` : ''}${x.u ? `<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>` : ''}${x.c ? `<button class='cchip iopen' data-code='${esc(x.c)}' type='button'>CDD ${esc(x.c)}</button>` : ''}${x.ficha?.cdu ? `<button class='cchip iopen-cdu' data-code='${esc(x.ficha.cdu)}' type='button'>CDU ${esc(x.ficha.cdu)}</button>` : ''}${String(x.tags || '').split(',').map((tg) => tg.trim()).filter(Boolean).map((tg) => `<span class='badge'>#${esc(tg)}</span>`).join('')}</div></div>`;
       }).join('')
     : `<div class='item'>${(q || tf || stf || sjf) ? 'Nenhum item corresponde ao filtro.' : 'Nenhum item no acervo.'}</div>`;
   document.querySelectorAll('.istatus').forEach((b) => {
@@ -6442,6 +6688,7 @@ function items() {
     };
   });
   document.querySelectorAll('.iopen').forEach((b) => { b.onclick = () => { show('cdd', 'cdd:consulta'); $('cdd-code').value = b.dataset.code; renderCDD(searchCDD(b.dataset.code)); }; });
+  document.querySelectorAll('.iopen-cdu').forEach((b) => { b.onclick = () => { show('cdu', 'cdu:consulta'); $('cdu-code').value = b.dataset.code; renderCDU(searchCDU(b.dataset.code)); }; });
 }
 
 function saveAcervoItem(openFichaAfter) {
@@ -6915,6 +7162,434 @@ $('cdd-clear-fav').onclick = () => { if (!S.cFav.length) return showToast('Nenhu
 $('cdd-clear-rec').onclick = () => { S.cRec = []; persist(); cddRec(); };
 $('quiz-new').onclick = quiz;
 
+
+/* =====================================================================
+   MOTOR DEDICADO DA CDU (CLASSIFICAÇÃO DECIMAL UNIVERSAL — AMOSTRA DIDÁTICA)
+   ===================================================================== */
+const CDU = [
+  ['0','Generalidades. Ciência e conhecimento. Organização. Informação. Documentação. Biblioteconomia. Instituições. Publicações'],
+  ['00','Prolegômenos. Fundamentos do conhecimento e da cultura'],
+  ['001','Ciência e conhecimento em geral. Organização do trabalho intelectual'],
+  ['002','Documentação. Livros. Escritos. Autoria'],
+  ['003','Sistemas de escrita e escritas'],
+  ['004','Ciência e tecnologia da computação. Informática'],
+  ['004.4','Software e engenharia de software'],
+  ['004.6','Dados (bancos de dados, metadados, estruturas de dados)'],
+  ['004.7','Comunicação de computadores. Redes. Internet'],
+  ['004.8','Inteligência artificial'],
+  ['005','Gestão. Administração. Organização de processos'],
+  ['006','Normalização de produtos, operações, pesos, medidas e tempo'],
+  ['007','Teoria da atividade e organização. Teoria da informação e cibernética'],
+  ['008','Civilização. Cultura. Progresso'],
+  ['01','Bibliografia e bibliografias. Catálogos'],
+  ['02','Biblioteconomia'],
+  ['021','Função, valor, utilidade, criação e desenvolvimento de bibliotecas'],
+  ['022','Instalações físicas da biblioteca. Edifícios e equipamentos'],
+  ['023','Gestão e administração de bibliotecas. Pessoal'],
+  ['024','Relações com o público. Regulamentos de uso e empréstimo'],
+  ['025','Departamentos administrativos e técnicos de bibliotecas'],
+  ['025.1','Direção e administração executiva de bibliotecas'],
+  ['025.2','Aquisição. Desenvolvimento de coleções'],
+  ['025.3','Catalogação. Técnica catalográfica'],
+  ['025.4','Classificação e indexação. Linguagens documentárias'],
+  ['025.43','Tesauros e vocabulários controlados'],
+  ['025.44','Sistemas de classificação (enumerativos e facetados)'],
+  ['025.45','Classificação Decimal Universal (CDU)'],
+  ['025.5','Serviços de referência e informação'],
+  ['025.6','Circulação. Empréstimo de documentos'],
+  ['025.7','Encadernação. Conservação. Restauração de acervos'],
+  ['025.8','Arranjo, armazenamento e preservação de coleções'],
+  ['026','Bibliotecas especializadas'],
+  ['027','Bibliotecas gerais'],
+  ['027.4','Bibliotecas públicas'],
+  ['027.5','Bibliotecas nacionais, estaduais e municipais'],
+  ['027.6','Bibliotecas para categorias especiais de usuários'],
+  ['027.7','Bibliotecas universitárias e de ensino superior'],
+  ['027.8','Bibliotecas escolares'],
+  ['028','Leitura. Orientação de leitura'],
+  ['030','Obras gerais de referência (enciclopédias, dicionários gerais)'],
+  ['050','Publicações seriadas. Periódicos'],
+  ['06','Organizações e outros tipos de cooperação'],
+  ['069','Museus. Museologia'],
+  ['070','Jornais. Imprensa. Jornalismo'],
+  ['08','Poligrafias. Obras coletivas'],
+  ['09','Manuscritos. Obras raras e preciosas'],
+  ['1','Filosofia. Psicologia'],
+  ['101','Natureza e papel da filosofia'],
+  ['11','Metafísica'],
+  ['13','Filosofia da mente e do espírito'],
+  ['14','Sistemas e pontos de vista filosóficos'],
+  ['159.9','Psicologia'],
+  ['16','Lógica. Epistemologia. Teoria do conhecimento'],
+  ['17','Filosofia moral. Ética. Filosofia prática'],
+  ['2','Religião. Teologia'],
+  ['21','Religiões pré-históricas e primitivas'],
+  ['22','Religiões do Extremo Oriente'],
+  ['23','Religiões da Índia'],
+  ['24','Budismo'],
+  ['25','Religiões da Antiguidade'],
+  ['26','Judaísmo'],
+  ['27','Cristianismo'],
+  ['28','Islamismo'],
+  ['29','Movimentos espirituais modernos'],
+  ['3','Ciências sociais'],
+  ['30','Teorias, metodologia e métodos nas ciências sociais'],
+  ['31','Demografia. Sociologia. Estatística'],
+  ['316','Sociologia'],
+  ['32','Política'],
+  ['33','Economia. Ciência econômica'],
+  ['34','Direito. Jurisprudência'],
+  ['35','Administração pública. Governo. Assuntos militares'],
+  ['36','Bem-estar social. Assistência social. Habitação. Seguros'],
+  ['37','Educação. Ensino'],
+  ['39','Antropologia cultural. Etnografia. Costumes. Folclore'],
+  ['4','[Classe vaga — reservada desde 1963; Linguística migrou para a classe 8]'],
+  ['5','Matemática e ciências naturais'],
+  ['502','Meio ambiente e conservação dos recursos naturais'],
+  ['51','Matemática'],
+  ['52','Astronomia. Astrofísica. Pesquisa espacial. Geodésia'],
+  ['53','Física'],
+  ['54','Química. Cristalografia. Mineralogia'],
+  ['55','Ciências da Terra. Geologia. Meteorologia'],
+  ['56','Paleontologia'],
+  ['57','Ciências biológicas em geral'],
+  ['58','Botânica'],
+  ['59','Zoologia'],
+  ['6','Ciências aplicadas. Medicina. Tecnologia'],
+  ['60','Biotecnologia'],
+  ['61','Ciências médicas. Saúde'],
+  ['62','Engenharia. Tecnologia em geral'],
+  ['63','Agricultura. Silvicultura. Zootecnia. Caça e pesca'],
+  ['64','Economia doméstica. Ciência doméstica'],
+  ['65','Indústrias de comunicação e transporte. Contabilidade. Gestão comercial'],
+  ['66','Tecnologia química. Indústrias químicas'],
+  ['67','Indústrias, comércios e ofícios diversos'],
+  ['68','Indústrias e ofícios de artigos acabados ou montados'],
+  ['69','Indústria da construção civil'],
+  ['7','Arte. Recreação. Entretenimento. Esporte'],
+  ['71','Planejamento físico, regional, urbano e paisagístico'],
+  ['72','Arquitetura'],
+  ['73','Artes plásticas. Escultura'],
+  ['74','Desenho. Design. Artes aplicadas'],
+  ['75','Pintura'],
+  ['76','Artes gráficas. Gravura'],
+  ['77','Fotografia e processos similares'],
+  ['78','Música'],
+  ['79','Divertimentos. Espetáculos. Jogos. Esportes'],
+  ['8','Linguagem. Linguística. Literatura'],
+  ['80','Questões gerais relativas à linguística e à literatura'],
+  ['81','Linguística e línguas'],
+  ['82','Literatura'],
+  ['821.134.3','Literatura em língua portuguesa'],
+  ['9','Geografia. Biografia. História'],
+  ['902','Arqueologia'],
+  ['908','Estudos regionais e locais'],
+  ['91','Geografia. Exploração da Terra e de países'],
+  ['929','Estudos biográficos. Genealogia. Heráldica'],
+  ['93','História'],
+  ['930','Ciência da história. Historiografia'],
+  ['930.25','Arquivologia. Arquivos'],
+  ['94','História geral']
+];
+
+const CDU_AUX_DESC = {
+  '=134.3': 'Auxiliar de língua: Português',
+  '=111': 'Auxiliar de língua: Inglês',
+  '=134.2': 'Auxiliar de língua: Espanhol',
+  '=133.1': 'Auxiliar de língua: Francês',
+  '=00': 'Auxiliar de língua: Multilíngue',
+  '(031)': 'Auxiliar de forma: Enciclopédia',
+  '(038)': 'Auxiliar de forma: Dicionário / Glossário',
+  '(043)': 'Auxiliar de forma: Tese / Dissertação / TCC',
+  '(05)': 'Auxiliar de forma: Publicação periódica',
+  '(075)': 'Auxiliar de forma: Manual / Livro didático',
+  '(083.74)': 'Auxiliar de forma: Norma técnica',
+  '(81)': 'Auxiliar de lugar: Brasil',
+  '(813)': 'Auxiliar de lugar: Região Nordeste (Brasil)',
+  '(813.3)': 'Auxiliar de lugar: Paraíba',
+  '(469)': 'Auxiliar de lugar: Portugal',
+  '(100)': 'Auxiliar de lugar: Universal / Internacional',
+  '"20"': 'Auxiliar de tempo: Século XXI',
+  '"19"': 'Auxiliar de tempo: Século XX',
+  '"2026"': 'Auxiliar de tempo: Ano de 2026',
+  '"04/14"': 'Auxiliar de tempo: Idade Média'
+};
+
+const CDU_MAP = new Map(CDU);
+let cduQcur = null;
+
+function cduLookupSingle(code) {
+  const clean = String(code || '').trim().replace(',', '.').replace(/\s+/g, '');
+  if (!clean) return null;
+  if (CDU_MAP.has(clean)) return { c: clean, t: CDU_MAP.get(clean), exact: true };
+  // Recuo hierárquico na CDU (remove caracteres da direita até encontrar uma classe cadastrada)
+  let probe = clean;
+  while (probe.length > 1) {
+    probe = probe.slice(0, -1).replace(/\.$/, '');
+    if (CDU_MAP.has(probe)) return { c: probe, t: CDU_MAP.get(probe), exact: false };
+  }
+  if (CDU_MAP.has(clean[0])) return { c: clean[0], t: CDU_MAP.get(clean[0]), exact: false };
+  return null;
+}
+
+function cduHier(code) {
+  const out = [];
+  const clean = String(code || '').trim();
+  const seen = new Set();
+  for (let i = 1; i <= clean.length; i += 1) {
+    const sub = clean.slice(0, i).replace(/\.$/, '');
+    if (sub && CDU_MAP.has(sub) && !seen.has(sub)) {
+      seen.add(sub);
+      out.push([sub, CDU_MAP.get(sub)]);
+    }
+  }
+  return out;
+}
+
+function describeCduAuxToken(tok) {
+  if (CDU_AUX_DESC[tok]) return CDU_AUX_DESC[tok];
+  if (tok === '+') return 'Sinal de adição / coordenação (dois assuntos)';
+  if (tok === '/') return 'Sinal de extensão consecutiva (intervalo de classes)';
+  if (tok === '::') return 'Sinal de relação fixa (ordem irreversível)';
+  if (tok === ':') return 'Sinal de relação simples (reversível entre assuntos)';
+  if (tok.startsWith('=')) return `Auxiliar comum de língua (${tok})`;
+  if (tok.startsWith('(0')) return `Auxiliar comum de forma documental (${tok})`;
+  if (tok.startsWith('(=')) return `Auxiliar comum de grupo étnico / nacionalidade (${tok})`;
+  if (tok.startsWith('(')) return `Auxiliar comum de lugar (${tok})`;
+  if (tok.startsWith('"')) return `Auxiliar comum de tempo (${tok})`;
+  if (tok.startsWith('-0')) return `Auxiliar comum de propriedade / material / pessoa (${tok})`;
+  if (tok.startsWith('[')) return 'Subagrupamento de notação';
+  return 'Elemento auxiliar / complementar';
+}
+
+function parseCduCompound(raw) {
+  const tokens = [];
+  const rx = /(::|[+/:]|=[0-9.]+|\(=[^)]+\)|\(0[^)]*\)|\([^)]+\)|"[^"]+"|-0[0-9.]+|[0-9]+(?:\.[0-9]+)*)/g;
+  let m;
+  let lastMain = '';
+  while ((m = rx.exec(raw)) !== null) {
+    const tok = m[0];
+    if (/^[0-9]/.test(tok)) {
+      const hit = cduLookupSingle(tok);
+      lastMain = tok;
+      tokens.push({ tok, kind: 'class', desc: hit ? `${hit.t}${hit.exact ? '' : ' (aprox. ' + hit.c + ')'}` : 'Classe não cadastrada na amostra' });
+    } else if (tok === '/' && lastMain) {
+      tokens.push({ tok, kind: 'aux', desc: describeCduAuxToken(tok) });
+    } else {
+      tokens.push({ tok, kind: 'aux', desc: describeCduAuxToken(tok) });
+    }
+  }
+  return tokens;
+}
+
+function searchCDU(v) {
+  const raw = String(v || '').trim().replace(',', '.').replace(/\s+/g, '');
+  if (!raw) return { e: 'Digite uma notação da CDU (ex.: 02, 025.45, 02:004, 027.7(81), 930.25).' };
+  const hasSyntax = /[+/:=()"[\]]|-0/.test(raw);
+  const firstClassMatch = raw.match(/[0-9]+(?:\.[0-9]+)*/);
+  if (!firstClassMatch) return { e: 'Informe ao menos um dígito inicial da CDU (0 a 9), como 02, 37 ou 930.25.' };
+
+  const primaryRaw = firstClassMatch[0];
+  const hit = cduLookupSingle(primaryRaw);
+  if (!hit) return { e: 'Essa notação não está disponível na base resumida da CDU.' };
+
+  return {
+    s: raw,
+    c: hit.c,
+    t: hit.t,
+    m: (!hasSyntax && hit.exact) ? 'exact' : (hasSyntax ? 'compound' : 'approx'),
+    h: cduHier(hit.c),
+    parts: hasSyntax ? parseCduCompound(raw) : []
+  };
+}
+
+function renderCDU(r) {
+  const box = $('cdu-result');
+  if (!box) return;
+  if (r.e) {
+    box.innerHTML = `<div class='item'><span class='status open'>Aviso</span><p class='small mut'>${esc(r.e)}</p></div>`;
+    return;
+  }
+  const favKey = r.m === 'compound' ? r.s : r.c;
+  if (!Array.isArray(S.uRec)) S.uRec = [];
+  if (!Array.isArray(S.uFav)) S.uFav = [];
+  if (!S.uRec.includes(favKey)) {
+    S.uRec = [favKey, ...S.uRec].slice(0, 12);
+    persist();
+    cduRec();
+  }
+  const badgeTxt = r.m === 'exact' ? 'Resultado exato' : (r.m === 'compound' ? 'Notação composta CDU (analisada)' : 'Classe mais próxima na amostra');
+  box.innerHTML = `<div class='item'><span class='badge'>${badgeTxt}</span><div class='title'><div><div class='num'>${esc(favKey)}</div><div class='small'>${esc(r.t)}</div></div><button id='cdu-fav-now' class='tag' type='button'>${S.uFav.includes(favKey) ? '★ Favorito' : '☆ Favoritar'}</button></div><p class='small mut'>Consulta: <strong>${esc(r.s)}</strong>${r.m === 'approx' ? '. Aproximada para a classe cadastrada mais próxima (' + esc(r.c) + ').' : ''}</p>${r.parts.length ? `<div class='cdu-parts-list'>${r.parts.map((pt) => `<div class='cdu-part-row'><span class='cdu-part-tok'>${esc(pt.tok)}</span><span>${esc(pt.desc)}</span></div>`).join('')}</div>` : ''}<div class='list' style='margin-top:10px'>${r.h.map((x) => `<div class='mini'><strong>${esc(x[0])}</strong><div class='small mut'>${esc(x[1])}</div></div>`).join('')}</div></div>`;
+  const fb = $('cdu-fav-now');
+  if (fb) {
+    fb.onclick = () => {
+      if (S.uFav.includes(favKey)) S.uFav = S.uFav.filter((x) => x !== favKey);
+      else S.uFav.unshift(favKey);
+      persist();
+      cduFav();
+      renderCDU(r);
+    };
+  }
+}
+
+function runCDUSubject() {
+  const box = $('cdu-subject-list');
+  if (!box) return;
+  const q = norm(($('cdu-subject')?.value || '').trim());
+  if (!q) {
+    box.innerHTML = `<div class='item'>Digite um termo como biblioteca, arquivologia, museologia, psicologia ou direito.</div>`;
+    return;
+  }
+  const hits = CDU.filter((x) => norm(x[0] + ' ' + x[1]).includes(q)).slice(0, 14);
+  box.innerHTML = hits.length
+    ? hits.map((x) => `<div class='item'><div class='title'><div><h3>${esc(x[0])}</h3><div class='small mut'>${esc(x[1])}</div></div><button class='tag uopen' data-code='${esc(x[0])}' type='button'>Abrir</button></div></div>`).join('')
+    : `<div class='item'>Nenhum assunto encontrado na base resumida da CDU.</div>`;
+  box.querySelectorAll('.uopen').forEach((b) => {
+    b.onclick = () => { $('cdu-code').value = b.dataset.code; renderCDU(searchCDU(b.dataset.code)); };
+  });
+}
+
+function cduMain() {
+  const box = $('cdu-main');
+  if (!box) return;
+  if ($('cdu-base-badge')) $('cdu-base-badge').textContent = `Base resumida · ${CDU.length} classes`;
+  if ($('cdu-subject-badge')) $('cdu-subject-badge').textContent = `Assunto → notação (${CDU.length} classes)`;
+  box.innerHTML = CDU.filter((x) => x[0].length === 1).map((x) =>
+    `<button class='mini cdu-main-btn ${x[0] === '4' ? 'cdu-vacant' : ''}' data-code='${esc(x[0])}' type='button'><strong>Classe ${esc(x[0])}</strong><div class='small mut'>${esc(x[1])}</div></button>`
+  ).join('');
+  box.querySelectorAll('.cdu-main-btn').forEach((b) => {
+    b.onclick = () => {
+      show('cdu', 'cdu:consulta');
+      $('cdu-code').value = b.dataset.code;
+      renderCDU(searchCDU(b.dataset.code));
+    };
+  });
+}
+
+function cduFav() {
+  const box = $('cdu-favs');
+  if (!box) return;
+  if (!Array.isArray(S.uFav)) S.uFav = [];
+  box.innerHTML = S.uFav.length
+    ? S.uFav.map((c) => {
+        const hit = cduLookupSingle((c.match(/[0-9]+(?:\.[0-9]+)*/) || [''])[0]);
+        return `<div class='item'><div class='title'><div><h3>${esc(c)}</h3><div class='tiny'>${esc(CDU_MAP.get(c) || (hit ? hit.t : 'Notação composta CDU'))}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(90px,max-content))'><button class='tag uopen' data-code='${esc(c)}' type='button'>Abrir</button><button class='danger urem' data-code='${esc(c)}' type='button'>Remover</button></div></div></div>`;
+      }).join('')
+    : `<div class='item'>Nenhum favorito CDU salvo.</div>`;
+  box.querySelectorAll('.uopen').forEach((b) => { b.onclick = () => { $('cdu-code').value = b.dataset.code; renderCDU(searchCDU(b.dataset.code)); }; });
+  box.querySelectorAll('.urem').forEach((b) => { b.onclick = () => { S.uFav = S.uFav.filter((x) => x !== b.dataset.code); persist(); cduFav(); }; });
+}
+
+function cduRec() {
+  const box = $('cdu-recents');
+  if (!box) return;
+  if (!Array.isArray(S.uRec)) S.uRec = [];
+  box.innerHTML = S.uRec.length
+    ? S.uRec.map((c) => {
+        const hit = cduLookupSingle((c.match(/[0-9]+(?:\.[0-9]+)*/) || [''])[0]);
+        return `<div class='item'><div class='title'><div><h3>${esc(c)}</h3><div class='tiny'>${esc(CDU_MAP.get(c) || (hit ? hit.t : 'Notação composta CDU'))}</div></div><button class='tag uopen' data-code='${esc(c)}' type='button'>Abrir</button></div></div>`;
+      }).join('')
+    : `<div class='item'>Nenhuma consulta CDU recente.</div>`;
+  box.querySelectorAll('.uopen').forEach((b) => { b.onclick = () => { $('cdu-code').value = b.dataset.code; renderCDU(searchCDU(b.dataset.code)); }; });
+}
+
+function updateCduBuilder() {
+  const base = ($('cdu-b-base')?.value || '').trim().replace(/\s+/g, '') || '02';
+  const rel = $('cdu-b-rel')?.value || '';
+  const base2 = ($('cdu-b-base2')?.value || '').trim().replace(/\s+/g, '');
+  const place = $('cdu-b-place')?.value || '';
+  const time = $('cdu-b-time')?.value || '';
+  const form = $('cdu-b-form')?.value || '';
+  const lang = $('cdu-b-lang')?.value || '';
+
+  let notation = base;
+  const readingParts = [];
+  const h1 = cduLookupSingle(base);
+  readingParts.push(h1 ? `${base} (${h1.t})` : base);
+
+  if (rel && base2) {
+    notation += rel + base2;
+    const h2 = cduLookupSingle(base2.startsWith('.') ? base.split('.')[0] + base2 : base2);
+    readingParts.push(`${describeCduAuxToken(rel)} → ${base2}${h2 ? ' (' + h2.t + ')' : ''}`);
+  }
+  if (place) { notation += place; readingParts.push(describeCduAuxToken(place)); }
+  if (time)  { notation += time;  readingParts.push(describeCduAuxToken(time)); }
+  if (form)  { notation += form;  readingParts.push(describeCduAuxToken(form)); }
+  if (lang)  { notation += lang;  readingParts.push(describeCduAuxToken(lang)); }
+
+  if ($('cdu-b-preview')) $('cdu-b-preview').textContent = notation;
+  if ($('cdu-b-reading')) $('cdu-b-reading').textContent = readingParts.join(' · ');
+  return notation;
+}
+
+const CDU_QUIZ_POOL = [
+  { prompt: 'Que assunto corresponde à classe CDU 02?', correct: 'Biblioteconomia', opts: ['Biblioteconomia', 'Museologia', 'Arquivologia', 'Psicologia'] },
+  { prompt: 'Que assunto corresponde à classe CDU 025.45?', correct: 'Classificação Decimal Universal (CDU)', opts: ['Classificação Decimal Universal (CDU)', 'Serviços de referência e informação', 'Aquisição e desenvolvimento de coleções', 'Bibliotecas universitárias'] },
+  { prompt: 'Qual é a situação da Classe 4 na CDU?', correct: 'Classe vaga / reservada (Linguística migrou para a classe 8)', opts: ['Classe vaga / reservada (Linguística migrou para a classe 8)', 'Ciências aplicadas e tecnologia', 'Religião e teologia', 'Direito e jurisprudência'] },
+  { prompt: 'Na CDU, em qual classe principal localiza-se a Arquivologia (930.25)?', correct: 'Classe 9 (Geografia. Biografia. História)', opts: ['Classe 9 (Geografia. Biografia. História)', 'Classe 3 (Ciências sociais)', 'Classe 6 (Ciências aplicadas)', 'Classe 4 (Classe vaga)'] },
+  { prompt: 'Qual assunto corresponde à notação CDU 159.9?', correct: 'Psicologia', opts: ['Psicologia', 'Filosofia moral e ética', 'Sociologia', 'Educação'] },
+  { prompt: 'Na CDU, o que indica o sinal auxiliar de ligação ":" (dois pontos)?', correct: 'Relação simples e reversível entre dois assuntos', opts: ['Relação simples e reversível entre dois assuntos', 'Auxiliar comum de língua', 'Auxiliar comum de tempo', 'Auxiliar comum de forma documental'] },
+  { prompt: 'Na CDU, o que indica o auxiliar comum "(038)" em 02(038)?', correct: 'Forma documental (Dicionário / Glossário)', opts: ['Forma documental (Dicionário / Glossário)', 'Lugar geográfico (Brasil)', 'Língua portuguesa', 'Século XXI'] },
+  { prompt: 'Na CDU, o que indica o auxiliar comum "(81)" em 027.7(81)?', correct: 'Auxiliar comum de lugar (Brasil)', opts: ['Auxiliar comum de lugar (Brasil)', 'Auxiliar comum de forma (Periódico)', 'Auxiliar comum de tempo (Século XXI)', 'Relação fixa irreversível'] },
+  { prompt: 'Na CDU, o que representa o sinal "+" em 02+069?', correct: 'Adição / coordenação de dois assuntos não consecutivos', opts: ['Adição / coordenação de dois assuntos não consecutivos', 'Extensão consecutiva de classes', 'Auxiliar comum de língua', 'Auxiliar comum de tempo'] },
+  { prompt: 'Na CDU, o que indica o sinal "=134.3" em 02=134.3?', correct: 'Auxiliar comum de língua (Português)', opts: ['Auxiliar comum de língua (Português)', 'Auxiliar comum de lugar (Portugal)', 'Auxiliar comum de forma (Manual)', 'Classe de literatura inglesa'] },
+  { prompt: 'Na CDU, qual assunto corresponde à notação 069?', correct: 'Museus e Museologia', opts: ['Museus e Museologia', 'Bibliotecas escolares', 'Arquivologia', 'Obras raras e manuscritos'] },
+  { prompt: 'Na CDU, o que representa o sinal "/" em 025.3/.4?', correct: 'Extensão consecutiva abrangendo um intervalo de classes', opts: ['Extensão consecutiva abrangendo um intervalo de classes', 'Relação fixa irreversível', 'Auxiliar comum de tempo', 'Subagrupamento de auxiliares'] }
+];
+
+function cduQuiz() {
+  const box = $('cdu-quiz-box');
+  if (!box) return;
+  const item = CDU_QUIZ_POOL[Math.floor(Math.random() * CDU_QUIZ_POOL.length)];
+  const opts = [...item.opts].sort(() => Math.random() - 0.5);
+  cduQcur = item;
+  box.innerHTML = `<p class='small mut'><strong>${esc(item.prompt)}</strong></p><div class='list'>${opts.map((sub) => `<button class='ghost uqopt' data-sub='${esc(sub)}' type='button' style='text-align:left;padding:8px 12px'>${esc(sub)}</button>`).join('')}</div><div id='cdu-qres' class='tiny' style='margin-top:10px'></div>`;
+  box.querySelectorAll('.uqopt').forEach((b) => {
+    b.onclick = () => {
+      const ok = b.dataset.sub === cduQcur.correct;
+      $('cdu-qres').innerHTML = ok ? `<span class='status ok'>✓ Correto!</span>` : `<span class='status open'>Resposta correta: ${esc(cduQcur.correct)}</span>`;
+    };
+  });
+}
+
+$('cdu-search')?.addEventListener('click', () => renderCDU(searchCDU($('cdu-code').value)));
+$('cdu-code')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderCDU(searchCDU($('cdu-code').value)); });
+document.querySelectorAll('.cdu-sug').forEach((b) => { b.onclick = () => { $('cdu-code').value = b.dataset.code; renderCDU(searchCDU(b.dataset.code)); }; });
+$('cdu-subject-btn')?.addEventListener('click', runCDUSubject);
+$('cdu-subject')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') runCDUSubject(); });
+$('cdu-clear-fav')?.addEventListener('click', () => {
+  if (!S.uFav || !S.uFav.length) return showToast('Nenhum favorito CDU para limpar.');
+  if (!confirm('Remover todos os favoritos CDU?')) return;
+  S.uFav = []; persist(); cduFav(); showToast('Favoritos CDU limpos.');
+});
+$('cdu-clear-rec')?.addEventListener('click', () => { S.uRec = []; persist(); cduRec(); });
+$('cdu-quiz-new')?.addEventListener('click', cduQuiz);
+
+['cdu-b-base','cdu-b-rel','cdu-b-base2','cdu-b-place','cdu-b-time','cdu-b-form','cdu-b-lang'].forEach((id) => {
+  $(id)?.addEventListener('input', updateCduBuilder);
+  $(id)?.addEventListener('change', updateCduBuilder);
+});
+$('btn-cdu-b-copy')?.addEventListener('click', () => copyText(updateCduBuilder(), 'Notação CDU copiada!'));
+$('btn-cdu-b-test')?.addEventListener('click', () => {
+  const code = updateCduBuilder();
+  show('cdu', 'cdu:consulta');
+  $('cdu-code').value = code;
+  renderCDU(searchCDU(code));
+});
+$('btn-cdu-b-call')?.addEventListener('click', () => {
+  const code = updateCduBuilder();
+  show('cdd', 'cdd:chamada');
+  if ($('call-class')) $('call-class').value = code;
+  updateCallNumber(false);
+  showToast(`Notação CDU ${code} enviada ao Montador de Número de Chamada!`);
+});
+$('btn-cdu-b-clear')?.addEventListener('click', () => {
+  if ($('cdu-b-base')) $('cdu-b-base').value = '02';
+  ['cdu-b-rel','cdu-b-base2','cdu-b-place','cdu-b-time','cdu-b-form','cdu-b-lang'].forEach((id) => { if ($(id)) $(id).value = ''; });
+  updateCduBuilder();
+});
+
+
 function research() {
   const r = S.research;
   $('res-theme').value = r.theme || ''; $('res-title').value = r.title || ''; $('res-problem').value = r.problem || '';
@@ -6971,7 +7646,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.5', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.6', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -7237,6 +7912,9 @@ function runGlobalSearch() {
   });
   CDD.forEach(([code, desc]) => {
     if (norm(code + ' ' + desc).includes(q)) hits.push({ cat: 'CDD', tab: 'cdd', subTab: 'cdd:consulta', title: `CDD ${code}`, sub: desc, action: () => { $('cdd-code').value = code; renderCDD(searchCDD(code)); } });
+  });
+  CDU.forEach(([code, desc]) => {
+    if (norm(code + ' ' + desc).includes(q)) hits.push({ cat: 'CDU', tab: 'cdu', subTab: 'cdu:consulta', title: `CDU ${code}`, sub: desc, action: () => { $('cdu-code').value = code; renderCDU(searchCDU(code)); } });
   });
   (S.mural || []).forEach((x) => {
     if (norm((x.g || '') + ' ' + x.t).includes(q)) hits.push({ cat: 'Mural', tab: 'mural', title: x.g || 'Dica', sub: x.t.slice(0, 110) });
@@ -7712,7 +8390,9 @@ function init() {
   applyLayout(document.documentElement.getAttribute('data-layout') || 'hud', false);
   home(); formation(); agenda(); notes(); items(); links();
   cddMain(); renderCDD({ e: 'Digite um código para consultar.' }); runCDSubject();
-  cddFav(); cddRec(); quiz(); research(); profileRender(); renderQuotes(); renderMySubjects(); mural();
+  cddFav(); cddRec(); quiz();
+  cduMain(); renderCDU({ e: 'Digite uma notação CDU para consultar (ex.: 02, 025.45, 02:004, 027.7(81)).' }); runCDUSubject();
+  cduFav(); cduRec(); cduQuiz(); updateCduBuilder(); research(); profileRender(); renderQuotes(); renderMySubjects(); mural();
   if ($('sim-target') && S.meta && S.meta.targetGrade) $('sim-target').value = S.meta.targetGrade;
   runGradeSimulator(); renderBibliography(); updateABNTPreview(); updateCallNumber(false); updateBackupAlert();
 }
@@ -8076,8 +8756,8 @@ init();
       const rows = [
         ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
         ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Cache / Verifique' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v4.5)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
-        ['Abertura 100% offline (sem travar login)', 'Ativada (v4.5)', true],
+        ['Service Worker offline (v4.6)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Abertura 100% offline (sem travar login)', 'Ativada (v4.6)', true],
         ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
@@ -8494,7 +9174,7 @@ async function pushToCloud(manual) {
     const ref = fb.fsPkg.doc(fb.db, 'biblioapp_users', currentAuthUser.uid);
     await fb.fsPkg.setDoc(ref, {
       appId: 'biblioapp',
-      version: '4.5',
+      version: '4.6',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
