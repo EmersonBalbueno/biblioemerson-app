@@ -83,7 +83,7 @@
 
     // Guardião de isolamento de escopo (protege contra caches/SW estrangeiros sem afetar outros apps no mesmo domínio)
     if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      var CURRENT_CACHE = 'biblioapp-pwa-v4.6';
+      var CURRENT_CACHE = 'biblioapp-pwa-v4.8';
       var myScope = new URL('./', window.location.href).href;
       var expectedSw = new URL('./sw.js', window.location.href).href;
       if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
@@ -137,7 +137,7 @@
 
 <style>
 /* =====================================================================
-   BIBLIOAPP v4.6 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
+   BIBLIOAPP v4.8 — 5 PALETAS DE VIDRO TRANSLÚCIDO (PRISMA · RUBI · DIAMANTE · AMETISTA · OPALA)
    ===================================================================== */
 :root,
 html[data-skin="original"] {
@@ -1013,8 +1013,8 @@ body {
 .panel.active { display: block; }
 
 .grid2, .grid3, .stats, .list, .chips, .actions, .checks { display: grid; gap: 12px; }
-.grid2 { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
-.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .box, .mini, .item, .call { padding: 14px; }
 .mini, .item, .call { background: var(--surface-2); box-shadow: none; border-radius: 16px; }
@@ -1401,7 +1401,7 @@ html[data-boot-unlocked="true"] #auth-overlay { display: none; }
 
 
 /* =====================================================================
-   v4.6 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
+   v4.8 — VIDRO TRANSLÚCIDO CRISTALINO (RUBI · DIAMANTE · AMETISTA · OPALA)
           + RANHURAS DENSAS PRATEADAS + RABISCOS DOURADOS + ÍCONES OURO
    ===================================================================== */
 :root,
@@ -1839,7 +1839,7 @@ html[data-contrast="high"] .ta {
 
 
 /* =====================================================================
-   v4.6 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
+   v4.8 — BUSCA GLOBAL (Ctrl+K), POMODORO HUD, GERADOR ABNT & IMPRESSÃO
    ===================================================================== */
 .btn-hud-tool {
   appearance: none;
@@ -1996,7 +1996,7 @@ html[data-contrast="high"] .alert-strip {
 
 
 /* =====================================================================
-   v4.6 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
+   v4.8 — GRADE SEMANAL, FALTAS 25%, LOMBADA, CDD×CDU, BIBLIOGRAFIA & SYNC
    ===================================================================== */
 .day-pills {
   display: flex;
@@ -2204,7 +2204,7 @@ html[data-contrast="high"] .bib-item {
 
 
 /* =====================================================================
-   v4.6 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
+   v4.8 — GUIA "COMO FUNCIONA O BIBLIOAPP" NO MENU HAMBÚRGUER
    ===================================================================== */
 .guide-tabs {
   display: grid;
@@ -2321,7 +2321,7 @@ html[data-contrast="high"] .drawer-guide-btn {
 
 
 /* =====================================================================
-   v4.6 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
+   v4.8 — EBT & NOME CLICÁVEIS PARA "SOBRE EMERSON BALBUENO TELES"
    ===================================================================== */
 .auth-chip-btn {
   appearance: none;
@@ -2362,7 +2362,7 @@ html[data-contrast="high"] .profile-author-trigger {
 
 
 /* =====================================================================
-   v4.6 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
+   v4.8 — MODAL DE INSTALAÇÃO INTERATIVO (CELULAR ANDROID / IPHONE / PC + QR)
    ===================================================================== */
 .inst-device-tabs {
   display: grid;
@@ -2441,7 +2441,7 @@ html[data-contrast="high"] .inst-action-link {
 
 
 /* =====================================================================
-   v4.6 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
+   v4.8 — TRAVA ANTI-OVERFLOW LATERAL & ANTI-SOBREPOSIÇÃO (MOBILE / PWA)
    ===================================================================== */
 html, body {
   width: 100%;
@@ -2516,11 +2516,17 @@ html[data-layout="minimalista"] .app {
 .badge,
 .status,
 .cchip,
+.quote-box,
+.alert-strip {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
 .mono,
 .abnt-preview,
 .bib-text,
-.quote-box,
-.alert-strip {
+.box a,
+.item a {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -2747,7 +2753,7 @@ html[data-layout="minimalista"] .app {
 
 
 /* =====================================================================
-   v4.6 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
+   v4.8 — TRAVA TOTAL DE ESTABILIDADE MOBILE (TOUCH-ACTION + SCROLL CONTAIN)
    ===================================================================== */
 html, body {
   overflow-x: hidden;
@@ -2820,7 +2826,7 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.6 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
+   v4.8 — ENQUADRAMENTO PERFEITO PC (COM MARGENS DE VIDRO) + MOBILE TRAVADO
    ===================================================================== */
 /* Telas médias de notebook/tablet (761px a 1140px): evita aperto na barra superior */
 @media (min-width: 761px) and (max-width: 1140px) {
@@ -2916,16 +2922,9 @@ body.overlay-open {
 
 
 /* =====================================================================
-   v4.6 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
+   v4.8 — EQUILÍBRIO DE LAYOUT, SUB-ABAS, MODO EDIÇÃO & BARRA INFERIOR MOBILE
    ===================================================================== */
-.grid2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-}
-
-.grid3 {
-  align-items: start;
-}
+/* .grid2 e .grid3 equalizados na base do CSS para respeitar empilhamento mobile */
 
 /* Hero enxuto ao navegar fora do Início (libera ~145px de área útil) */
 body.on-subpage .hero {
@@ -3176,7 +3175,7 @@ html[data-contrast="high"] .mbn-btn.active {
 
 
 /* =====================================================================
-   v4.6 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
+   v4.8 — CARTÃO POSTAL DA CIÊNCIA DA INFORMAÇÃO (ARTE DIGITAL NO INÍCIO)
    ===================================================================== */
 .hero-postcard {
   display: grid;
@@ -3554,7 +3553,7 @@ html[data-contrast="high"] .astro-node.is-active .astro-node-txt {
 
 
 /* =====================================================================
-   v4.6 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
+   v4.8 — AUTORIA SEM CORTE NO TOPO + TOQUE FUTURISTA EM TODOS OS 4 MODELOS
    ===================================================================== */
 
 /* 1. Equilíbrio da barra superior no PC: "Autoria: Emerson Balbueno Teles" 100% legível */
@@ -3829,7 +3828,7 @@ html[data-contrast="high"] .hud-pulse-dot {
 
 
 /* =====================================================================
-   v4.6 — NOTAS DE CARÁTER DEMONSTRATIVO E DIREITOS RESERVADOS A TERCEIROS
+   v4.8 — NOTAS DE CARÁTER DEMONSTRATIVO E DIREITOS RESERVADOS A TERCEIROS
    ===================================================================== */
 .rights-note {
   margin-top: 12px;
@@ -3866,7 +3865,7 @@ html[data-contrast="high"] .rights-note strong {
 
 
 /* =====================================================================
-   v4.6 — FICHAS CATALOGRÁFICAS DO ACERVO (ISBD / AACR2 · 7,5 × 12,5 CM)
+   v4.8 — FICHAS CATALOGRÁFICAS DO ACERVO (ISBD / AACR2 · 7,5 × 12,5 CM)
    ===================================================================== */
 .subtabs-2 {
   display: grid;
@@ -4142,7 +4141,7 @@ html[data-contrast="high"] .cip-caption {
 
 
 /* =====================================================================
-   v4.6 — SEÇÃO EXCLUSIVA DA CDU (NOTAÇÃO COMPOSTA & ANALISADOR)
+   v4.8 — SEÇÃO EXCLUSIVA DA CDU (NOTAÇÃO COMPOSTA & ANALISADOR)
    ===================================================================== */
 .cdu-builder-preview {
   padding: 14px 16px;
@@ -4221,6 +4220,132 @@ html[data-contrast="high"] .cdu-part-tok {
   color: #ffe600 !important;
 }
 
+
+/* =====================================================================
+   v4.8 — CORREÇÃO DEFINITIVA DE EMPILHAMENTO MOBILE & TABELAS LEGÍVEIS
+   ===================================================================== */
+.timetable-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cdu-table,
+.cdu-table th,
+.cdu-table td,
+.timetable,
+.timetable th,
+.timetable td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.cdu-table {
+  min-width: 400px;
+}
+
+.cdu-table th {
+  white-space: nowrap;
+}
+
+.cdu-table td {
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+/* Garante 1 coluna limpa e respirável em celulares e tablets estreitos em TODOS os 4 formatos de tela */
+@media (max-width: 820px) {
+  .grid2,
+  .grid3,
+  .checks,
+  html[data-layout="hud"] .grid2,
+  html[data-layout="hud"] .grid3,
+  html[data-layout="modular"] .grid2,
+  html[data-layout="modular"] .grid3,
+  html[data-layout="compacto"] .grid2,
+  html[data-layout="compacto"] .grid3,
+  html[data-layout="compacto"] .hero-postcard,
+  html[data-layout="minimalista"] .grid2,
+  html[data-layout="minimalista"] .grid3 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .app {
+    padding: 8px 8px 26px;
+  }
+
+  .panel {
+    padding: 12px 10px;
+    margin-top: 10px;
+    gap: 12px;
+  }
+
+  .box {
+    padding: 14px 12px;
+  }
+
+  .box + .box,
+  .grid2 + .box,
+  .grid2 + .grid2,
+  .grid3 + .box {
+    margin-top: 12px;
+  }
+
+  .profile-wrap {
+    gap: 12px;
+    align-items: center;
+  }
+
+  .profile-wrap h3 {
+    font-size: 1.04rem !important;
+    line-height: 1.25;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 0.96rem;
+    flex-shrink: 0;
+  }
+
+  /* Botões de ação em grade flexível limpa, sem empilhar torre vertical */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .actions > .btn,
+  .actions > .ghost,
+  .actions > .tag,
+  .actions > .danger,
+  .actions > label.tag {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 128px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Chips de sugestão CDD/CDU compactos e bem alinhados */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chips > .tag {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 11px;
+  }
+
+  /* Etiqueta de lombada centralizada e respirável no mobile */
+  .spine-card {
+    margin: 0 auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -4268,7 +4393,7 @@ html[data-contrast="high"] .cdu-part-tok {
     <p class="tiny" style="margin-top:8px">Autoria: <strong style="color:var(--gold)">Emerson Balbueno Teles</strong></p>
     <div class="auth-actions">
       <button id="google-login-btn" class="btn" type="button">Entrar com Google (com Nuvem)</button>
-      <button id="local-mode-btn" class="ghost" type="button">Usar modo local (offline / sem login)</button>
+      <button id="local-mode-btn" class="ghost" type="button">Usar modo local (sem internet / sem conta)</button>
     </div>
     <div id="auth-error" class="auth-error"></div>
     <div id="auth-note" class="auth-note">Você pode usar o BiblioAPP 100% offline no modo local ou entrar com Google quando estiver conectado para sincronizar na nuvem.</div>
@@ -4363,7 +4488,7 @@ html[data-contrast="high"] .cdu-part-tok {
           <button class="drawer-nav-btn" data-p="formacao" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-grad"></use></svg></span>Formação &amp; Disciplinas</span><span class="nav-num">03</span></button>
           <button class="drawer-nav-btn" data-p="agenda" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-calendar"></use></svg></span>Agenda</span><span class="nav-num">04</span></button>
           <button class="drawer-nav-btn" data-p="notas" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-note"></use></svg></span>Notas</span><span class="nav-num">05</span></button>
-          <button class="drawer-nav-btn" data-p="perfil" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Perfil &amp; Backup</span><span class="nav-num">06</span></button>
+          <button class="drawer-nav-btn" data-p="perfil" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Perfil &amp; Cópias</span><span class="nav-num">06</span></button>
         </div>
       </div>
 
@@ -4407,10 +4532,10 @@ html[data-contrast="high"] .cdu-part-tok {
       </div>
 
       <div class="drawer-box">
-        <p class="drawer-group-label" style="margin:0">Opções de Layout (4 modos)</p>
+        <p class="drawer-group-label" style="margin:0">Formato de Tela (4 modos)</p>
         <div class="layout-grid" role="group" aria-label="Escolher modo de layout">
-          <button class="choice-pill layout-choice" data-layout-choice="hud" type="button" aria-pressed="true">Dashboard HUD</button>
-          <button class="choice-pill layout-choice" data-layout-choice="modular" type="button" aria-pressed="false">Modular Grid</button>
+          <button class="choice-pill layout-choice" data-layout-choice="hud" type="button" aria-pressed="true">Painel Amplo</button>
+          <button class="choice-pill layout-choice" data-layout-choice="modular" type="button" aria-pressed="false">Grade Modular</button>
           <button class="choice-pill layout-choice" data-layout-choice="compacto" type="button" aria-pressed="false">Compacto</button>
           <button class="choice-pill layout-choice" data-layout-choice="minimalista" type="button" aria-pressed="false">Minimalista</button>
         </div>
@@ -4424,7 +4549,7 @@ html[data-contrast="high"] .cdu-part-tok {
       </button>
       <button id="btn-install-drawer" class="btn-install-silver" type="button" style="width:100%">
         <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"></use></svg>
-        <span>Instalar BiblioAPP (PWA)</span>
+        <span>Instalar BiblioAPP</span>
       </button>
       <button id="btn-autor-drawer" class="drawer-autor-btn" type="button">
         <span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-user"></use></svg></span>Sobre Emerson Balbueno Teles</span>
@@ -4435,7 +4560,7 @@ html[data-contrast="high"] .cdu-part-tok {
         <span>Apoiar o projeto (Pix)</span>
       </button>
       <button id="btn-logout-drawer" class="drawer-autor-btn" type="button"><span class="drawer-nav-label"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-shield"></use></svg></span><span id="btn-logout-drawer-label">Sair / Trocar conta</span></span><span aria-hidden="true">→</span></button>
-      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.6 · WCAG · Offline-First</p>
+      <p class="tiny" style="margin:2px 0 0;text-align:center">BiblioAPP · v4.8 · Acessível · Sem internet</p>
     </div>
   </aside>
 </div>
@@ -4445,7 +4570,7 @@ html[data-contrast="high"] .cdu-part-tok {
     <div class="hero-top hero-postcard">
       <div class="postcard-copy">
         <div class="postcard-eyebrow-row">
-          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.6 · Vidro Cristalino</div>
+          <div class="pill"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-spark"></use></svg></span>BiblioAPP · v4.8 · Vidro Cristalino</div>
           <span class="postcard-call-stamp"><span class="hud-pulse-dot" aria-hidden="true"></span>CDD 020 · CIÊNCIA DA INFORMAÇÃO</span>
         </div>
 
@@ -4561,8 +4686,8 @@ html[data-contrast="high"] .cdu-part-tok {
 
   <section class="panel active" data-s="inicio">
     <div id="home-backup-alert" class="backup-alert-bar" hidden role="status">
-      <span id="home-backup-alert-msg">Lembrete: exporte um backup em JSON para proteger seus dados locais.</span>
-      <button id="btn-home-backup-now" class="btn" type="button" style="min-height:34px;padding:0 12px;font-size:0.78rem">Exportar backup agora</button>
+      <span id="home-backup-alert-msg">Lembrete: salve uma cópia de segurança para proteger seus dados locais.</span>
+      <button id="btn-home-backup-now" class="btn" type="button" style="min-height:34px;padding:0 12px;font-size:0.78rem">Salvar cópia agora</button>
     </div>
     <div class="grid2" style="margin-top:12px">
       <div class="box">
@@ -4789,7 +4914,7 @@ html[data-contrast="high"] .cdu-part-tok {
       <div class="grid3">
         <div><label for="note-title">Título</label><input id="note-title" class="field" placeholder="Ex.: Representação temática" /></div>
         <div><label for="note-subj">Disciplina (opcional)</label><select id="note-subj" class="sel"><option value="">Geral / Sem disciplina</option></select></div>
-        <div><label for="note-tags">Tags (separadas por vírgula)</label><input id="note-tags" class="field" placeholder="Ex.: fichamento, prova 1, CDD" /></div>
+        <div><label for="note-tags">Etiquetas (separadas por vírgula)</label><input id="note-tags" class="field" placeholder="Ex.: fichamento, prova 1, CDD" /></div>
       </div>
       <label for="note-body" style="margin-top:12px">Conteúdo</label><textarea id="note-body" class="ta" placeholder="Registre ideias, fichamentos, dúvidas, resumos e referências."></textarea>
       <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(130px,max-content))">
@@ -4829,12 +4954,12 @@ html[data-contrast="high"] .cdu-part-tok {
         <div class="grid3">
           <div><label for="item-title">Título</label><input id="item-title" class="field" placeholder="Ex.: Introdução à Biblioteconomia" /></div>
           <div><label for="item-type">Tipo</label><select id="item-type" class="sel"><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select></div>
-          <div><label for="item-status">Status de leitura</label><select id="item-status" class="sel"><option value="A ler">A ler</option><option value="Lendo">Lendo</option><option value="Lido / Fichado">Lido / Fichado</option></select></div>
+          <div><label for="item-status">Situação de leitura</label><select id="item-status" class="sel"><option value="A ler">A ler</option><option value="Lendo">Lendo</option><option value="Lido / Fichado">Lido / Fichado</option></select></div>
         </div>
         <div class="grid3" style="margin-top:12px">
           <div><label for="item-cdd">Código CDD</label><input id="item-cdd" class="field" placeholder="020, 025.3, 370..." /></div>
           <div><label for="item-subj">Disciplina (opcional)</label><select id="item-subj" class="sel"><option value="">Geral / Sem disciplina</option></select></div>
-          <div><label for="item-tags">Tags (opcional)</label><input id="item-tags" class="field" placeholder="Ex.: TCC, obrigatório, norma" /></div>
+          <div><label for="item-tags">Etiquetas (opcional)</label><input id="item-tags" class="field" placeholder="Ex.: TCC, obrigatório, norma" /></div>
         </div>
         <div class="grid2" style="margin-top:12px"><div><label for="item-url">URL</label><input id="item-url" class="field" placeholder="https://..." /></div><div><label for="item-desc">Descrição / Referência</label><input id="item-desc" class="field" placeholder="Resumo, autor, utilidade ou referência ABNT..." /></div></div>
         <div class="actions" style="margin-top:12px">
@@ -4853,9 +4978,9 @@ html[data-contrast="high"] .cdu-part-tok {
           </div>
         </div>
         <div class="filter-bar-3">
-          <input id="item-filter" class="field" placeholder="Filtrar por título, CDD, tag ou descrição..." />
+          <input id="item-filter" class="field" placeholder="Filtrar por título, CDD, etiqueta ou descrição..." />
           <select id="item-filter-type" class="sel" aria-label="Filtrar por tipo de material" style="width:auto"><option value="">Todos os tipos</option><option>Livro</option><option>Artigo</option><option>Link</option><option>Arquivo</option><option>Norma</option><option>Outro</option></select>
-          <select id="item-filter-status" class="sel" aria-label="Filtrar por status de leitura" style="width:auto"><option value="">Todos os status</option><option value="A ler">A ler</option><option value="Lendo">Lendo</option><option value="Lido / Fichado">Lido / Fichado</option></select>
+          <select id="item-filter-status" class="sel" aria-label="Filtrar por situação de leitura" style="width:auto"><option value="">Todas as situações</option><option value="A ler">A ler</option><option value="Lendo">Lendo</option><option value="Lido / Fichado">Lido / Fichado</option></select>
         </div>
         <div style="margin-bottom:12px">
           <select id="item-filter-subj" class="sel" aria-label="Filtrar acervo por disciplina" style="max-width:340px"><option value="">Todas as disciplinas</option></select>
@@ -5231,7 +5356,7 @@ html[data-contrast="high"] .cdu-part-tok {
     <div class="subtabs" role="tablist" aria-label="Subseções de Pesquisa e ABNT">
       <button class="subtab-btn active" data-subtab="pesquisa:projeto" type="button" role="tab" aria-selected="true">Projeto / TCC</button>
       <button class="subtab-btn" data-subtab="pesquisa:abnt" type="button" role="tab" aria-selected="false">ABNT &amp; Bibliografia</button>
-      <button class="subtab-btn" data-subtab="pesquisa:modelos" type="button" role="tab" aria-selected="false">Modelos &amp; Checklist</button>
+      <button class="subtab-btn" data-subtab="pesquisa:modelos" type="button" role="tab" aria-selected="false">Modelos &amp; Conferência</button>
     </div>
 
     <!-- SUB-ABA 1: PROJETO / TCC -->
@@ -5249,7 +5374,7 @@ html[data-contrast="high"] .cdu-part-tok {
         <div class="box">
           <div class="title"><h2>Painel da pesquisa</h2><span class="tiny">Resumo local</span></div>
           <div id="res-summary"></div>
-          <div class="box" style="margin-top:12px;padding:12px"><div class="title"><h3>Checklist inicial</h3><span class="tiny">Projeto ou TCC</span></div><div id="res-checks" class="checks"></div></div>
+          <div class="box" style="margin-top:12px;padding:12px"><div class="title"><h3>Lista de conferência inicial</h3><span class="tiny">Projeto ou TCC</span></div><div id="res-checks" class="checks"></div></div>
         </div>
       </div>
     </div>
@@ -5330,7 +5455,7 @@ html[data-contrast="high"] .cdu-part-tok {
     <div class="subpane" data-subpane="pesquisa:modelos">
       <div class="grid2">
         <div class="box"><div class="title"><h2>Modelos básicos ABNT (exemplos ilustrativos)</h2><span class="tiny">Guia rápido com cópia</span></div><div id="abnt-list" class="list"></div></div>
-        <div class="box"><div class="title"><h2>Checklist ABNT</h2><span class="tiny">Conferência</span></div><div id="abnt-checks" class="checks"></div></div>
+        <div class="box"><div class="title"><h2>Lista de conferência ABNT</h2><span class="tiny">Conferência</span></div><div id="abnt-checks" class="checks"></div></div>
       </div>
       <div class="rights-note"><strong>Aviso de caráter demonstrativo e direitos autorais (ABNT):</strong> Os modelos ilustrativos e a lista de conferência acima constituem síntese didática de apoio ao estudo e não substituem a consulta às normas oficiais da <strong>ABNT</strong>, cujo texto integral depende de aquisição ou assinatura licenciada junto à instituição detentora. Todos os direitos são reservados aos respectivos titulares.</div>
     </div>
@@ -5374,10 +5499,10 @@ html[data-contrast="high"] .cdu-part-tok {
       </div>
       <div class="box">
         <div class="title"><h2>Aparência &amp; Acessibilidade</h2><span class="tiny">Centralizados no ☰ Menu</span></div>
-        <p class="small mut" style="margin-top:0">Os seletores de <strong>Vidro Translúcido (5 gemas)</strong> e <strong>Modo de Layout (4 opções)</strong> ficam centralizados no <strong>☰ Menu</strong> para acesso rápido em qualquer tela, sem duplicação.</p>
+        <p class="small mut" style="margin-top:0">Os seletores de <strong>Vidro Translúcido (5 gemas)</strong> e <strong>Formato de Tela (4 opções)</strong> ficam centralizados no <strong>☰ Menu</strong> para acesso rápido em qualquer tela, sem duplicação.</p>
         <div class="mini-grid" style="margin-bottom:12px">
           <div class="mini"><div class="tiny">Vidro ativo</div><strong id="pf-active-skin">Prisma (4 Gemas)</strong></div>
-          <div class="mini"><div class="tiny">Layout ativo</div><strong id="pf-active-layout">Dashboard HUD</strong></div>
+          <div class="mini"><div class="tiny">Formato ativo</div><strong id="pf-active-layout">Painel Amplo</strong></div>
         </div>
         <div class="actions">
           <button id="btn-pf-open-menu" class="btn" type="button">Trocar vidro / layout no ☰ Menu</button>
@@ -5396,10 +5521,10 @@ html[data-contrast="high"] .cdu-part-tok {
         </div>
       </div>
       <div class="box">
-        <div class="title"><h2>Nuvem, Backup &amp; Manutenção</h2><span id="cloud-sync-pill" class="sync-pill">Modo local</span></div>
+        <div class="title"><h2>Nuvem, Cópia de Segurança &amp; Manutenção</h2><span id="cloud-sync-pill" class="sync-pill">Modo local</span></div>
         <div class="mini" style="margin-bottom:12px">
           <div class="title" style="margin-bottom:6px"><h3>Sincronização na Nuvem (Firebase Firestore)</h3><span id="cloud-sync-time" class="tiny">—</span></div>
-          <p id="cloud-sync-msg" class="tiny" style="margin:0 0 10px">Faça login com Google para sincronizar seus dados automaticamente entre celular e computador.</p>
+          <p id="cloud-sync-msg" class="tiny" style="margin:0 0 10px">Entre com sua conta Google para sincronizar seus dados automaticamente entre celular e computador.</p>
           <div class="actions" style="grid-template-columns:repeat(auto-fit,minmax(150px,max-content))">
             <button id="btn-sync-push" class="tag" type="button">Enviar local → Nuvem</button>
             <button id="btn-sync-pull" class="tag" type="button">Baixar Nuvem → Local</button>
@@ -5407,10 +5532,10 @@ html[data-contrast="high"] .cdu-part-tok {
         </div>
         <p class="small mut">Baixe um arquivo JSON com todos os dados do BiblioAPP: agenda, notas, acervo, links, CDD, pesquisa, mural e perfil.</p>
         <div class="actions" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(160px,max-content))">
-          <button id="backup-export" class="btn" type="button">Exportar backup</button>
+          <button id="backup-export" class="btn" type="button">Salvar cópia de segurança</button>
           <button id="btn-print-summary" class="ghost" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-printer"></use></svg>Imprimir resumo</button>
           <label class="tag" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:40px;padding:0 16px">
-            Importar backup
+            Restaurar cópia de segurança
             <input id="backup-import" type="file" accept="application/json" style="display:none" />
           </label>
         </div>
@@ -5442,7 +5567,7 @@ html[data-contrast="high"] .cdu-part-tok {
 </main>
 
 <footer class="app-footer">
-  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.6 · WCAG · PWA Offline-First</span>
+  <span><strong>BiblioAPP</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.8 · WCAG · Funciona sem internet</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
     <button id="btn-guia-footer" class="footer-link" type="button">Como funciona</button>
     <button id="btn-a11y-footer" class="footer-link" type="button">Acessibilidade</button>
@@ -5603,10 +5728,10 @@ html[data-contrast="high"] .cdu-part-tok {
     </div>
 
     <div id="inst-qr-section" class="inst-qr-card">
-      <div class="inst-qr-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" width="136" height="136" role="img" aria-label="QR Code para abrir o BiblioAPP no celular"><rect width="39" height="39" rx="2" fill="#FFFFFF"/><path d="M3 3h7v1h-7zM14 3h3v1h-3zM19 3h6v1h-6zM26 3h1v1h-1zM29 3h7v1h-7zM3 4h1v1h-1zM9 4h1v1h-1zM12 4h3v1h-3zM16 4h5v1h-5zM23 4h1v1h-1zM29 4h1v1h-1zM35 4h1v1h-1zM3 5h1v1h-1zM5 5h3v1h-3zM9 5h1v1h-1zM11 5h1v1h-1zM15 5h2v1h-2zM18 5h4v1h-4zM23 5h5v1h-5zM29 5h1v1h-1zM31 5h3v1h-3zM35 5h1v1h-1zM3 6h1v1h-1zM5 6h3v1h-3zM9 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h3v1h-3zM25 6h1v1h-1zM29 6h1v1h-1zM31 6h3v1h-3zM35 6h1v1h-1zM3 7h1v1h-1zM5 7h3v1h-3zM9 7h1v1h-1zM11 7h4v1h-4zM18 7h1v1h-1zM20 7h2v1h-2zM26 7h1v1h-1zM29 7h1v1h-1zM31 7h3v1h-3zM35 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM11 8h2v1h-2zM16 8h1v1h-1zM18 8h3v1h-3zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM29 8h1v1h-1zM35 8h1v1h-1zM3 9h7v1h-7zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM29 9h7v1h-7zM11 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM21 10h7v1h-7zM3 11h1v1h-1zM5 11h5v1h-5zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h3v1h-3zM22 11h1v1h-1zM25 11h1v1h-1zM29 11h5v1h-5zM4 12h1v1h-1zM6 12h2v1h-2zM11 12h2v1h-2zM14 12h1v1h-1zM19 12h1v1h-1zM21 12h3v1h-3zM26 12h1v1h-1zM29 12h2v1h-2zM32 12h2v1h-2zM35 12h1v1h-1zM3 13h2v1h-2zM9 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM3 14h2v1h-2zM6 14h3v1h-3zM12 14h4v1h-4zM17 14h2v1h-2zM23 14h6v1h-6zM31 14h5v1h-5zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h4v1h-4zM13 15h2v1h-2zM21 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM30 15h3v1h-3zM34 15h2v1h-2zM4 16h3v1h-3zM10 16h2v1h-2zM14 16h1v1h-1zM17 16h4v1h-4zM22 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM34 16h2v1h-2zM3 17h4v1h-4zM9 17h4v1h-4zM17 17h1v1h-1zM20 17h1v1h-1zM25 17h1v1h-1zM28 17h3v1h-3zM32 17h1v1h-1zM34 17h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM10 18h2v1h-2zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM24 18h1v1h-1zM28 18h2v1h-2zM31 18h3v1h-3zM4 19h1v1h-1zM7 19h5v1h-5zM13 19h5v1h-5zM20 19h2v1h-2zM23 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM30 19h2v1h-2zM35 19h1v1h-1zM4 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM19 20h5v1h-5zM26 20h1v1h-1zM29 20h2v1h-2zM32 20h2v1h-2zM35 20h1v1h-1zM5 21h6v1h-6zM14 21h3v1h-3zM18 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM28 21h4v1h-4zM33 21h2v1h-2zM5 22h1v1h-1zM8 22h1v1h-1zM13 22h4v1h-4zM18 22h5v1h-5zM24 22h1v1h-1zM28 22h7v1h-7zM3 23h2v1h-2zM6 23h1v1h-1zM8 23h3v1h-3zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM23 23h1v1h-1zM27 23h2v1h-2zM30 23h3v1h-3zM35 23h1v1h-1zM3 24h3v1h-3zM7 24h1v1h-1zM11 24h1v1h-1zM13 24h6v1h-6zM20 24h5v1h-5zM26 24h1v1h-1zM29 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM3 25h1v1h-1zM5 25h2v1h-2zM9 25h2v1h-2zM12 25h1v1h-1zM15 25h2v1h-2zM18 25h3v1h-3zM28 25h1v1h-1zM30 25h2v1h-2zM34 25h1v1h-1zM3 26h1v1h-1zM5 26h2v1h-2zM11 26h1v1h-1zM17 26h2v1h-2zM21 26h1v1h-1zM24 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM32 26h2v1h-2zM3 27h1v1h-1zM5 27h1v1h-1zM9 27h2v1h-2zM12 27h1v1h-1zM18 27h3v1h-3zM25 27h7v1h-7zM34 27h1v1h-1zM11 28h1v1h-1zM14 28h2v1h-2zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h3v1h-3zM27 28h1v1h-1zM31 28h1v1h-1zM33 28h1v1h-1zM35 28h1v1h-1zM3 29h7v1h-7zM15 29h1v1h-1zM17 29h3v1h-3zM21 29h1v1h-1zM24 29h4v1h-4zM29 29h1v1h-1zM31 29h1v1h-1zM33 29h2v1h-2zM3 30h1v1h-1zM9 30h1v1h-1zM11 30h2v1h-2zM15 30h2v1h-2zM18 30h1v1h-1zM23 30h5v1h-5zM31 30h3v1h-3zM35 30h1v1h-1zM3 31h1v1h-1zM5 31h3v1h-3zM9 31h1v1h-1zM11 31h6v1h-6zM21 31h3v1h-3zM25 31h1v1h-1zM27 31h6v1h-6zM34 31h2v1h-2zM3 32h1v1h-1zM5 32h3v1h-3zM9 32h1v1h-1zM11 32h2v1h-2zM14 32h2v1h-2zM17 32h3v1h-3zM22 32h3v1h-3zM26 32h3v1h-3zM31 32h1v1h-1zM34 32h2v1h-2zM3 33h1v1h-1zM5 33h3v1h-3zM9 33h1v1h-1zM11 33h4v1h-4zM16 33h1v1h-1zM20 33h1v1h-1zM23 33h2v1h-2zM26 33h1v1h-1zM29 33h2v1h-2zM32 33h2v1h-2zM3 34h1v1h-1zM9 34h1v1h-1zM12 34h2v1h-2zM17 34h1v1h-1zM19 34h1v1h-1zM24 34h2v1h-2zM28 34h1v1h-1zM31 34h3v1h-3zM3 35h7v1h-7zM11 35h2v1h-2zM14 35h1v1h-1zM20 35h1v1h-1zM25 35h4v1h-4zM30 35h1v1h-1zM34 35h1v1h-1z" fill="#0B1423"/></svg></div>
+      <div class="inst-qr-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" width="136" height="136" role="img" aria-label="Código QR para abrir o BiblioAPP no celular"><rect width="39" height="39" rx="2" fill="#FFFFFF"/><path d="M3 3h7v1h-7zM14 3h3v1h-3zM19 3h6v1h-6zM26 3h1v1h-1zM29 3h7v1h-7zM3 4h1v1h-1zM9 4h1v1h-1zM12 4h3v1h-3zM16 4h5v1h-5zM23 4h1v1h-1zM29 4h1v1h-1zM35 4h1v1h-1zM3 5h1v1h-1zM5 5h3v1h-3zM9 5h1v1h-1zM11 5h1v1h-1zM15 5h2v1h-2zM18 5h4v1h-4zM23 5h5v1h-5zM29 5h1v1h-1zM31 5h3v1h-3zM35 5h1v1h-1zM3 6h1v1h-1zM5 6h3v1h-3zM9 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h3v1h-3zM25 6h1v1h-1zM29 6h1v1h-1zM31 6h3v1h-3zM35 6h1v1h-1zM3 7h1v1h-1zM5 7h3v1h-3zM9 7h1v1h-1zM11 7h4v1h-4zM18 7h1v1h-1zM20 7h2v1h-2zM26 7h1v1h-1zM29 7h1v1h-1zM31 7h3v1h-3zM35 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM11 8h2v1h-2zM16 8h1v1h-1zM18 8h3v1h-3zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM29 8h1v1h-1zM35 8h1v1h-1zM3 9h7v1h-7zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM29 9h7v1h-7zM11 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM21 10h7v1h-7zM3 11h1v1h-1zM5 11h5v1h-5zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h3v1h-3zM22 11h1v1h-1zM25 11h1v1h-1zM29 11h5v1h-5zM4 12h1v1h-1zM6 12h2v1h-2zM11 12h2v1h-2zM14 12h1v1h-1zM19 12h1v1h-1zM21 12h3v1h-3zM26 12h1v1h-1zM29 12h2v1h-2zM32 12h2v1h-2zM35 12h1v1h-1zM3 13h2v1h-2zM9 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM3 14h2v1h-2zM6 14h3v1h-3zM12 14h4v1h-4zM17 14h2v1h-2zM23 14h6v1h-6zM31 14h5v1h-5zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h4v1h-4zM13 15h2v1h-2zM21 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM30 15h3v1h-3zM34 15h2v1h-2zM4 16h3v1h-3zM10 16h2v1h-2zM14 16h1v1h-1zM17 16h4v1h-4zM22 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM34 16h2v1h-2zM3 17h4v1h-4zM9 17h4v1h-4zM17 17h1v1h-1zM20 17h1v1h-1zM25 17h1v1h-1zM28 17h3v1h-3zM32 17h1v1h-1zM34 17h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM10 18h2v1h-2zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM24 18h1v1h-1zM28 18h2v1h-2zM31 18h3v1h-3zM4 19h1v1h-1zM7 19h5v1h-5zM13 19h5v1h-5zM20 19h2v1h-2zM23 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM30 19h2v1h-2zM35 19h1v1h-1zM4 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM19 20h5v1h-5zM26 20h1v1h-1zM29 20h2v1h-2zM32 20h2v1h-2zM35 20h1v1h-1zM5 21h6v1h-6zM14 21h3v1h-3zM18 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM28 21h4v1h-4zM33 21h2v1h-2zM5 22h1v1h-1zM8 22h1v1h-1zM13 22h4v1h-4zM18 22h5v1h-5zM24 22h1v1h-1zM28 22h7v1h-7zM3 23h2v1h-2zM6 23h1v1h-1zM8 23h3v1h-3zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM23 23h1v1h-1zM27 23h2v1h-2zM30 23h3v1h-3zM35 23h1v1h-1zM3 24h3v1h-3zM7 24h1v1h-1zM11 24h1v1h-1zM13 24h6v1h-6zM20 24h5v1h-5zM26 24h1v1h-1zM29 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM3 25h1v1h-1zM5 25h2v1h-2zM9 25h2v1h-2zM12 25h1v1h-1zM15 25h2v1h-2zM18 25h3v1h-3zM28 25h1v1h-1zM30 25h2v1h-2zM34 25h1v1h-1zM3 26h1v1h-1zM5 26h2v1h-2zM11 26h1v1h-1zM17 26h2v1h-2zM21 26h1v1h-1zM24 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM32 26h2v1h-2zM3 27h1v1h-1zM5 27h1v1h-1zM9 27h2v1h-2zM12 27h1v1h-1zM18 27h3v1h-3zM25 27h7v1h-7zM34 27h1v1h-1zM11 28h1v1h-1zM14 28h2v1h-2zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h3v1h-3zM27 28h1v1h-1zM31 28h1v1h-1zM33 28h1v1h-1zM35 28h1v1h-1zM3 29h7v1h-7zM15 29h1v1h-1zM17 29h3v1h-3zM21 29h1v1h-1zM24 29h4v1h-4zM29 29h1v1h-1zM31 29h1v1h-1zM33 29h2v1h-2zM3 30h1v1h-1zM9 30h1v1h-1zM11 30h2v1h-2zM15 30h2v1h-2zM18 30h1v1h-1zM23 30h5v1h-5zM31 30h3v1h-3zM35 30h1v1h-1zM3 31h1v1h-1zM5 31h3v1h-3zM9 31h1v1h-1zM11 31h6v1h-6zM21 31h3v1h-3zM25 31h1v1h-1zM27 31h6v1h-6zM34 31h2v1h-2zM3 32h1v1h-1zM5 32h3v1h-3zM9 32h1v1h-1zM11 32h2v1h-2zM14 32h2v1h-2zM17 32h3v1h-3zM22 32h3v1h-3zM26 32h3v1h-3zM31 32h1v1h-1zM34 32h2v1h-2zM3 33h1v1h-1zM5 33h3v1h-3zM9 33h1v1h-1zM11 33h4v1h-4zM16 33h1v1h-1zM20 33h1v1h-1zM23 33h2v1h-2zM26 33h1v1h-1zM29 33h2v1h-2zM32 33h2v1h-2zM3 34h1v1h-1zM9 34h1v1h-1zM12 34h2v1h-2zM17 34h1v1h-1zM19 34h1v1h-1zM24 34h2v1h-2zM28 34h1v1h-1zM31 34h3v1h-3zM3 35h7v1h-7zM11 35h2v1h-2zM14 35h1v1h-1zM20 35h1v1h-1zM25 35h4v1h-4zM30 35h1v1h-1zM34 35h1v1h-1z" fill="#0B1423"/></svg></div>
       <div class="inst-qr-info">
-        <strong style="font-size:0.9rem">Abrir direto no celular (QR Code)</strong>
-        <p class="tiny" style="margin:0">Aponte a câmera do celular para este QR Code ou clique em <strong>Enviar link p/ WhatsApp</strong> acima para abrir no <strong>Google Chrome</strong> do celular e instalar como aplicativo.</p>
+        <strong style="font-size:0.9rem">Abrir direto no celular (Código QR)</strong>
+        <p class="tiny" style="margin:0">Aponte a câmera do celular para este Código QR ou clique em <strong>Enviar link p/ WhatsApp</strong> acima para abrir no <strong>Google Chrome</strong> do celular e instalar como aplicativo.</p>
         <code id="inst-url-code" class="pix-key-code" style="font-size:0.74rem;padding:6px 8px">https://emersonbalbueno.github.io/biblioemerson-app/</code>
       </div>
     </div>
@@ -5619,7 +5744,7 @@ html[data-contrast="high"] .cdu-part-tok {
     <ul id="inst-diag-list" class="diag-list"></ul>
 
     <div class="inst-action-row">
-      <button id="btn-inst-refresh-sw" class="ghost" type="button">Atualizar cache offline</button>
+      <button id="btn-inst-refresh-sw" class="ghost" type="button">Atualizar dados para uso sem internet</button>
     </div>
   </div>
 </div>
@@ -5672,7 +5797,7 @@ html[data-contrast="high"] .cdu-part-tok {
   <div class="modal-card" style="width:min(100%, 640px)">
     <div class="modal-head">
       <div>
-        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.6</p>
+        <p class="modal-eyebrow">Guia Rápido · BiblioAPP v4.8</p>
         <h2 id="guia-modal-title" class="modal-title title-with-ic"><span class="gold-ic-chip gold-ic-chip-sm" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-help"></use></svg></span>Como funciona o BiblioAPP</h2>
       </div>
       <button id="btn-close-guia" class="modal-close" type="button" aria-label="Fechar guia de como funciona o BiblioAPP">Fechar</button>
@@ -5691,7 +5816,7 @@ html[data-contrast="high"] .cdu-part-tok {
     <div class="guide-pane active" data-guide-pane="inicio">
       <div class="guide-step-card">
         <div class="guide-step-head"><strong><span class="guide-num">1</span>Escolha como entrar (Nuvem ou Local)</strong><button class="guide-go-btn" data-guide-go="perfil" type="button">Perfil →</button></div>
-        <p>Você pode <strong>Entrar com Google</strong> para sincronizar seus dados automaticamente entre celular e computador (via Cloud Firestore) ou clicar em <strong>Usar modo local</strong> para usar offline sem login, salvando tudo no próprio aparelho.</p>
+        <p>Você pode <strong>Entrar com Google</strong> para sincronizar seus dados automaticamente entre celular e computador (via Cloud Firestore) ou clicar em <strong>Usar modo local</strong> para usar sem internet e sem conta, salvando tudo no próprio aparelho.</p>
       </div>
       <div class="guide-step-card">
         <div class="guide-step-head"><strong><span class="guide-num">2</span>Cadastre seu perfil e as disciplinas do período</strong><button class="guide-go-btn" data-guide-go="formacao" type="button">Formação →</button></div>
@@ -5703,7 +5828,7 @@ html[data-contrast="high"] .cdu-part-tok {
       </div>
       <div class="guide-step-card">
         <div class="guide-step-head"><strong><span class="guide-num">4</span>Personalize o visual do seu jeito</strong></div>
-        <p>No próprio <strong>☰ Menu</strong>, alterne entre <strong>5 estilos de vidro translúcido</strong> (Prisma 4 Gemas, Rubi, Diamante, Ametista e Opala) e <strong>4 modos de layout</strong> (Dashboard HUD, Modular Grid, Compacto e Minimalista).</p>
+        <p>No próprio <strong>☰ Menu</strong>, alterne entre <strong>5 estilos de vidro translúcido</strong> (Prisma 4 Gemas, Rubi, Diamante, Ametista e Opala) e <strong>4 formatos de tela</strong> (Painel Amplo, Grade Modular, Compacto e Minimalista).</p>
       </div>
     </div>
 
@@ -5723,7 +5848,7 @@ html[data-contrast="high"] .cdu-part-tok {
       </div>
       <div class="guide-step-card">
         <div class="guide-step-head"><strong>07 · Acervo &amp; 10 · Links de Pesquisa</strong><button class="guide-go-btn" data-guide-go="acervo" type="button">Abrir Acervo →</button></div>
-        <p>Catálogo pessoal de livros, artigos, normas e links com código CDD clicável, status de leitura (<em>A ler → Lendo → Lido/Fichado</em>), filtro por disciplina e atalhos para bases como CAPES, BRAPCI, BDTD e Google Acadêmico.</p>
+        <p>Catálogo pessoal de livros, artigos, normas e links com código CDD clicável, situação de leitura (<em>A ler → Lendo → Lido/Fichado</em>), filtro por disciplina e atalhos para bases como CAPES, BRAPCI, BDTD e Google Acadêmico.</p>
       </div>
       <div class="guide-step-card">
         <div class="guide-step-head"><strong>08 · CDD &amp; Treino</strong><button class="guide-go-btn" data-guide-go="cdd" type="button">Abrir CDD →</button></div>
@@ -5743,7 +5868,7 @@ html[data-contrast="high"] .cdu-part-tok {
       </div>
       <div class="guide-step-card">
         <div class="guide-step-head"><strong>Acervo → Fichamento pronto em Notas</strong></div>
-        <p>Clique no status de leitura do item para alternar (<em>A ler → Lendo → Lido/Fichado</em>) e toque em <strong>Fichar</strong> para abrir uma nova nota já preenchida com título, disciplina, CDD e referência.</p>
+        <p>Clique no situação de leitura do item para alternar (<em>A ler → Lendo → Lido/Fichado</em>) e toque em <strong>Fichar</strong> para abrir uma nova nota já preenchida com título, disciplina, CDD e referência.</p>
       </div>
       <div class="guide-step-card">
         <div class="guide-step-head"><strong>Gerador ABNT → Bibliografia A–Z e Acervo</strong></div>
@@ -5758,8 +5883,8 @@ html[data-contrast="high"] .cdu-part-tok {
     <!-- ABA 4: NUVEM, BACKUP E INSTALAÇÃO PWA -->
     <div class="guide-pane" data-guide-pane="dados">
       <div class="guide-step-card">
-        <div class="guide-step-head"><strong>Privacidade, Backup JSON e Alerta de Segurança</strong><button class="guide-go-btn" data-guide-go="perfil" type="button">Backup →</button></div>
-        <p>No modo local, seus dados ficam salvos apenas no navegador do aparelho. Use <strong>Exportar backup</strong> em <em>Perfil</em> regularmente (o app avisa no <em>Início</em> se passar de 7 dias ou 10 alterações sem backup) e <strong>Imprimir resumo</strong> para gerar PDF.</p>
+        <div class="guide-step-head"><strong>Privacidade, Cópia de Segurança e Alerta</strong><button class="guide-go-btn" data-guide-go="perfil" type="button">Cópia →</button></div>
+        <p>No modo local, seus dados ficam salvos apenas no navegador do aparelho. Use <strong>Salvar cópia de segurança</strong> em <em>Perfil</em> regularmente (o app avisa no <em>Início</em> se passar de 7 dias ou 10 alterações sem backup) e <strong>Imprimir resumo</strong> para gerar PDF.</p>
       </div>
       <div class="guide-step-card">
         <div class="guide-step-head"><strong>Sincronização na Nuvem (Google + Firestore)</strong></div>
@@ -5791,8 +5916,8 @@ const SKIN_META = {
   opala:    { label:'Vidro Opala', tc:'#081a22' }
 };
 const LAYOUT_META = {
-  hud: 'Dashboard HUD',
-  modular: 'Modular Grid',
+  hud: 'Painel Amplo',
+  modular: 'Grade Modular',
   compacto: 'Compacto',
   minimalista: 'Minimalista'
 };
@@ -6080,13 +6205,13 @@ const levelGuide = (l) => ({
 }[l] || { summary:'', tips:[] });
 
 const QUOTES = [
-  { text:'“Books are for use.”', pt:'“Os livros são para usar.” — 1ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
-  { text:'“Every reader his book.”', pt:'“A cada leitor o seu livro.” — 2ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
-  { text:'“Every book its reader.”', pt:'“A cada livro o seu leitor.” — 3ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
-  { text:'“Save the time of the reader.”', pt:'“Poupe o tempo do leitor.” — 4ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
-  { text:'“The library is a growing organism.”', pt:'“A biblioteca é um organismo em crescimento.” — 5ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
-  { text:'“The time is when the library is a school and the librarian in the highest sense a teacher.”', pt:'“Chegou o tempo em que a biblioteca é uma escola e o bibliotecário, no mais alto sentido, um educador.” (1876)', author:'Melvil Dewey' },
-  { text:'“The true essence of librarianship is the maximization of the effective use of graphic records.”', pt:'“A verdadeira essência da Biblioteconomia é maximizar o uso efetivo dos registros gráficos.”', author:'Jesse Hauk Shera' }
+  { text:'“Os livros são para usar.”', pt:'1ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“A cada leitor o seu livro.”', pt:'2ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“A cada livro o seu leitor.”', pt:'3ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“Poupe o tempo do leitor.”', pt:'4ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“A biblioteca é um organismo em crescimento.”', pt:'5ª Lei da Biblioteconomia (1931)', author:'S. R. Ranganathan' },
+  { text:'“Chegou o tempo em que a biblioteca é uma escola e o bibliotecário, no mais alto sentido, um educador.”', pt:'Fundação da Biblioteconomia moderna (1876)', author:'Melvil Dewey' },
+  { text:'“A verdadeira essência da Biblioteconomia é maximizar o uso efetivo dos registros gráficos.”', pt:'Fundamentos da Biblioteconomia e Ciência da Informação', author:'Jesse Hauk Shera' }
 ];
 let quoteIndex = (new Date().getDate() + new Date().getMonth()) % QUOTES.length;
 const initials = (n) => { const stop = new Set(['da','de','do','das','dos','e']); const parts = String(n || 'EBT').trim().split(/\s+/).filter((w) => w && !stop.has(w.toLowerCase())); return (parts.length ? parts : ['E','B','T']).slice(0, 3).map((x) => x[0].toUpperCase()).join('') || 'EBT'; };
@@ -6635,7 +6760,7 @@ function items() {
     ? list.map((x) => {
         const st = x.st || 'A ler';
         const temFicha = hasCatalogCard(x);
-        return `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}${x.subj ? ' · ' + esc(x.subj) : ''}${x.ficha?.autor ? ' · ' + esc(x.ficha.autor) : ''}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(84px,max-content))'><button class='tag ificha ${temFicha ? 'badge-cip-ok' : ''}' data-id='${x.id}' type='button' title='Preencher ou visualizar a ficha catalográfica deste item'>${temFicha ? '✓ Ficha' : '+ Ficha'}</button><button class='tag inote' data-id='${x.id}' type='button'>Fichar</button><button class='tag iedit' data-id='${x.id}' type='button'>Editar</button><button class='danger idel' data-id='${x.id}' type='button'>Excluir</button></div></div>${x.d ? `<p class='small mut'>${esc(x.d)}</p>` : ''}<div class='meta'><button class='badge istatus ${readStatusClass(st)}' data-id='${x.id}' type='button' title='Clique para alternar o status de leitura'>${esc(st)} ↻</button>${temFicha ? `<span class='badge badge-cip-ok'>Ficha CIP</span>` : ''}${x.u ? `<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>` : ''}${x.c ? `<button class='cchip iopen' data-code='${esc(x.c)}' type='button'>CDD ${esc(x.c)}</button>` : ''}${x.ficha?.cdu ? `<button class='cchip iopen-cdu' data-code='${esc(x.ficha.cdu)}' type='button'>CDU ${esc(x.ficha.cdu)}</button>` : ''}${String(x.tags || '').split(',').map((tg) => tg.trim()).filter(Boolean).map((tg) => `<span class='badge'>#${esc(tg)}</span>`).join('')}</div></div>`;
+        return `<div class='item'><div class='title'><div><h3>${esc(x.t)}</h3><div class='tiny'>${esc(x.tp)}${x.subj ? ' · ' + esc(x.subj) : ''}${x.ficha?.autor ? ' · ' + esc(x.ficha.autor) : ''}</div></div><div class='actions' style='grid-template-columns:repeat(auto-fit,minmax(84px,max-content))'><button class='tag ificha ${temFicha ? 'badge-cip-ok' : ''}' data-id='${x.id}' type='button' title='Preencher ou visualizar a ficha catalográfica deste item'>${temFicha ? '✓ Ficha' : '+ Ficha'}</button><button class='tag inote' data-id='${x.id}' type='button'>Fichar</button><button class='tag iedit' data-id='${x.id}' type='button'>Editar</button><button class='danger idel' data-id='${x.id}' type='button'>Excluir</button></div></div>${x.d ? `<p class='small mut'>${esc(x.d)}</p>` : ''}<div class='meta'><button class='badge istatus ${readStatusClass(st)}' data-id='${x.id}' type='button' title='Clique para alternar o situação de leitura'>${esc(st)} ↻</button>${temFicha ? `<span class='badge badge-cip-ok'>Ficha CIP</span>` : ''}${x.u ? `<a class='badge' href='${esc(x.u)}' target='_blank' rel='noopener noreferrer'>Abrir link</a>` : ''}${x.c ? `<button class='cchip iopen' data-code='${esc(x.c)}' type='button'>CDD ${esc(x.c)}</button>` : ''}${x.ficha?.cdu ? `<button class='cchip iopen-cdu' data-code='${esc(x.ficha.cdu)}' type='button'>CDU ${esc(x.ficha.cdu)}</button>` : ''}${String(x.tags || '').split(',').map((tg) => tg.trim()).filter(Boolean).map((tg) => `<span class='badge'>#${esc(tg)}</span>`).join('')}</div></div>`;
       }).join('')
     : `<div class='item'>${(q || tf || stf || sjf) ? 'Nenhum item corresponde ao filtro.' : 'Nenhum item no acervo.'}</div>`;
   document.querySelectorAll('.istatus').forEach((b) => {
@@ -7646,7 +7771,7 @@ $('pf-reset-fields').onclick = () => {
   persist(); profileRender(); home(); if (window.biblioSyncAuthBadge) window.biblioSyncAuthBadge(); showToast('Perfil restaurado ao padrão.');
 };
 $('backup-export').onclick = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.6', data: S };
+  const payload = { exportedAt: new Date().toISOString(), app: 'BiblioAPP', appId: 'biblioapp', version: '4.8', data: S };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -7660,7 +7785,7 @@ $('backup-export').onclick = () => {
   S.meta.editsSinceBackup = 0;
   save(K.mt, S.meta);
   updateBackupAlert();
-  showToast('Backup exportado em biblioapp-backup.json.');
+  showToast('Cópia de segurança salva em biblioapp-backup.json.');
 };
 $('backup-import').onchange = async (e) => {
   const file = e.target.files && e.target.files[0];
@@ -7676,9 +7801,9 @@ $('backup-import').onchange = async (e) => {
     S = { ...S, ...parsed.data };
     persist();
     init();
-    showToast('Backup importado com sucesso.');
+    showToast('Cópia de segurança restaurada com sucesso.');
   } catch (err) {
-    showToast('Arquivo recusado: não é um backup válido do BiblioAPP.');
+    showToast('Arquivo recusado: não é uma cópia de segurança válida do BiblioAPP.');
   }
 };
 $('app-reset-all').onclick = () => {
@@ -8678,7 +8803,7 @@ init();
       if (plat.isInApp) {
         steps.push('Você abriu o link dentro do WhatsApp/Instagram. Toque no menu ⋮ no topo e escolha “Abrir no Chrome”.');
       } else if (!plat.isAndroid) {
-        steps.push('Escaneie o QR Code acima com a câmera do celular ou clique em “Enviar link p/ WhatsApp” para abrir no celular.');
+        steps.push('Aponte a câmera para o Código QR acima com a câmera do celular ou clique em “Enviar link p/ WhatsApp” para abrir no celular.');
       }
       steps.push('Abra o link no Google Chrome do Android (se ainda tiver o antigo BiblioEmerson instalado, desinstale o atalho antigo antes).');
       steps.push(hasNative && plat.isAndroid
@@ -8687,7 +8812,7 @@ init();
     } else if (tab === 'ios') {
       if (instStepsTitle) instStepsTitle.textContent = 'Instalar no iPhone / iPad (Safari)';
       if (!plat.isIOS) {
-        steps.push('Escaneie o QR Code acima ou envie o link para o iPhone e abra no navegador Safari.');
+        steps.push('Aponte a câmera para o Código QR acima ou envie o link para o iPhone e abra no navegador Safari.');
       }
       steps.push('Toque no botão Compartilhar (quadrado com seta para cima) na barra inferior do Safari.');
       steps.push('Role as opções, toque em “Adicionar à Tela de Início” e confirme em “Adicionar”.');
@@ -8720,13 +8845,13 @@ init();
 
     if (instLead) {
       if (installed) {
-        instLead.textContent = 'O BiblioAPP já está instalado neste aparelho. Use o QR Code ou WhatsApp abaixo se quiser instalar também no seu celular.';
+        instLead.textContent = 'O BiblioAPP já está instalado neste aparelho. Use o Código QR ou WhatsApp abaixo se quiser instalar também no seu celular.';
       } else if (hasNative) {
         instLead.textContent = 'Instalação direta liberada! Clique em “Instalar agora (1 toque)” ou use as opções abaixo para levar ao celular.';
       } else if (plat.isAndroid || plat.isIOS) {
         instLead.textContent = 'Siga os 2 passos rápidos abaixo para fixar o BiblioAPP na tela inicial do seu celular com ícone e modo offline.';
       } else {
-        instLead.textContent = 'Para instalar no celular, escaneie o QR Code ou envie o link para o WhatsApp com os botões abaixo. Para instalar no PC, selecione a aba “Computador (PC)”.';
+        instLead.textContent = 'Para instalar no celular, aponte a câmera para o Código QR ou envie o link para o WhatsApp com os botões abaixo. Para instalar no PC, selecione a aba “Computador (PC)”.';
       }
     }
 
@@ -8754,11 +8879,11 @@ init();
     if (instDiagList) {
       instDiagList.replaceChildren();
       const rows = [
-        ['Conexão segura (HTTPS)', secure ? 'OK' : 'Necessário HTTPS', secure],
-        ['Manifesto PWA (manifest.webmanifest)', manifestOk ? 'OK (válido)' : (secure ? 'Cache / Verifique' : 'Inativo'), manifestOk],
-        ['Service Worker offline (v4.6)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
-        ['Abertura 100% offline (sem travar login)', 'Ativada (v4.6)', true],
-        ['Prompt nativo neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
+        ['Conexão segura', secure ? 'OK' : 'Necessário HTTPS', secure],
+        ['Arquivo de instalação do aplicativo', manifestOk ? 'OK (válido)' : (secure ? 'Cache / Verifique' : 'Inativo'), manifestOk],
+        ['Modo sem internet (v4.8)', swActive ? 'Ativo' : (secure ? 'Ativando...' : 'Inativo'), swActive],
+        ['Abertura sem internet (sem travar na entrada)', 'Ativada (v4.8)', true],
+        ['Instalação direta neste navegador', installed ? 'Já instalado' : (hasNative ? 'Pronto (1 toque)' : 'Manual (menu ⋮ / já instalado)'), installed || hasNative]
       ];
       rows.forEach(([lbl, val, ok]) => {
         const li = document.createElement('li');
@@ -8989,7 +9114,7 @@ function setError(message = '') {
 function updateOfflineNote() {
   if (!authNote) return;
   if (navigator.onLine === false) {
-    authNote.textContent = 'Sem conexão com a internet detectada. Toque em “Usar modo local (offline / sem login)” acima para abrir o BiblioAPP imediatamente.';
+    authNote.textContent = 'Sem conexão com a internet detectada. Toque em “Usar modo local (sem internet / sem conta)” acima para abrir o BiblioAPP imediatamente.';
   } else {
     authNote.textContent = 'Você pode usar o BiblioAPP 100% offline no modo local ou entrar com Google quando estiver conectado para sincronizar na nuvem.';
   }
@@ -9002,7 +9127,7 @@ function setSyncStatus(label, detail, stateClass) {
   }
   if (syncMsg && detail) syncMsg.textContent = detail;
   if (syncTime && stateClass === 'is-ok') {
-    syncTime.textContent = 'Última sync: ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    syncTime.textContent = 'Última sincronização: ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   }
 }
 
@@ -9079,7 +9204,7 @@ function syncAuthBadge(user) {
   const isCachedOffline = !isLiveGoogle && Boolean(cachedSessionUser);
   if (u) {
     const full = resolveFullName(u);
-    if (userText) userText.textContent = isCachedOffline && navigator.onLine === false ? full + ' (Offline)' : full;
+    if (userText) userText.textContent = isCachedOffline && navigator.onLine === false ? full + ' (Sem internet)' : full;
     if (userAvatar) userAvatar.textContent = initials(full);
     if (logoutBtn) logoutBtn.textContent = 'Sair';
     const dlbl = document.getElementById('btn-logout-drawer-label');
@@ -9111,7 +9236,7 @@ function enterLocalMode() {
   syncAuthBadge(null);
   setError('');
   setSyncStatus(
-    navigator.onLine === false ? 'Modo local (offline)' : 'Modo local',
+    navigator.onLine === false ? 'Modo local (sem internet)' : 'Modo local',
     'Seus dados estão salvos localmente neste aparelho e funcionam 100% sem internet. Quando quiser sincronizar na nuvem, conecte-se e clique em “Entrar Google”.',
     ''
   );
@@ -9124,7 +9249,7 @@ function enterCachedSession(cached) {
   syncAuthBadge(cached);
   setError('');
   if (navigator.onLine === false) {
-    setSyncStatus('Offline (salvo local)', 'Você está sem internet. O BiblioAPP abriu normalmente com seus dados locais e sincronizará sua conta Google assim que reconectar.', 'is-warn');
+    setSyncStatus('Sem internet (salvo no aparelho)', 'Você está sem internet. O BiblioAPP abriu normalmente com seus dados locais e sincronizará sua conta Google assim que reconectar.', 'is-warn');
   } else {
     setSyncStatus('Conectando nuvem...', 'Abrindo com seus dados locais enquanto a sessão Google reconecta em segundo plano.', '');
   }
@@ -9160,13 +9285,13 @@ async function ensureFirebase() {
 
 async function pushToCloud(manual) {
   if (navigator.onLine === false) {
-    setSyncStatus('Offline (salvo local)', 'Sem internet no momento. Seus dados continuam salvos localmente e serão enviados ao reconectar.', 'is-warn');
+    setSyncStatus('Sem internet (salvo no aparelho)', 'Sem internet no momento. Seus dados continuam salvos localmente e serão enviados ao reconectar.', 'is-warn');
     if (manual && window.biblioShowToast) window.biblioShowToast('Sem internet: seus dados estão salvos localmente neste aparelho.');
     return;
   }
   const fb = await ensureFirebase();
   if (!fb || !currentAuthUser || !window.biblioGetState) {
-    if (manual && window.biblioShowToast) window.biblioShowToast('Faça login com Google (conectado à internet) para sincronizar na nuvem.');
+    if (manual && window.biblioShowToast) window.biblioShowToast('Entre com sua conta Google (conectado à internet) para sincronizar na nuvem.');
     return;
   }
   try {
@@ -9174,7 +9299,7 @@ async function pushToCloud(manual) {
     const ref = fb.fsPkg.doc(fb.db, 'biblioapp_users', currentAuthUser.uid);
     await fb.fsPkg.setDoc(ref, {
       appId: 'biblioapp',
-      version: '4.6',
+      version: '4.8',
       updatedAt: Number(st?.meta?.updatedAt) || Date.now(),
       email: currentAuthUser.email || '',
       data: st
@@ -9195,13 +9320,13 @@ async function pushToCloud(manual) {
 
 async function pullFromCloud(manual) {
   if (navigator.onLine === false) {
-    setSyncStatus('Offline (salvo local)', 'Sem conexão com a internet para consultar a nuvem. Seus dados locais seguem disponíveis.', 'is-warn');
+    setSyncStatus('Sem internet (salvo no aparelho)', 'Sem conexão com a internet para consultar a nuvem. Seus dados locais seguem disponíveis.', 'is-warn');
     if (manual && window.biblioShowToast) window.biblioShowToast('Sem internet: operando com seus dados locais.');
     return;
   }
   const fb = await ensureFirebase();
   if (!fb || !currentAuthUser) {
-    if (manual && window.biblioShowToast) window.biblioShowToast('Faça login com Google para baixar dados da nuvem.');
+    if (manual && window.biblioShowToast) window.biblioShowToast('Entre com sua conta Google para baixar dados da nuvem.');
     return;
   }
   try {
@@ -9276,7 +9401,7 @@ function lockUI(message = '', forceShow = false) {
 async function startGoogleLogin() {
   setError('');
   if (navigator.onLine === false) {
-    setError('Sem conexão com a internet. Toque em “Usar modo local (offline / sem login)” abaixo para entrar agora — seus dados ficarão salvos neste aparelho.');
+    setError('Sem conexão com a internet. Toque em “Usar modo local (sem internet / sem conta)” abaixo para entrar agora — seus dados ficarão salvos neste aparelho.');
     return;
   }
   const origTxt = loginBtn ? loginBtn.textContent : '';
@@ -9308,7 +9433,7 @@ async function startGoogleLogin() {
         await fbMod.authPkg.signInWithRedirect(fbMod.auth, fbMod.provider);
         return;
       } catch {
-        lockUI('Não foi possível abrir o login do Google. Verifique se o domínio está autorizado no Firebase ou use o modo local.', true);
+        lockUI('Não foi possível abrir a entrada com o Google. Verifique se o domínio está autorizado no Firebase ou use o modo local.', true);
         return;
       }
     }
@@ -9332,7 +9457,7 @@ function bindFirebaseObserver(fb) {
     }
   }).catch(() => {
     if (localStorage.getItem(LOCAL_MODE_KEY) !== '1' && !readCachedAuth()) {
-      setError('Erro no retorno do login Google. Você pode tentar novamente ou usar o modo local offline.');
+      setError('Erro no retorno da entrada com o Google. Você pode tentar novamente ou usar o modo local offline.');
     }
   });
 
@@ -9367,7 +9492,7 @@ async function connectFirebaseBackground() {
   const fb = await ensureFirebase();
   if (!fb) {
     if (cachedSessionUser) {
-      setSyncStatus('Offline (salvo local)', 'Não foi possível alcançar a nuvem agora. Seus dados locais seguem 100% disponíveis.', 'is-warn');
+      setSyncStatus('Sem internet (salvo no aparelho)', 'Não foi possível alcançar a nuvem agora. Seus dados locais seguem 100% disponíveis.', 'is-warn');
     }
     return;
   }
@@ -9411,7 +9536,7 @@ if (localStorage.getItem(LOCAL_MODE_KEY) === '1') {
 window.addEventListener('offline', () => {
   updateOfflineNote();
   syncAuthBadge(currentAuthUser || cachedSessionUser);
-  setSyncStatus('Offline (salvo local)', 'Sem conexão com a internet. Tudo o que você salvar agora fica guardado localmente neste aparelho.', 'is-warn');
+  setSyncStatus('Sem internet (salvo no aparelho)', 'Sem conexão com a internet. Tudo o que você salvar agora fica guardado localmente neste aparelho.', 'is-warn');
 });
 
 window.addEventListener('online', () => {
